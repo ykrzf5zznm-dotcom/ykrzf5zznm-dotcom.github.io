@@ -61,6 +61,7 @@
 
   html, body { margin: 0; padding: 0; }
   body::-webkit-scrollbar { width: 0; height: 0; }
+  html::-webkit-scrollbar { width: 0; height: 0; }
   html { scrollbar-width: none; }
   body {
     font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -948,6 +949,7 @@
     if (hasBadWords(text)) { toast("조금 더 다정한 말로 적어 주세요 🌷"); return; }
 
     var p = findPost(id);
+    if (!p) { toast("편지를 다시 불러올게요"); return; }
     var nick = nickEl.value.trim() || "익명의 답장";
 
     btn.disabled = true;
@@ -971,6 +973,7 @@
       }
       state.threads[id] = true;
       state.sig = "";
+      ta.value = "";
       renderFeed();
       toast("따뜻한 답장을 보냈어요 💌");
     }).catch(function () {
@@ -990,6 +993,9 @@
   function syncCompose() {
     var map = { cream: "--p-cream", rose: "--p-rose", lavender: "--p-lavender", sage: "--p-sage" };
     composeEl.style.background = "var(" + map[state.paper] + ")";
+    Array.prototype.forEach.call(document.querySelectorAll("#moodChips .chip"), function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-tag") === state.mood ? "true" : "false");
+    });
   }
 
   document.getElementById("moodChips").addEventListener("click", function (e) {

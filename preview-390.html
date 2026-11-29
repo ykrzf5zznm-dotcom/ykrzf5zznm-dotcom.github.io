@@ -9,6 +9,9 @@
 </style>
 </head>
 <body>
-<iframe id="phone" src="./index.html?v=4" width="390" height="844" title="마음레터 모바일 미리보기"></iframe>
+<iframe id="phone" width="390" height="844" title="마음레터 모바일 미리보기"></iframe>
+<script>
+  document.getElementById("phone").src = "./index.html?t=" + Date.now();
+</script>
 </body>
 </html>

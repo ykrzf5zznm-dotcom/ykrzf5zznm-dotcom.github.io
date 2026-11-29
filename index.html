@@ -10,7 +10,8 @@
 <meta name="theme-color" content="#F7F3F0" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="icon" href="assets/mochi-letter.png">
+<link rel="apple-touch-icon" href="assets/mochi-letter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -107,10 +108,17 @@
   .top.scrolled { border-bottom-color: var(--line-soft); }
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .brand .mark {
-    width: 34px; height: 34px; flex: 0 0 34px;
-    display: grid; place-items: center; font-size: 18px;
-    background: var(--card); border: 1px solid var(--p-line);
-    border-radius: 11px; box-shadow: var(--shadow-sm);
+    width: 36px; height: 36px; flex: 0 0 36px;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 34%, #FFFEFB, #FFF8EC 68%, #FBEDDD);
+    border: 1px solid rgba(48, 42, 46, .09);
+    border-radius: 50%; box-shadow: var(--shadow-sm);
+    padding: 2px;
+  }
+  .brand .mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  html[data-night="1"] .brand .mark {
+    background: radial-gradient(circle at 50% 34%, #FFFDF7, #FBF0DF 68%, #F5E6D3);
+    border-color: rgba(255, 255, 255, .16);
   }
   .brand h1 {
     margin: 0; font-family: "Noto Serif KR", serif; font-weight: 600;
@@ -134,9 +142,12 @@
 
   /* ── 인트로 ─────────────────────────── */
   .intro {
+    display: flex; align-items: flex-start; gap: 8px;
     padding: 18px 2px 15px;
     animation: rise .7s cubic-bezier(.22,.9,.3,1) both;
   }
+  .intro-txt { flex: 1 1 auto; min-width: 0; }
+  .intro .eyebrow { margin-top: 2px; }
   .intro .eyebrow {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 10.5px; letter-spacing: .13em; color: var(--rose-deep);
@@ -154,6 +165,44 @@
     margin: 8px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.7;
     max-width: 320px;
   }
+
+  /* ── 모찌 스티커 ─────────────────────── */
+  .mochi-sticker {
+    display: grid; place-items: center; padding: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 36%, #FFFEFB 0%, #FFF8EC 64%, #FBEDDD 100%);
+    border: 1px solid rgba(48, 42, 46, .07);
+    box-shadow: 0 6px 16px rgba(112, 76, 84, .10), inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+  .mochi-sticker > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  html[data-night="1"] .mochi-sticker {
+    background: radial-gradient(circle at 50% 36%, #FFFDF7 0%, #FAEEDC 64%, #F4E4D1 100%);
+    border-color: rgba(255, 255, 255, .16);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .55);
+  }
+
+  .hero-mochi {
+    position: relative; flex: 0 0 100px; width: 100px;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    margin: 3px 0 0 4px;
+  }
+  .hero-mochi .mochi-sticker {
+    position: relative; width: 100px; height: 100px; flex: 0 0 100px;
+    animation: bob 5.5s ease-in-out infinite;
+    cursor: pointer;
+  }
+  .hero-mochi.hop .mochi-sticker { animation: hop .5s cubic-bezier(.3,1.5,.4,1); }
+  .hero-mochi .say {
+    white-space: nowrap; font-size: 9.5px; font-weight: 500; letter-spacing: .01em;
+    color: var(--rose-deep); background: var(--card);
+    border: 1px solid var(--p-line); border-radius: 999px; padding: 2px 8px;
+    box-shadow: var(--shadow-sm); transform: rotate(-2.5deg);
+  }
+  .hero-mochi .pop-hrt {
+    position: absolute; left: 50%; top: 2px; transform: translateX(-50%);
+    font-size: 15px; opacity: 0; pointer-events: none;
+  }
+  .hero-mochi.hop .pop-hrt { animation: floatUp .9s ease-out both; }
 
   /* ── 편지 쓰기 ──────────────────────── */
   .compose {
@@ -403,6 +452,9 @@
     padding: 34px 20px 30px; text-align: center;
   }
   .empty .env { font-size: 30px; display: block; margin-bottom: 10px; opacity: .9; }
+  .empty .empty-mochi {
+    width: 88px; height: 88px; margin: 0 auto 12px; display: grid;
+  }
   .empty b {
     display: block; font-family: "Noto Serif KR", serif; font-weight: 500;
     font-size: 13.5px; color: var(--ink); margin-bottom: 5px; letter-spacing: -.01em;
@@ -432,6 +484,20 @@
     margin: 14px 0 0; font-size: 10px; color: var(--ink-faint); letter-spacing: .14em;
     opacity: .8;
   }
+  .foot-mochi {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    margin: 16px 0 0;
+  }
+  .foot-mochi .mochi-sticker {
+    width: 42px; height: 42px; flex: 0 0 42px; padding: 3px;
+    transform: rotate(-6deg);
+    box-shadow: 0 4px 10px rgba(112, 76, 84, .10);
+  }
+  html[data-night="1"] .foot-mochi .mochi-sticker { box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+  .foot-mochi .fm-say {
+    font-family: "Noto Serif KR", serif; font-size: 10.5px; color: var(--ink-faint);
+    letter-spacing: .01em; text-align: left; line-height: 1.5;
+  }
 
   /* ── 토스트 ─────────────────────────── */
   .toast {
@@ -452,6 +518,21 @@
   @keyframes shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
   @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
   @keyframes flap { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  @keyframes bob {
+    0%,100% { transform: translateY(0) rotate(-1.6deg); }
+    50% { transform: translateY(-4px) rotate(1.6deg); }
+  }
+  @keyframes hop {
+    0% { transform: translateY(0) scale(1); }
+    38% { transform: translateY(-8px) scale(1.05); }
+    70% { transform: translateY(0) scale(.97); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 4px) scale(.7); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(1.1); }
+  }
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: .001s !important; transition-duration: .001s !important; }
   }
@@ -461,7 +542,7 @@
 <div class="app">
   <header class="top" id="top">
     <div class="brand">
-      <div class="mark" aria-hidden="true">💌</div>
+      <div class="mark" aria-hidden="true"><img src="assets/mochi-letter.png" alt=""></div>
       <div>
         <h1>마음레터</h1>
         <p>MAUM LETTER</p>
@@ -473,9 +554,18 @@
   </header>
 
   <section class="intro">
-    <span class="eyebrow">@maum.letter</span>
-    <h2>오늘, 어떤 위로가<br><em>듣고 싶나요?</em></h2>
-    <p class="sub">적어 두면 누군가 답장을 보내 줄 거예요. 여기서는 천천히 말해도 괜찮아요.</p>
+    <div class="intro-txt">
+      <span class="eyebrow">@maum.letter</span>
+      <h2>오늘, 어떤 위로가<br><em>듣고 싶나요?</em></h2>
+      <p class="sub">적어 두면 누군가 답장을 보내 줄 거예요. 여기서는 천천히 말해도 괜찮아요.</p>
+    </div>
+    <div class="hero-mochi" id="heroMochi">
+      <div class="mochi-sticker" role="img" aria-label="편지를 안고 웃고 있는 마음레터의 마스코트 모찌">
+        <img src="assets/mochi-letter.png" alt="">
+        <span class="pop-hrt" aria-hidden="true">🤍</span>
+      </div>
+      <span class="say" aria-hidden="true">안녕, 나는 모찌야</span>
+    </div>
   </section>
 
   <section class="compose" id="compose">
@@ -535,6 +625,10 @@
   </section>
 
   <footer class="help">
+    <p class="foot-mochi">
+      <span class="mochi-sticker" aria-hidden="true"><img src="assets/mochi-thumbs.png" alt=""></span>
+      <span class="fm-say">오늘도 충분히 잘하고 있어요<br>모찌가 옆에 있을게요 🤍</span>
+    </p>
     <p class="line1">많이 힘든 마음이 든다면, 혼자 견디지 않아도 돼요.</p>
     <p class="line2">
       <a href="tel:109">자살예방상담 109</a>
@@ -736,7 +830,9 @@
     }).catch(function () {
       if (!state.loaded) {
         feedEl.innerHTML =
-          '<div class="empty"><span class="env">📭</span><b>우체통이 잠시 쉬고 있어요</b>' +
+          '<div class="empty"><div class="mochi-sticker empty-mochi" aria-hidden="true">' +
+            '<img src="assets/mochi-hug.png" alt=""></div>' +
+            '<b>우체통이 잠시 쉬고 있어요</b>' +
           '<span>연결이 돌아오면 편지가 다시 도착해요.</span></div>';
         state.loaded = true;
       }
@@ -811,7 +907,9 @@
     countEl.textContent = String(state.posts.length);
     if (!state.posts.length) {
       feedEl.innerHTML =
-        '<div class="empty"><span class="env">📮</span><b>아직 도착한 편지가 없어요</b>' +
+        '<div class="empty"><div class="mochi-sticker empty-mochi" aria-hidden="true">' +
+          '<img src="assets/mochi-hug.png" alt=""></div>' +
+          '<b>아직 도착한 편지가 없어요</b>' +
         '<span>오늘의 마음을 첫 편지로 남겨 볼까요?<br>누군가 꼭 답장을 보내 줄 거예요.</span></div>';
       return;
     }
@@ -1081,6 +1179,19 @@
   nightBtn.addEventListener("click", function () {
     applyNight(document.documentElement.getAttribute("data-night") !== "1", true);
   });
+
+  /* ── 모찌 인사 ──────────────────────── */
+  var heroMochi = document.getElementById("heroMochi");
+  if (heroMochi) {
+    heroMochi.addEventListener("click", function () {
+      heroMochi.classList.remove("hop");
+      void heroMochi.offsetWidth;
+      heroMochi.classList.add("hop");
+    });
+    heroMochi.addEventListener("animationend", function (e) {
+      if (e.animationName === "hop") heroMochi.classList.remove("hop");
+    });
+  }
 
   /* 헤더 스크롤 그림자 */
   var topEl = document.getElementById("top");

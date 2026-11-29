@@ -3,40 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>💌 마음레터 — 오늘의 위로를 편지로</title>
-<meta name="description" content="오늘 듣고 싶은 위로를 적어 두면, 누군가 답장을 보내 줄 거예요. @maum.letter">
+<title>💌 마음레터 — 오늘의 사소한 이야기</title>
+<meta name="description" content="내 얘기 같은 특징이나 오늘 겪은 사소한 일, 편하게 적고 가는 곳. @maum.letter">
 <meta property="og:title" content="💌 마음레터">
-<meta property="og:description" content="오늘 듣고 싶은 위로를 적어 두면, 누군가 답장을 보내 줄 거예요.">
-<meta name="theme-color" content="#F7F3F0" id="themeColor">
+<meta property="og:description" content="내 얘기 같은 특징이나 오늘 겪은 사소한 일, 편하게 적고 가는 곳.">
+<meta name="theme-color" content="#FFF9F5" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="assets/mochi-letter.png">
 <link rel="apple-touch-icon" href="assets/mochi-letter.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nunito:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
-    --bg: #F7F3F0;
-    --bg-deep: #EFE7E2;
-    --card: #FFFDFB;
-    --ink: #302A2E;
-    --ink-soft: #7C6B71;
-    --ink-faint: #A79A9E;
-    --rose: #D46C94;
-    --rose-deep: #A6707C;
-    --line: rgba(48, 42, 46, .10);
-    --line-soft: rgba(48, 42, 46, .06);
-    --shadow: 0 10px 30px rgba(112, 76, 84, .09);
-    --shadow-sm: 0 4px 14px rgba(112, 76, 84, .07);
-    --p-cream: #FFFDFB;
-    --p-rose: #FDF1F4;
-    --p-lavender: #F5F0FA;
-    --p-sage: #F1F6EF;
-    --p-line: rgba(48, 42, 46, .085);
-    --hl: rgba(212, 108, 148, .10);
-    --btn-ink: #FFF9F7;
+    --f-title: "Jua", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    --f-body: "Gowun Dodum", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    --f-ui: "Nunito", "Gowun Dodum", "Noto Sans KR", sans-serif;
+
+    --bg: #FFF9F5;
+    --bg-deep: #FBEDE5;
+    --card: #FFFEFD;
+    --ink: #352E36;
+    --ink-soft: #7E6C76;
+    --ink-faint: #AC9CA4;
+    --rose: #F0729D;
+    --rose-deep: #C86A8B;
+    --line: rgba(53, 46, 54, .10);
+    --line-soft: rgba(53, 46, 54, .06);
+    --shadow: 0 10px 30px rgba(190, 120, 145, .10);
+    --shadow-sm: 0 4px 14px rgba(190, 120, 145, .08);
+    --p-cream: #FFFEFD;
+    --p-rose: #FFF0F5;
+    --p-lavender: #F6F1FE;
+    --p-sage: #EFF8F1;
+    --p-line: rgba(53, 46, 54, .085);
+    --hl: rgba(240, 114, 157, .12);
+    --btn-ink: #FFFFFF;
   }
   html[data-night="1"] {
     --bg: #1A1519;
@@ -65,7 +69,7 @@
   html::-webkit-scrollbar { width: 0; height: 0; }
   html { scrollbar-width: none; }
   body {
-    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-family: var(--f-body);
     background: var(--bg);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
@@ -77,9 +81,9 @@
     content: "";
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(680px 420px at 12% -6%, rgba(212, 108, 148, .09), transparent 62%),
-      radial-gradient(560px 420px at 96% 8%, rgba(166, 112, 124, .09), transparent 60%),
-      radial-gradient(700px 520px at 50% 108%, rgba(180, 170, 200, .10), transparent 65%);
+      radial-gradient(680px 420px at 12% -6%, rgba(255, 150, 190, .16), transparent 62%),
+      radial-gradient(560px 420px at 96% 8%, rgba(255, 190, 150, .14), transparent 60%),
+      radial-gradient(700px 520px at 50% 108%, rgba(190, 175, 240, .13), transparent 65%);
   }
   html[data-night="1"] body::before {
     background:
@@ -121,19 +125,19 @@
     border-color: rgba(255, 255, 255, .16);
   }
   .brand h1 {
-    margin: 0; font-family: "Noto Serif KR", serif; font-weight: 600;
-    font-size: 19px; letter-spacing: -.015em; line-height: 1.15;
+    margin: 0; font-family: var(--f-title); font-weight: 400;
+    font-size: 19px; letter-spacing: .01em; line-height: 1.2;
   }
   .brand p {
-    margin: 1px 0 0; font-size: 10.5px; color: var(--ink-faint);
-    letter-spacing: .085em; font-weight: 400;
+    margin: 0 0 0 1px; font-family: var(--f-ui); font-size: 9px; color: var(--ink-faint);
+    letter-spacing: .16em; font-weight: 700;
   }
   .night-btn {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
     height: 34px; padding: 0 12px; cursor: pointer;
     border: 1px solid var(--p-line); border-radius: 999px;
     background: var(--card); color: var(--ink-soft);
-    font-family: inherit; font-size: 11.5px; font-weight: 500; letter-spacing: .02em;
+    font-family: var(--f-title); font-size: 12px; font-weight: 400; letter-spacing: .01em;
     box-shadow: var(--shadow-sm);
     transition: transform .16s ease, background .3s ease, color .3s ease, border-color .3s;
   }
@@ -150,20 +154,20 @@
   .intro .eyebrow { margin-top: 2px; }
   .intro .eyebrow {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 10.5px; letter-spacing: .13em; color: var(--rose-deep);
-    font-weight: 500; text-transform: uppercase;
+    font-family: var(--f-ui); font-size: 10px; letter-spacing: .16em; color: var(--rose-deep);
+    font-weight: 700; text-transform: uppercase;
   }
   .intro .eyebrow::before {
     content: ""; width: 16px; height: 1px; background: var(--rose-deep); opacity: .5;
   }
   .intro h2 {
-    margin: 9px 0 0; font-family: "Noto Serif KR", serif;
-    font-weight: 500; font-size: 23px; line-height: 1.42; letter-spacing: -.02em;
+    margin: 7px 0 0; font-family: var(--f-title);
+    font-weight: 400; font-size: 22px; line-height: 1.46; letter-spacing: .005em;
   }
   .intro h2 em { font-style: normal; color: var(--rose); }
   .intro .sub {
-    margin: 8px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.7;
-    max-width: 320px;
+    margin: 7px 0 0; font-family: var(--f-body); font-size: 12.5px; color: var(--ink-soft);
+    line-height: 1.72; max-width: 320px;
   }
 
   /* ── 모찌 스티커 ─────────────────────── */
@@ -193,7 +197,7 @@
   }
   .hero-mochi.hop .mochi-sticker { animation: hop .5s cubic-bezier(.3,1.5,.4,1); }
   .hero-mochi .say {
-    white-space: nowrap; font-size: 9px; font-weight: 500; letter-spacing: 0;
+    white-space: nowrap; font-family: var(--f-title); font-size: 9.5px; font-weight: 400; letter-spacing: .01em;
     color: var(--rose-deep); background: var(--card);
     border: 1px solid var(--p-line); border-radius: 999px; padding: 2px 7px;
     box-shadow: var(--shadow-sm); transform: rotate(-2.5deg);
@@ -231,10 +235,10 @@
     position: relative; z-index: 1; margin-bottom: 9px;
   }
   .compose .topline .lab {
-    font-size: 10.5px; letter-spacing: .12em; color: var(--ink-faint); font-weight: 500;
+    font-family: var(--f-title); font-size: 11px; letter-spacing: .02em; color: var(--ink-faint); font-weight: 400;
   }
   .stampmark {
-    font-size: 10px; letter-spacing: .06em; color: var(--rose-deep);
+    font-family: var(--f-ui); font-size: 9px; font-weight: 700; letter-spacing: .13em; color: var(--rose-deep);
     border: 1px dashed color-mix(in srgb, var(--rose-deep) 40%, transparent);
     border-radius: 4px; padding: 2px 6px; transform: rotate(-2.5deg);
     opacity: .85;
@@ -243,11 +247,11 @@
     position: relative; z-index: 1;
     display: block; width: 100%; min-height: 92px; max-height: 260px; resize: none;
     background: transparent; border: 0; outline: none; padding: 2px 1px 0;
-    font-family: "Noto Serif KR", serif; font-weight: 400;
-    font-size: 14.5px; line-height: 1.88; color: var(--ink);
-    letter-spacing: -.005em;
+    font-family: var(--f-body); font-weight: 400;
+    font-size: 15px; line-height: 1.82; color: var(--ink);
+    letter-spacing: 0;
   }
-  #letterInput::placeholder { color: var(--ink-faint); font-weight: 300; opacity: .95; }
+  #letterInput::placeholder { color: var(--ink-faint); font-weight: 400; opacity: .9; }
   .paper-foot {
     position: relative; z-index: 1;
     display: flex; justify-content: flex-end; align-items: center;
@@ -260,15 +264,15 @@
   .field { margin-top: 13px; }
   .field .lab {
     display: flex; align-items: baseline; gap: 6px;
-    font-size: 11.5px; font-weight: 500; color: var(--ink-soft); letter-spacing: .02em;
+    font-family: var(--f-title); font-size: 12px; font-weight: 400; color: var(--ink-soft); letter-spacing: .01em;
     margin-bottom: 8px;
   }
   .field .lab em {
-    font-style: normal; font-size: 10px; color: var(--ink-faint); font-weight: 400;
+    font-style: normal; font-family: var(--f-body); font-size: 9.5px; color: var(--ink-faint); font-weight: 400;
   }
   .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .chip {
-    cursor: pointer; font-family: inherit; font-size: 11.5px; font-weight: 400;
+    cursor: pointer; font-family: var(--f-title); font-size: 11.5px; font-weight: 400;
     color: var(--ink-soft); background: transparent;
     border: 1px solid var(--line); border-radius: 999px;
     padding: 7px 4px; line-height: 1.2; text-align: center;
@@ -292,7 +296,7 @@
     border: 1px solid rgba(48,42,46,.10);
     box-shadow: inset 0 1px 2px rgba(255,255,255,.6);
   }
-  .sw .nm { font-size: 9.5px; color: var(--ink-faint); letter-spacing: .02em; }
+  .sw .nm { font-family: var(--f-title); font-size: 9.5px; color: var(--ink-faint); letter-spacing: .02em; }
   .sw[aria-pressed="true"] {
     border-color: color-mix(in srgb, var(--rose) 46%, transparent);
     background: var(--hl);
@@ -311,11 +315,11 @@
 
   .send {
     position: relative; z-index: 1;
-    width: 100%; margin-top: 13px; height: 45px; cursor: pointer;
-    border: 0; border-radius: 13px; color: var(--btn-ink);
-    background: linear-gradient(180deg, #DB7BA0, #C95E8A);
-    font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: .01em;
-    box-shadow: 0 8px 18px rgba(201, 94, 138, .26);
+    width: 100%; margin-top: 13px; height: 46px; cursor: pointer;
+    border: 0; border-radius: 15px; color: var(--btn-ink);
+    background: linear-gradient(180deg, #FA8FB5, #EE6C99);
+    font-family: var(--f-title); font-size: 15px; font-weight: 400; letter-spacing: .02em;
+    box-shadow: 0 8px 18px rgba(238, 108, 153, .26);
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     transition: transform .15s ease, box-shadow .2s, opacity .2s, filter .2s;
   }
@@ -335,15 +339,15 @@
     padding: 0 3px 12px;
   }
   .sec-head h3 {
-    margin: 0; font-family: "Noto Serif KR", serif; font-weight: 600;
-    font-size: 16.5px; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px;
+    margin: 0; font-family: var(--f-title); font-weight: 400;
+    font-size: 18px; letter-spacing: .01em; display: flex; align-items: center; gap: 6px;
   }
   .sec-head h3 .n {
-    font-family: "Noto Sans KR", sans-serif; font-size: 10.5px; font-weight: 500;
+    font-family: var(--f-ui); font-size: 10.5px; font-weight: 700;
     color: var(--rose); background: var(--hl); border-radius: 999px;
     padding: 2px 7px; letter-spacing: .02em;
   }
-  .sec-head .hint { font-size: 10.5px; color: var(--ink-faint); letter-spacing: .02em; }
+  .sec-head .hint { font-family: var(--f-body); font-size: 10.5px; color: var(--ink-faint); letter-spacing: 0; }
 
   .feed { display: flex; flex-direction: column; gap: 12px; }
 
@@ -372,14 +376,14 @@
   }
   .tag {
     display: inline-flex; align-items: center;
-    font-size: 10.5px; font-weight: 500; letter-spacing: .01em;
+    font-family: var(--f-title); font-size: 10.5px; font-weight: 400; letter-spacing: .01em;
     color: var(--rose-deep); background: color-mix(in srgb, var(--rose) 11%, transparent);
     border-radius: 999px; padding: 3px 8px; white-space: nowrap;
   }
-  .letter .when { font-size: 10px; color: var(--ink-faint); letter-spacing: .03em; flex: 0 0 auto; }
+  .letter .when { font-family: var(--f-ui); font-size: 9.5px; color: var(--ink-faint); letter-spacing: .03em; flex: 0 0 auto; }
   .letter .body {
-    font-family: "Noto Serif KR", serif; font-weight: 400;
-    font-size: 14px; line-height: 1.92; letter-spacing: -.005em;
+    font-family: var(--f-body); font-weight: 400;
+    font-size: 14.5px; line-height: 1.86; letter-spacing: 0;
     color: var(--ink); white-space: pre-wrap; word-break: break-word;
     margin: 0 0 10px;
   }
@@ -387,20 +391,20 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding-top: 9px; border-top: 1px dashed var(--p-line);
   }
-  .who { font-size: 11px; color: var(--ink-soft); letter-spacing: .01em; min-width: 0;
+  .who { font-family: var(--f-body); font-size: 11px; color: var(--ink-soft); letter-spacing: .01em; min-width: 0;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .acts { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
   .act {
     cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 4px;
     background: transparent; border: 0; border-radius: 9px; padding: 5px 7px;
-    color: var(--ink-soft); font-size: 11.5px; font-weight: 500; letter-spacing: .01em;
+    color: var(--ink-soft); font-family: var(--f-title); font-size: 11.5px; font-weight: 400; letter-spacing: .01em;
     transition: background .18s, color .18s, transform .15s;
   }
   .act:active { transform: scale(.94); }
   .act .emo { font-size: 13px; line-height: 1; }
   .act .hrt { font-size: 14.5px; line-height: 1; color: var(--rose-deep); opacity: .72; letter-spacing: 0; }
   .act[data-on="1"] .hrt { color: var(--rose); opacity: 1; }
-  .act .num { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .act .num { font-family: var(--f-ui); font-size: 10.5px; font-weight: 600; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
   .act[data-on="1"] { color: var(--rose); background: var(--hl); }
   .act[data-on="1"] .num { color: var(--rose); }
   .act.pop .emo { animation: pop .42s cubic-bezier(.3,1.6,.4,1); }
@@ -418,14 +422,14 @@
   }
   html[data-night="1"] .reply { background: rgba(255,255,255,.035); }
   .reply p {
-    margin: 0; font-family: "Noto Serif KR", serif; font-size: 12.8px;
-    line-height: 1.8; color: var(--ink); white-space: pre-wrap; word-break: break-word;
+    margin: 0; font-family: var(--f-body); font-size: 13px;
+    line-height: 1.78; color: var(--ink); white-space: pre-wrap; word-break: break-word;
   }
-  .reply .meta { display: block; margin-top: 3px; font-size: 10px; color: var(--ink-faint); letter-spacing: .02em; }
+  .reply .meta { display: block; margin-top: 3px; font-family: var(--f-body); font-size: 10px; color: var(--ink-faint); letter-spacing: .02em; }
   .reply-form { margin-top: 9px; display: flex; flex-direction: column; gap: 7px; }
   .reply-form textarea {
-    width: 100%; min-height: 60px; resize: none; font-family: "Noto Serif KR", serif;
-    font-size: 12.8px; line-height: 1.75; color: var(--ink);
+    width: 100%; min-height: 60px; resize: none; font-family: var(--f-body);
+    font-size: 13px; line-height: 1.72; color: var(--ink);
     background: color-mix(in srgb, var(--card) 70%, transparent);
     border: 1px solid var(--p-line); border-radius: 11px;
     padding: 9px 11px; outline: none; transition: border-color .2s;
@@ -434,11 +438,11 @@
   .reply-form textarea::placeholder { color: var(--ink-faint); }
   .reply-form textarea:focus { border-color: color-mix(in srgb, var(--rose) 50%, transparent); }
   .reply-form .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .reply-form .tip { font-size: 10px; color: var(--ink-faint); letter-spacing: .02em; }
+  .reply-form .tip { font-family: var(--f-body); font-size: 10px; color: var(--ink-faint); letter-spacing: .02em; }
   .reply-form button {
-    cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600;
-    color: var(--btn-ink); background: linear-gradient(180deg, #DB7BA0, #C95E8A);
-    border: 0; border-radius: 9px; padding: 7px 13px; letter-spacing: .01em;
+    cursor: pointer; font-family: var(--f-title); font-size: 12.5px; font-weight: 400;
+    color: var(--btn-ink); background: linear-gradient(180deg, #FA8FB5, #EE6C99);
+    border: 0; border-radius: 10px; padding: 7px 13px; letter-spacing: .01em;
     transition: transform .15s, opacity .2s;
   }
   html[data-night="1"] .reply-form button { background: linear-gradient(180deg, #EE9DBC, #DD80A6); }
@@ -456,10 +460,10 @@
     width: 88px; height: 88px; margin: 0 auto 12px; display: grid;
   }
   .empty b {
-    display: block; font-family: "Noto Serif KR", serif; font-weight: 500;
-    font-size: 13.5px; color: var(--ink); margin-bottom: 5px; letter-spacing: -.01em;
+    display: block; font-family: var(--f-title); font-weight: 400;
+    font-size: 14.5px; color: var(--ink); margin-bottom: 4px; letter-spacing: .01em;
   }
-  .empty span { font-size: 11.5px; color: var(--ink-faint); line-height: 1.7; }
+  .empty span { font-family: var(--f-body); font-size: 11.5px; color: var(--ink-faint); line-height: 1.7; }
 
   .skel { border-radius: 18px; height: 104px; border: 1px solid var(--p-line);
     background: linear-gradient(100deg, var(--card) 30%, var(--bg-deep) 48%, var(--card) 66%);
@@ -467,22 +471,19 @@
 
   /* ── 도움 안내 ──────────────────────── */
   .help {
-    margin: 34px 0 0; padding: 18px 4px 0; text-align: center;
+    margin: 30px 0 0; padding: 15px 4px 0; text-align: center;
     border-top: 1px solid var(--line-soft);
   }
-  .help .line1 {
-    font-family: "Noto Serif KR", serif; font-size: 12px; line-height: 1.8;
-    color: var(--ink-soft); letter-spacing: -.005em; margin: 0 0 10px;
-  }
   .help .line2 {
-    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-    font-size: 11px; color: var(--ink-soft); letter-spacing: .01em; margin: 0;
+    display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+    font-family: var(--f-ui); font-size: 9.5px; color: var(--ink-faint);
+    letter-spacing: .02em; margin: 0; opacity: .78;
   }
-  .help a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+  .help a { color: var(--ink-faint); text-decoration: none; border-bottom: 1px solid var(--line-soft); padding-bottom: 1px; }
   .help .dotsep { color: var(--line); }
   .help .credit {
-    margin: 14px 0 0; font-size: 10px; color: var(--ink-faint); letter-spacing: .14em;
-    opacity: .8;
+    margin: 11px 0 0; font-family: var(--f-ui); font-size: 9px; color: var(--ink-faint);
+    letter-spacing: .18em; opacity: .6;
   }
   .foot-mochi {
     display: flex; align-items: center; justify-content: center; gap: 9px;
@@ -495,8 +496,8 @@
   }
   html[data-night="1"] .foot-mochi .mochi-sticker { box-shadow: 0 4px 12px rgba(0,0,0,.3); }
   .foot-mochi .fm-say {
-    font-family: "Noto Serif KR", serif; font-size: 10.5px; color: var(--ink-faint);
-    letter-spacing: .01em; text-align: left; line-height: 1.5;
+    font-family: var(--f-title); font-size: 11.5px; color: var(--ink-soft);
+    letter-spacing: .015em; text-align: left; line-height: 1.55;
   }
 
   /* ── 토스트 ─────────────────────────── */
@@ -506,7 +507,7 @@
     max-width: min(340px, calc(100vw - 40px));
     padding: 10px 16px; border-radius: 999px;
     background: rgba(48, 42, 46, .92); color: #FFF9F7;
-    font-size: 12px; font-weight: 400; letter-spacing: .01em; text-align: center;
+    font-family: var(--f-title); font-size: 12.5px; font-weight: 400; letter-spacing: .01em; text-align: center;
     box-shadow: 0 10px 26px rgba(0,0,0,.22);
     opacity: 0; pointer-events: none; transition: opacity .28s ease, transform .28s cubic-bezier(.22,.9,.3,1);
   }
@@ -556,8 +557,8 @@
   <section class="intro">
     <div class="intro-txt">
       <span class="eyebrow">@maum.letter</span>
-      <h2>오늘, 어떤 위로가<br><em>듣고 싶나요?</em></h2>
-      <p class="sub">적어 두면 누군가 답장을 보내 줄 거예요. 여기서는 천천히 말해도 괜찮아요.</p>
+      <h2>오늘, 어떤 이야기를<br><em>남기고 싶나요?</em></h2>
+      <p class="sub">내 얘기 같은 특징이나 오늘 겪은 사소한 일, 편하게 적고 가요.</p>
     </div>
     <div class="hero-mochi" id="heroMochi">
       <div class="mochi-sticker" role="img" aria-label="편지를 안고 웃고 있는 마음레터의 마스코트 모찌">
@@ -570,21 +571,21 @@
 
   <section class="compose" id="compose">
     <div class="topline">
-      <span class="lab">TO. 오늘의 나에게</span>
+      <span class="lab">TO. 나의 오늘</span>
       <span class="stampmark">MAUM POST</span>
     </div>
     <textarea id="letterInput" maxlength="300" rows="3"
-      placeholder="예) 괜찮아, 오늘 하루도 충분히 잘 버텼어 라고 듣고 싶어요"></textarea>
+      placeholder="예) 집 문 닫자마자 기운 다 빠지는 사람 나만 그래?"></textarea>
     <div class="paper-foot"><span id="count">0 / 300</span></div>
 
     <div class="field">
-      <span class="lab">기분 태그 <em>선택</em></span>
+      <span class="lab">주제 태그 <em>선택</em></span>
       <div class="chips" id="moodChips">
-        <button class="chip" type="button" data-tag="#지친하루" aria-pressed="false">#지친하루</button>
-        <button class="chip" type="button" data-tag="#혼자참는날" aria-pressed="false">#혼자참는날</button>
-        <button class="chip" type="button" data-tag="#그냥위로" aria-pressed="false">#그냥위로</button>
-        <button class="chip" type="button" data-tag="#응원필요" aria-pressed="false">#응원필요</button>
-        <button class="chip" type="button" data-tag="#말못한진심" aria-pressed="false">#말못한진심</button>
+        <button class="chip" type="button" data-tag="#내얘기" aria-pressed="false">#내얘기</button>
+        <button class="chip" type="button" data-tag="#특징모음" aria-pressed="false">#특징모음</button>
+        <button class="chip" type="button" data-tag="#웃픈경험" aria-pressed="false">#웃픈경험</button>
+        <button class="chip" type="button" data-tag="#소소한일상" aria-pressed="false">#소소한일상</button>
+        <button class="chip" type="button" data-tag="#공감구함" aria-pressed="false">#공감구함</button>
       </div>
     </div>
 
@@ -592,16 +593,16 @@
       <span class="lab">편지지 색</span>
       <div class="swatches" id="paperChips">
         <button class="sw" type="button" data-paper="cream" aria-pressed="true">
-          <span class="dot" style="background:#FFFDFB"></span><span class="nm">크림</span>
+          <span class="dot" style="background:#FFFEFD"></span><span class="nm">크림</span>
         </button>
         <button class="sw" type="button" data-paper="rose" aria-pressed="false">
-          <span class="dot" style="background:#FDF1F4"></span><span class="nm">로즈</span>
+          <span class="dot" style="background:#FFF0F5"></span><span class="nm">로즈</span>
         </button>
         <button class="sw" type="button" data-paper="lavender" aria-pressed="false">
-          <span class="dot" style="background:#F5F0FA"></span><span class="nm">라벤더</span>
+          <span class="dot" style="background:#F6F1FE"></span><span class="nm">라벤더</span>
         </button>
         <button class="sw" type="button" data-paper="sage" aria-pressed="false">
-          <span class="dot" style="background:#F1F6EF"></span><span class="nm">세이지</span>
+          <span class="dot" style="background:#EFF8F1"></span><span class="nm">세이지</span>
         </button>
       </div>
     </div>
@@ -619,7 +620,7 @@
   <section class="mailbox">
     <div class="sec-head">
       <h3>📮 우체통 <span class="n" id="mailCount">0</span></h3>
-      <span class="hint">따뜻한 답장을 남겨 주세요</span>
+      <span class="hint">공감이나 한마디 답장을 남겨 보세요</span>
     </div>
     <div class="feed" id="feed"></div>
   </section>
@@ -627,9 +628,8 @@
   <footer class="help">
     <p class="foot-mochi">
       <span class="mochi-sticker" aria-hidden="true"><img src="assets/mochi-thumbs.png" alt=""></span>
-      <span class="fm-say">오늘도 충분히 잘하고 있어요<br>모찌가 옆에 있을게요 🤍</span>
+      <span class="fm-say">오늘도 사소한 하루를 함께 나눠요 🤍</span>
     </p>
-    <p class="line1">많이 힘든 마음이 든다면, 혼자 견디지 않아도 돼요.</p>
     <p class="line2">
       <a href="tel:109">자살예방상담 109</a>
       <span class="dotsep">·</span>
@@ -854,7 +854,7 @@
       list +
       '<div class="reply-form">' +
         '<textarea data-reply-input="' + esc(p.id) + '" maxlength="200" rows="2" ' +
-          'placeholder="따뜻한 한마디를 남겨 주세요"></textarea>' +
+          'placeholder="공감이나 한마디 남겨 주세요"></textarea>' +
         '<div class="row"><span class="tip">짧아도 괜찮아요</span>' +
           '<button type="button" data-act="send-reply" data-id="' + esc(p.id) + '">답장 보내기</button>' +
         '</div>' +
@@ -909,8 +909,8 @@
       feedEl.innerHTML =
         '<div class="empty"><div class="mochi-sticker empty-mochi" aria-hidden="true">' +
           '<img src="assets/mochi-hug.png" alt=""></div>' +
-          '<b>아직 도착한 편지가 없어요</b>' +
-        '<span>오늘의 마음을 첫 편지로 남겨 볼까요?<br>누군가 꼭 답장을 보내 줄 거예요.</span></div>';
+          '<b>아직 도착한 이야기가 없어요</b>' +
+        '<span>오늘 겪은 일, 첫 이야기로 남겨 볼까요?<br>누군가 공감 한마디를 남겨 줄 거예요.</span></div>';
       return;
     }
     feedEl.innerHTML = state.posts.map(cardMarkup).join("");
@@ -1173,7 +1173,7 @@
     nightBtn.setAttribute("aria-label", on ? "밤모드 끄기" : "밤모드 켜기");
     nightIco.textContent = on ? "☀️" : "🌙";
     nightTxt.textContent = on ? "낮모드" : "밤모드";
-    themeColor.setAttribute("content", on ? "#1A1519" : "#F7F3F0");
+    themeColor.setAttribute("content", on ? "#1A1519" : "#FFF9F5");
     if (save) lsSet(LS_NIGHT, on ? 1 : 0);
   }
   nightBtn.addEventListener("click", function () {

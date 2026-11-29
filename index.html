@@ -348,7 +348,9 @@
     transition: background .18s, color .18s, transform .15s;
   }
   .act:active { transform: scale(.94); }
-  .act .emo { font-size: 13px; line-height: 1; filter: drop-shadow(0 0 1px rgba(78, 60, 66, .30)); }
+  .act .emo { font-size: 13px; line-height: 1; }
+  .act .hrt { font-size: 14.5px; line-height: 1; color: var(--rose-deep); opacity: .72; letter-spacing: 0; }
+  .act[data-on="1"] .hrt { color: var(--rose); opacity: 1; }
   .act .num { font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
   .act[data-on="1"] { color: var(--rose); background: var(--hl); }
   .act[data-on="1"] .num { color: var(--rose); }
@@ -776,7 +778,7 @@
         '<div class="acts">' +
           '<button class="act" type="button" data-act="hug" data-id="' + esc(p.id) + '" data-on="' + hugged + '" ' +
             'aria-pressed="' + (hugged ? "true" : "false") + '" aria-label="토닥토닥">' +
-            '<span class="emo">' + (hugged ? "💗" : "🤍") + '</span><span class="num">' + p.hugs + '</span></button>' +
+            '<span class="emo hrt">' + (hugged ? "♥" : "♡") + '</span><span class="num">' + p.hugs + '</span></button>' +
           '<button class="act" type="button" data-act="reply" data-id="' + esc(p.id) + '" ' +
             'data-on="' + (state.threads[p.id] ? "1" : "0") + '" aria-label="답장 쓰기" ' +
             'aria-expanded="' + (state.threads[p.id] ? "true" : "false") + '">' +
@@ -844,7 +846,7 @@
 
     btn.setAttribute("data-on", on ? "0" : "1");
     btn.setAttribute("aria-pressed", on ? "false" : "true");
-    btn.querySelector(".emo").textContent = on ? "🤍" : "💗";
+    btn.querySelector(".hrt").textContent = on ? "♡" : "♥";
     btn.querySelector(".num").textContent = String(next);
     btn.classList.remove("pop");
     void btn.offsetWidth;
@@ -859,7 +861,7 @@
       lsSet(LS_HUG, state.hugs);
       btn.setAttribute("data-on", on ? "1" : "0");
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.querySelector(".emo").textContent = on ? "💗" : "🤍";
+      btn.querySelector(".hrt").textContent = on ? "♥" : "♡";
       btn.querySelector(".num").textContent = String(prev);
       toast("잠시 후 다시 눌러 주세요");
     });

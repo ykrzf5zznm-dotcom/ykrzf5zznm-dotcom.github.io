@@ -191,7 +191,7 @@
     font-size: 14px;
     box-shadow: var(--shadow-sm);
   }
-  .cheer p { margin: 0; font-size: 12.5px; color: #6E5563; line-height: 1.6; }
+  .cheer p { margin: 0; font-size: 12.5px; color: #6E5563; line-height: 1.6; word-break: keep-all; }
 
   /* ---------- 카드 헤더 ---------- */
   .card-head {
@@ -392,8 +392,8 @@
   .cup {
     width: 21px; height: 21px;
     border-radius: 7px 7px 9px 9px;
-    border: 1.2px solid rgba(240, 114, 157, .3);
-    background: #fff;
+    border: 1.2px solid rgba(120, 179, 219, .28);
+    background: #F6FBFE;
     font-size: 10px;
     display: grid; place-items: center;
     cursor: pointer;
@@ -452,7 +452,7 @@
     background: #fff; display: grid; place-items: center; font-size: 13px;
     box-shadow: var(--shadow-sm);
   }
-  .letter p { margin: 0; font-size: 12.5px; color: #6E5563; white-space: pre-line; }
+  .letter p { margin: 0; font-size: 12.5px; color: #6E5563; white-space: pre-line; word-break: keep-all; }
   .letter .from {
     display: block;
     font-size: 10px;
@@ -993,7 +993,7 @@
       '<div class="row-top"><span class="row-label">물 마시기</span>' +
       '<span class="row-val' + (water >= goal ? '' : ' mute') + '">' + water + ' / ' + goal + '잔</span></div>' +
       '<div class="cups">' + cups + '</div>' +
-      '<div class="tiny-note">' + (water >= goal ? '오늘 물 목표 달성! 🎉' : '여기서 눌러 보면 임시로 채워져요 · 진짜 기록은 로이한테 말만 해 🤍') + '</div>' +
+      '<div class="tiny-note">' + (water >= goal ? '오늘 물 목표 달성! 🎉' : '눌러서 임시로 채워 볼 수 있어요 · 진짜 기록은 로이한테 말만 🤍') + '</div>' +
       '</div></div>'
     );
 

@@ -253,7 +253,7 @@
 </header>
 
 <main id="stage">
-  <div id="frameWrap"><canvas id="canvas"></canvas></div>
+  <div id="frameWrap"><canvas id="canvas" role="img" aria-label="사진 꾸미기 캔버스"></canvas></div>
   <div id="hint">✏️ 사진 위를 쓱쓱 그려 봐!</div>
 </main>
 
@@ -263,6 +263,7 @@
     <div class="row"><span class="label">사진</span></div>
     <div class="row"><button class="big-btn" id="btnPick">📷 앨범에서 사진 고르기</button></div>
     <div class="row"><button class="big-btn soft" id="btnSample">🎨 파스텔 샘플로 시작하기</button></div>
+    <div class="row" style="margin-top:6px"><span class="label" style="line-height:1.5">💡 사진을 바꾸면 지금까지 꾸민 건 사라져! 저장 먼저 하는 게 안전해</span></div>
   </div>
 
   <!-- 펜 -->
@@ -538,25 +539,27 @@ function makeSamplePhoto() {
   const g = c.getContext("2d");
 
   const sky = g.createLinearGradient(0, 0, W * 0.3, H);
-  sky.addColorStop(0, "#FFC9DE");
-  sky.addColorStop(0.3, "#FFDFC9");
-  sky.addColorStop(0.58, "#F3E3FA");
-  sky.addColorStop(0.82, "#DFE9FA");
-  sky.addColorStop(1, "#CFE2F6");
+  sky.addColorStop(0, "#FFBBD6");
+  sky.addColorStop(0.3, "#FFD8BE");
+  sky.addColorStop(0.58, "#EFDBF8");
+  sky.addColorStop(0.82, "#D6E3FA");
+  sky.addColorStop(1, "#C2D8F2");
   g.fillStyle = sky;
   g.fillRect(0, 0, W, H);
 
   // warm sun
   const sx = W * 0.72, sy = H * 0.23;
   const halo = g.createRadialGradient(sx, sy, 20, sx, sy, W * 0.62);
-  halo.addColorStop(0, "rgba(255,247,206,0.95)");
-  halo.addColorStop(0.18, "rgba(255,238,190,0.55)");
-  halo.addColorStop(0.55, "rgba(255,232,210,0.18)");
+  halo.addColorStop(0, "rgba(255,247,206,0.75)");
+  halo.addColorStop(0.18, "rgba(255,238,190,0.42)");
+  halo.addColorStop(0.55, "rgba(255,232,210,0.14)");
   halo.addColorStop(1, "rgba(255,232,210,0)");
   g.fillStyle = halo;
   g.fillRect(0, 0, W, H);
 
-  g.fillStyle = "rgba(255,251,224,0.92)";
+  g.fillStyle = "rgba(255,226,168,0.34)";
+  g.beginPath(); g.arc(sx, sy, 130, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "rgba(255,248,215,0.96)";
   g.beginPath(); g.arc(sx, sy, 92, 0, Math.PI * 2); g.fill();
 
   // soft clouds
@@ -1584,6 +1587,47 @@ setTimeout(hideHint, 6000);
 /* =========================================================
    boot
    ========================================================= */
+function demo() {
+  state.strokes.length = 0;
+  state.items.length = 0;
+  state.sel = -1;
+
+  const dotPts = [];
+  for (let i = 0; i <= 48; i++) {
+    const t = i / 48;
+    dotPts.push([state.sw * (0.15 + 0.7 * t), state.sh * 0.638 + Math.sin(t * Math.PI) * state.sh * 0.02]);
+  }
+  state.strokes.push({ brush: "dot", color: "#FFFFFF", w: 11, pts: dotPts });
+
+  const gPts = [];
+  for (let i = 0; i <= 26; i++) {
+    const t = i / 26;
+    gPts.push([state.sw * (0.63 + 0.24 * t), state.sh * (0.30 - 0.07 * Math.sin(t * Math.PI))]);
+  }
+  state.strokes.push({ brush: "glitter", color: "#FFF3C4", w: 11, pts: gPts });
+
+  state.items.push({ kind: "sticker", type: "ribbon", x: state.sw * 0.19, y: state.sh * 0.115, size: state.sw * 0.25, rot: -0.22 });
+  state.items.push({ kind: "sticker", type: "sparkle", x: state.sw * 0.63, y: state.sh * 0.10, size: state.sw * 0.12, rot: 0.1 });
+  state.items.push({ kind: "sticker", type: "sparkle", x: state.sw * 0.84, y: state.sh * 0.20, size: state.sw * 0.08, rot: -0.2 });
+  state.items.push({ kind: "sticker", type: "heart", x: state.sw * 0.83, y: state.sh * 0.715, size: state.sw * 0.15, rot: 0.14 });
+  state.items.push({ kind: "sticker", type: "butterfly", x: state.sw * 0.15, y: state.sh * 0.70, size: state.sw * 0.16, rot: -0.12 });
+  state.items.push({ kind: "sticker", type: "flower", x: state.sw * 0.62, y: state.sh * 0.90, size: state.sw * 0.11, rot: 0.2 });
+
+  state.items.push({
+    kind: "text", text: "오늘도 수고했어 ♡", font: "Jua", color: "#FFFFFF", outline: true,
+    x: state.sw * 0.5, y: state.sh * 0.565, size: state.sw * 0.078, rot: -0.02
+  });
+  state.items.push({
+    kind: "text", text: "soft pastel day", font: "Gaegu", color: "#EE5D8C", outline: true,
+    x: state.sw * 0.5, y: state.sh * 0.685, size: state.sw * 0.05, rot: -0.02
+  });
+
+  history.length = 0;
+  syncPanel();
+  updateUndo();
+  draw();
+}
+
 function boot() {
   loadSample();
   syncPanel();
@@ -1604,7 +1648,7 @@ function boot() {
 }
 
 boot();
-window.__deco = { state, draw, layout, addSticker, saveImage };
+window.__deco = { state, draw, layout, addSticker, saveImage, demo, undo, setTool };
 })();
 </script>
 </body>

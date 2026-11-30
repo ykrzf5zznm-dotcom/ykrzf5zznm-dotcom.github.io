@@ -537,71 +537,88 @@ function makeSamplePhoto() {
   c.width = W; c.height = H;
   const g = c.getContext("2d");
 
-  const sky = g.createLinearGradient(0, 0, W * 0.35, H);
-  sky.addColorStop(0, "#FFDCE8");
-  sky.addColorStop(0.33, "#FFEBDD");
-  sky.addColorStop(0.68, "#F1E8FB");
-  sky.addColorStop(1, "#D9E9F8");
+  const sky = g.createLinearGradient(0, 0, W * 0.3, H);
+  sky.addColorStop(0, "#FFC9DE");
+  sky.addColorStop(0.3, "#FFDFC9");
+  sky.addColorStop(0.58, "#F3E3FA");
+  sky.addColorStop(0.82, "#DFE9FA");
+  sky.addColorStop(1, "#CFE2F6");
   g.fillStyle = sky;
   g.fillRect(0, 0, W, H);
 
-  // warm glow
-  const glow = g.createRadialGradient(W * 0.74, H * 0.22, 8, W * 0.74, H * 0.22, W * 0.55);
-  glow.addColorStop(0, "rgba(255,248,214,0.95)");
-  glow.addColorStop(0.45, "rgba(255,238,214,0.35)");
-  glow.addColorStop(1, "rgba(255,238,214,0)");
-  g.fillStyle = glow;
+  // warm sun
+  const sx = W * 0.72, sy = H * 0.23;
+  const halo = g.createRadialGradient(sx, sy, 20, sx, sy, W * 0.62);
+  halo.addColorStop(0, "rgba(255,247,206,0.95)");
+  halo.addColorStop(0.18, "rgba(255,238,190,0.55)");
+  halo.addColorStop(0.55, "rgba(255,232,210,0.18)");
+  halo.addColorStop(1, "rgba(255,232,210,0)");
+  g.fillStyle = halo;
   g.fillRect(0, 0, W, H);
 
-  // soft clouds
-  if ("filter" in g) g.filter = "blur(26px)";
-  g.fillStyle = "rgba(255,255,255,0.85)";
-  const clouds = [
-    [W * 0.2, H * 0.28, 210, 78],
-    [W * 0.72, H * 0.44, 250, 90],
-    [W * 0.42, H * 0.62, 190, 66],
-    [W * 0.86, H * 0.15, 150, 58]
-  ];
-  clouds.forEach(([x, y, rx, ry]) => {
-    g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(x - rx * 0.45, y + ry * 0.35, rx * 0.55, ry * 0.7, 0, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(x + rx * 0.4, y + ry * 0.3, rx * 0.5, ry * 0.62, 0, 0, Math.PI * 2); g.fill();
-  });
-  if ("filter" in g) g.filter = "none";
+  g.fillStyle = "rgba(255,251,224,0.92)";
+  g.beginPath(); g.arc(sx, sy, 92, 0, Math.PI * 2); g.fill();
 
-  // meadow hill
-  const hill = g.createLinearGradient(0, H * 0.72, 0, H);
-  hill.addColorStop(0, "#E9F3DC");
-  hill.addColorStop(1, "#D6EAC6");
-  g.fillStyle = hill;
+  // soft clouds
+  const blurred = "filter" in g;
+  if (blurred) g.filter = "blur(16px)";
+  const clouds = [
+    [W * 0.19, H * 0.30, 215, 74, 0.92],
+    [W * 0.55, H * 0.45, 250, 80, 0.80],
+    [W * 0.35, H * 0.60, 175, 58, 0.70],
+    [W * 0.88, H * 0.14, 140, 48, 0.75]
+  ];
+  clouds.forEach(([x, y, rx, ry, a]) => {
+    g.fillStyle = "rgba(255,255,255," + a + ")";
+    g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(x - rx * 0.5, y + ry * 0.4, rx * 0.5, ry * 0.75, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(x + rx * 0.45, y + ry * 0.32, rx * 0.46, ry * 0.62, 0, 0, Math.PI * 2); g.fill();
+  });
+  if (blurred) g.filter = "none";
+
+  // distant hills
+  const far = g.createLinearGradient(0, H * 0.66, 0, H * 0.86);
+  far.addColorStop(0, "#E6F1D8");
+  far.addColorStop(1, "#CFE6C1");
+  g.fillStyle = far;
+  g.beginPath();
+  g.moveTo(0, H * 0.82);
+  g.bezierCurveTo(W * 0.25, H * 0.70, W * 0.55, H * 0.86, W, H * 0.74);
+  g.lineTo(W, H); g.lineTo(0, H);
+  g.closePath(); g.fill();
+
+  // near meadow
+  const near = g.createLinearGradient(0, H * 0.8, 0, H);
+  near.addColorStop(0, "#D5EBBF");
+  near.addColorStop(1, "#B9DDA4");
+  g.fillStyle = near;
   g.beginPath();
   g.moveTo(0, H);
-  g.lineTo(0, H * 0.8);
-  g.bezierCurveTo(W * 0.28, H * 0.71, W * 0.62, H * 0.85, W, H * 0.76);
+  g.lineTo(0, H * 0.88);
+  g.bezierCurveTo(W * 0.30, H * 0.82, W * 0.60, H * 0.95, W, H * 0.86);
   g.lineTo(W, H);
-  g.closePath();
-  g.fill();
+  g.closePath(); g.fill();
 
-  // tiny flowers on the meadow
-  if ("filter" in g) g.filter = "blur(1.4px)";
-  const petals = ["#FFFFFF", "#FFD9E8", "#FFF0B8", "#FFFFFF"];
-  for (let i = 0; i < 42; i++) {
-    const x = (i * 173.7 % W);
-    const y = H * 0.8 + ((i * 97.3) % (H * 0.19));
-    const r = 6 + (i % 4) * 2.2;
+  // flowers
+  if (blurred) g.filter = "blur(1.6px)";
+  const petals = ["#FFFFFF", "#FFD9E8", "#FFF3BC", "#FFC8DC"];
+  for (let i = 0; i < 56; i++) {
+    const x = (i * 197.3) % W;
+    const y = H * 0.845 + ((i * 103.7) % (H * 0.15));
+    const r = 5 + (i % 4) * 2.4;
     g.fillStyle = petals[i % 4];
-    g.globalAlpha = 0.75;
+    g.globalAlpha = 0.9;
     g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
   }
   g.globalAlpha = 1;
-  if ("filter" in g) g.filter = "none";
+  if (blurred) g.filter = "none";
 
-  // bokeh dust
-  for (let i = 0; i < 26; i++) {
-    const x = (i * 311.7 % W);
-    const y = (i * 191.3 % (H * 0.75));
-    g.fillStyle = "rgba(255,255,255," + (0.18 + (i % 5) * 0.05) + ")";
-    g.beginPath(); g.arc(x, y, 4 + (i % 6) * 2.4, 0, Math.PI * 2); g.fill();
+  // soft bokeh dust
+  for (let i = 0; i < 30; i++) {
+    const x = (i * 311.7) % W;
+    const y = (i * 191.3) % (H * 0.72);
+    g.fillStyle = "rgba(255,255,255," + (0.22 + (i % 5) * 0.07) + ")";
+    g.beginPath(); g.arc(x, y, 5 + (i % 6) * 2.6, 0, Math.PI * 2); g.fill();
   }
 
   return c;
@@ -1030,7 +1047,7 @@ canvas.addEventListener("pointerdown", e => {
       startDist: Math.max(10, Math.hypot(p.x - b.cx, p.y - b.cy)),
       startAngle: Math.atan2(p.y - b.cy, p.x - b.cx)
     };
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     return;
   }
 
@@ -1043,7 +1060,7 @@ canvas.addEventListener("pointerdown", e => {
     drag = { base: { x: it.x, y: it.y }, px: p.x, py: p.y };
     syncPanel();
     draw();
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     return;
   }
 
@@ -1058,7 +1075,7 @@ canvas.addEventListener("pointerdown", e => {
     const s = { brush: state.brush, color: state.color, w: state.width, pts: [[p.x, p.y]] };
     state.strokes.push(s);
     mode = "draw";
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     draw();
   }
 });

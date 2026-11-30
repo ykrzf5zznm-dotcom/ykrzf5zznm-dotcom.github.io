@@ -5,8 +5,8 @@
     "month": "2026-12",
     "startDate": "2026-12-01",
     "waterGoal": 8,
-    "updatedAt": "2026-12-04T21:40:00+09:00",
-    "cheer": "벌써 0.4kg 빠졌어! 이 속도면 충분해 🤍",
+    "updatedAt": "2026-12-01T05:55:00+09:00",
+    "cheer": "오늘 밤 9시, 첫 러닝 가는 날이야 🏃‍♀️ 무리하지 말고 20분만 가볍게 뛰고 와. 물은 미지근하게 한 잔씩 챙기고 🤍",
     "routine": [
       { "name": "데드버그", "detail": "10회 × 3세트" },
       { "name": "무릎 플랭크", "detail": "20초 × 3세트" }
@@ -14,40 +14,22 @@
   },
   "days": [
     {
-      "date": "2026-12-01", "weight": 58.4, "water": 8,
-      "running": { "done": true, "km": 3.1, "note": "한강 대신 동네 한 바퀴, 생각보다 시원했어!" },
-      "core": { "done": true, "note": "데드버그는 마지막 세트가 힘들었대" },
-      "meals": ["아침: 바나나 + 우유", "점심: 현미밥 반 공기, 닭가슴살", "저녁: 샐러드"],
-      "snack": "귤 2개",
-      "mood": "good",
-      "comment": "첫날부터 러닝까지 해내다니 진짜 대단해 🏃‍♀️ 내일은 다리가 조금 뻐근할 수 있으니까 가볍게 스트레칭부터!"
-    },
-    {
-      "date": "2026-12-02", "weight": 58.2, "water": 6,
-      "running": { "done": false, "km": null, "note": "비 와서 패스" },
-      "core": { "done": true, "note": "" },
-      "meals": ["점심: 김치볶음밥", "저녁: 두부 + 계란"],
+      "date": "2026-12-01",
+      "weight": null,
+      "water": 0,
+      "running": {
+        "done": false,
+        "km": null,
+        "note": "밤 9시에 첫 러닝 출발!"
+      },
+      "core": {
+        "done": false,
+        "note": ""
+      },
+      "meals": [],
       "snack": "",
       "mood": "",
-      "comment": "비 오는 날엔 쉬어 가도 돼. 대신 아랫배 루틴 챙긴 거 칭찬해 🤍"
-    },
-    {
-      "date": "2026-12-03", "weight": 58.5, "water": 8,
-      "running": { "done": true, "km": 2.4, "note": "" },
-      "core": { "done": false, "note": "" },
-      "meals": ["아침: 토스트", "점심: 회사 도시락", "저녁: 닭가슴살 샐러드"],
-      "snack": "초콜릿 한 조각",
-      "mood": "",
-      "comment": "몸무게는 하루하루 오르내려. 물을 8잔 채운 게 훨씬 중요해!"
-    },
-    {
-      "date": "2026-12-04", "weight": 58.0, "water": 4,
-      "running": { "done": true, "km": 3.6, "note": "오늘은 페이스 좋았어" },
-      "core": { "done": true, "note": "" },
-      "meals": ["점심: 비빔밥", "저녁: 닭가슴살 + 방울토마토"],
-      "snack": "",
-      "mood": "",
-      "comment": "0.4kg 빠졌어! 그래프가 예쁘게 내려가고 있어 🤍"
+      "comment": "오늘 밤 9시 첫 러닝 시작 예정! 9시 30분에 로이가 적으러 올게요 🤍"
     }
   ]
 }

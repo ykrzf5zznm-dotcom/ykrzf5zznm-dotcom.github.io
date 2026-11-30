@@ -124,12 +124,13 @@
   .goal {
     margin: 7px 0 0;
     display: block;
-    font-size: 12.5px;
+    font-size: 12px;
+    letter-spacing: -.2px;
     color: var(--rose-deep);
     background: rgba(255, 255, 255, .82);
     border: 1px solid rgba(240, 114, 157, .22);
     border-radius: 12px;
-    padding: 6px 11px;
+    padding: 6px 10px;
     line-height: 1.5;
     word-break: keep-all;
   }
@@ -858,7 +859,7 @@
         ' style="cursor:pointer"/>');
       if (isLast) {
         svg.push('<circle cx="' + c.x + '" cy="' + c.y + '" r="8.5" fill="#EF7EA8" opacity="0.13"/>');
-        var tx = Math.min(Math.max(c.x, padL + 14), W - padR - 14);
+        var tx = Math.min(Math.max(c.x, padL + 16), W - padR - 12);
         svg.push('<text x="' + tx + '" y="' + (c.y - 11) +
           '" font-size="10" font-weight="700" fill="#D8577F" text-anchor="middle"' +
           ' font-family="Nunito, sans-serif">' + c.w.toFixed(1) + '</text>');

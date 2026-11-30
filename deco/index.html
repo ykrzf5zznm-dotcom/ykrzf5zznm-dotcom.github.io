@@ -774,6 +774,7 @@ function drawSticker(c, it) {
   c.rotate(it.rot);
   const s = it.size / 100;
   c.scale(s, s);
+  c.translate(-50, -50);
   c.lineJoin = "round";
   c.lineCap = "round";
   for (const L of def.layers) {

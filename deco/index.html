@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>🎀 파스텔 꾸미기 스튜디오</title>
-<meta name="description" content="사진 위에 파스텔 펜으로 낙서하고, 귀여운 스티커와 손글씨를 얹어 바로 저장하는 꾸미기 스튜디오.">
+<meta name="description" content="사진 위에 파스텔 펜으로 낙서하고, 귀여운 스티커와 손글씨, 하트·구름·악마 모양틀과 도장까지 얹어 바로 저장하는 꾸미기 스튜디오.">
 <meta name="theme-color" content="#FFF9F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="파스텔 스튜디오">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="🎀 파스텔 꾸미기 스튜디오">
-<meta property="og:description" content="사진 위에 쓱쓱 파스텔 낙서, 스티커, 손글씨까지. 다 꾸미면 바로 저장!">
+<meta property="og:description" content="사진 위에 쓱쓱 파스텔 낙서, 스티커 24종, 모양틀 6종, 톡톡 도장까지. 다 꾸미면 바로 저장!">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,6 +175,27 @@
   .fr .mini.cream{padding:4px;background:#FFF6E9;}
   .fr span{font-size:10.5px;color:#A98C99;}
 
+  /* shape frames */
+  .shapes{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 4px;scrollbar-width:none;}
+  .shapes::-webkit-scrollbar{display:none;}
+  .sh{
+    flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:4px;
+    padding:5px 3px 4px;border-radius:14px;background:#FDF6F8;border:1.5px solid transparent;
+    transition:all .13s;
+  }
+  .sh:active{transform:scale(.94);background:#FFEFF5;}
+  .sh.on{background:#FFF0F6;border-color:#F5A7C4;}
+  .sh canvas{display:block;border-radius:9px;}
+  .sh span{font-size:9.5px;color:#A98C99;letter-spacing:-.3px;white-space:nowrap;}
+
+  /* brush strip */
+  .brushs{display:flex;gap:6px;overflow-x:auto;padding:2px 1px;flex:1;min-width:0;scrollbar-width:none;}
+  .brushs::-webkit-scrollbar{display:none;}
+  .chip.stamp:not(.on){background:#FFF4F8;}
+  #stampNote{color:#C08AA0;}
+  #frameWrap.shapef{background:transparent;box-shadow:none;}
+  #frameWrap.shapef #canvas{border-radius:11px;box-shadow:0 16px 34px rgba(197,138,158,.26), 0 2px 7px rgba(197,138,158,.14);}
+
   /* item edit */
   .it-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
   .it-name{font-family:"Jua",sans-serif;font-size:14px;color:#4A3742;flex:1;}
@@ -269,16 +290,28 @@
   <!-- 펜 -->
   <div class="view" data-view="pen">
     <div class="row">
-      <span class="label">펜</span>
-      <button class="chip on" data-brush="pen">둥근 펜</button>
-      <button class="chip" data-brush="dot">점선 펜</button>
-      <button class="chip" data-brush="glitter">반짝이</button>
+      <span class="label">브러시</span>
+      <div class="brushs">
+        <button class="chip on" data-brush="pen">둥근 펜</button>
+        <button class="chip" data-brush="dot">점선 펜</button>
+        <button class="chip" data-brush="glitter">반짝이</button>
+        <button class="chip stamp" data-brush="stamp:heart">💗 하트 도장</button>
+        <button class="chip stamp" data-brush="stamp:star">⭐ 별 도장</button>
+        <button class="chip stamp" data-brush="stamp:ribbon">🎀 리본 도장</button>
+        <button class="chip stamp" data-brush="stamp:flower">🌸 꽃 도장</button>
+        <button class="chip stamp" data-brush="stamp:bolt">⚡ 번개 도장</button>
+        <button class="chip stamp" data-brush="stamp:bear">🐻 곰돌이 도장</button>
+        <button class="chip stamp" data-brush="stamp:devilhorn">😈 악마 뿔 도장</button>
+      </div>
     </div>
-    <div class="row">
+    <div class="row" id="penColorRow">
       <div class="sws" id="penColors"></div>
     </div>
+    <div class="row" id="stampNote" style="display:none">
+      <span class="label">💗 도장은 파스텔 색 그대로, 끌면 줄줄이 찍혀!</span>
+    </div>
     <div class="row">
-      <span class="label">굵기</span>
+      <span class="label" id="widthLabel">굵기</span>
       <div class="range-wrap">
         <i class="range-icon" id="penDot"></i>
         <input type="range" id="penWidth" min="3" max="30" value="9" step="1">
@@ -315,6 +348,8 @@
       <button class="fr" data-frame="polaroid"><div class="mini pad"><i></i></div><span>폴라로이드</span></button>
       <button class="fr" data-frame="cream"><div class="mini cream"><i></i></div><span>크림 프레임</span></button>
     </div>
+    <div class="row" style="margin-top:9px"><span class="label">모양틀 · 사진이 모양 안에 쏙!</span></div>
+    <div class="shapes" id="shapeList"></div>
   </div>
 
   <!-- 아이템 편집 -->
@@ -498,6 +533,66 @@ const STICKERS = [
   { id: "drop", name: "물방울", layers: [
     { d: "M50 10 C66 38 77 50 77 62 A27 27 0 0 1 23 62 C23 50 34 38 50 10 Z", fill: "#C6E6F8", stroke: "#8FC8E8", lw: 3 },
     { d: E(40, 58, 6, 9), fill: "#FFFFFF", a: 0.65 }
+  ]},
+  { id: "devilhorn", name: "악마 뿔", layers: [
+    { d: "M27 88 C23 62 16 36 17 12 C30 26 43 56 48 88 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.6 },
+    { d: "M73 88 C77 62 84 36 83 12 C70 26 57 56 52 88 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.6 },
+    { d: "M31 80 C28 58 23 40 23 28 C30 42 37 62 41 80 Z", fill: "#FFC6D6" },
+    { d: "M69 80 C72 58 77 40 77 28 C70 42 63 62 59 80 Z", fill: "#FFC6D6" }
+  ]},
+  { id: "deviltail", name: "악마 꼬리", layers: [
+    { d: "M18 94 C20 68 40 54 62 54 C78 54 88 62 87 74", stroke: "#C0405F", lw: 6, fill: null },
+    { d: "M87 76 C77 78 69 69 73 60 C77 51 90 50 94 58 C98 67 95 74 87 76 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.4 },
+    { d: "M79 63 C81 59 86 59 88 63", stroke: "#FFC6D6", lw: 3, fill: null }
+  ]},
+  { id: "trident", name: "삼지창", layers: [
+    { d: "M50 97 L50 45", stroke: "#B8435F", lw: 6.5, fill: null },
+    { d: "M18 47 L82 47", stroke: "#B8435F", lw: 6.5, fill: null },
+    { d: "M18 47 L21 8 L35 47 Z", fill: "#EE7C9B", stroke: "#B8435F", lw: 2.6 },
+    { d: "M41 47 L50 2 L59 47 Z", fill: "#F58AA6", stroke: "#B8435F", lw: 2.6 },
+    { d: "M65 47 L79 8 L82 47 Z", fill: "#EE7C9B", stroke: "#B8435F", lw: 2.6 },
+    { d: CIR(50, 47, 7), fill: "#FFC6D6", stroke: "#B8435F", lw: 2.2 }
+  ]},
+  { id: "angelwing", name: "천사 날개", layers: [
+    { d: "M92 88 C86 60 68 34 28 20 C36 36 36 52 30 64 C42 56 54 62 56 76 C66 68 78 74 80 88 C85 82 90 84 92 88 Z", fill: "#FFFFFF", stroke: "#D9C3DA", lw: 2.6 },
+    { d: "M84 82 C76 60 60 40 34 28 C44 42 46 56 40 68 C50 62 60 68 62 80 C70 74 80 78 84 82 Z", fill: "#FFF3FA" },
+    { d: "M74 22 C80 30 84 40 86 50", stroke: "#E7D3E8", lw: 2.2, fill: null }
+  ]},
+  { id: "batwing", name: "박쥐 날개", layers: [
+    { d: "M50 48 C60 30 78 18 96 20 C90 32 84 38 76 42 C84 48 86 58 82 66 C74 58 64 58 58 66 C60 56 56 50 50 48 Z", fill: "#B9A6E6", stroke: "#8E7BC4", lw: 2.6 },
+    { d: "M50 48 C40 30 22 18 4 20 C10 32 16 38 24 42 C16 48 14 58 18 66 C26 58 36 58 42 66 C40 56 44 50 50 48 Z", fill: "#B9A6E6", stroke: "#8E7BC4", lw: 2.6 },
+    { d: "M50 38 L50 56", stroke: "#8E7BC4", lw: 3, fill: null }
+  ]},
+  { id: "bolt", name: "번개", layers: [
+    { d: "M61 4 L26 55 L46 55 L37 96 L76 40 L54 40 Z", fill: "#FFD86B", stroke: "#EFB23F", lw: 4 },
+    { d: "M52 20 L38 44 L48 44 Z", fill: "#FFF3BC", a: 0.85 }
+  ]},
+  { id: "bear", name: "곰돌이", layers: [
+    { d: CIR(27, 30, 14), fill: "#E8CFB8", stroke: "#C0A085", lw: 2.6 },
+    { d: CIR(73, 30, 14), fill: "#E8CFB8", stroke: "#C0A085", lw: 2.6 },
+    { d: CIR(27, 30, 7.5), fill: "#FFD9C2" },
+    { d: CIR(73, 30, 7.5), fill: "#FFD9C2" },
+    { d: CIR(50, 58, 33), fill: "#F3E1CE", stroke: "#C0A085", lw: 2.8 },
+    { d: E(50, 70, 13, 10), fill: "#FFF6EC" },
+    { d: E(50, 64, 4.8, 3.4), fill: "#7A6157" },
+    { d: "M50 67 L50 72 M44 76 C47 80 53 80 56 76", stroke: "#7A6157", lw: 2.4, fill: null },
+    { d: CIR(37, 55, 3.6), fill: "#6B5750" },
+    { d: CIR(63, 55, 3.6), fill: "#6B5750" },
+    { d: CIR(26, 66, 6.5), fill: "#FFB3CC", a: 0.5 },
+    { d: CIR(74, 66, 6.5), fill: "#FFB3CC", a: 0.5 }
+  ]},
+  { id: "rabbit", name: "토끼", layers: [
+    { d: E(36, 26, 10, 22), fill: "#FFFFFF", stroke: "#D8C3D8", lw: 2.6 },
+    { d: E(64, 26, 10, 22), fill: "#FFFFFF", stroke: "#D8C3D8", lw: 2.6 },
+    { d: E(36, 28, 4.6, 14), fill: "#FFC6D6" },
+    { d: E(64, 28, 4.6, 14), fill: "#FFC6D6" },
+    { d: CIR(50, 66, 27), fill: "#FFFFFF", stroke: "#D8C3D8", lw: 2.8 },
+    { d: CIR(40, 62, 3.6), fill: "#6B5750" },
+    { d: CIR(60, 62, 3.6), fill: "#6B5750" },
+    { d: E(50, 71, 3.8, 2.8), fill: "#F08CB0" },
+    { d: "M46 76 C48 79 52 79 54 76", stroke: "#B98F9E", lw: 2.2, fill: null },
+    { d: CIR(28, 72, 6.5), fill: "#FFB3CC", a: 0.5 },
+    { d: CIR(72, 72, 6.5), fill: "#FFB3CC", a: 0.5 }
   ]}
 ];
 
@@ -506,6 +601,120 @@ STICKERS.forEach(s => {
   s.layers.forEach(L => { L.path = new Path2D(L.d); });
   ST_MAP[s.id] = s;
 });
+
+/* =========================================================
+   shape frames (모양틀) — unit box 0..1, drawn into a square
+   ========================================================= */
+function shapeRR(p, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  p.moveTo(x + r, y);
+  p.lineTo(x + w - r, y);
+  p.arcTo(x + w, y, x + w, y + r, r);
+  p.lineTo(x + w, y + h - r);
+  p.arcTo(x + w, y + h, x + w - r, y + h, r);
+  p.lineTo(x + r, y + h);
+  p.arcTo(x, y + h, x, y + h - r, r);
+  p.lineTo(x, y + r);
+  p.arcTo(x, y, x + r, y, r);
+  p.closePath();
+}
+function shapeCircle(p, cx, cy, r) {
+  p.moveTo(cx + r, cy);
+  p.arc(cx, cy, r, 0, Math.PI * 2);
+}
+
+const SHAPES = [
+  {
+    id: "heart", name: "하트", emoji: "🤍",
+    build(p, B) {
+      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s;
+      p.moveTo(X(0.5), Y(0.955));
+      p.bezierCurveTo(X(0.44), Y(0.88), X(0.045), Y(0.63), X(0.045), Y(0.35));
+      p.bezierCurveTo(X(0.045), Y(0.13), X(0.225), Y(0.02), X(0.375), Y(0.075));
+      p.bezierCurveTo(X(0.45), Y(0.10), X(0.49), Y(0.16), X(0.5), Y(0.235));
+      p.bezierCurveTo(X(0.51), Y(0.16), X(0.55), Y(0.10), X(0.625), Y(0.075));
+      p.bezierCurveTo(X(0.775), Y(0.02), X(0.955), Y(0.13), X(0.955), Y(0.35));
+      p.bezierCurveTo(X(0.955), Y(0.63), X(0.56), Y(0.88), X(0.5), Y(0.955));
+      p.closePath();
+    }
+  },
+  {
+    id: "cloud", name: "구름", emoji: "☁️",
+    build(p, B) {
+      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
+      shapeRR(p, X(0.14), Y(0.50), R(0.72), R(0.40), R(0.19));
+      shapeCircle(p, X(0.31), Y(0.50), R(0.24));
+      shapeCircle(p, X(0.51), Y(0.40), R(0.29));
+      shapeCircle(p, X(0.72), Y(0.52), R(0.23));
+      shapeCircle(p, X(0.50), Y(0.63), R(0.25));
+    }
+  },
+  {
+    id: "star", name: "별", emoji: "⭐",
+    build(p, B) {
+      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
+      const cx = X(0.5), cy = Y(0.52), RO = R(0.49), RI = R(0.215);
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        const rr = i % 2 ? RI : RO;
+        const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+        if (i === 0) p.moveTo(px, py); else p.lineTo(px, py);
+      }
+      p.closePath();
+    }
+  },
+  {
+    id: "cat", name: "고양이 귀", emoji: "🐱",
+    build(p, B) {
+      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
+      shapeRR(p, X(0.055), Y(0.185), R(0.89), R(0.755), R(0.30));
+      p.moveTo(X(0.10), Y(0.44)); p.lineTo(X(0.135), Y(0.035)); p.lineTo(X(0.44), Y(0.30)); p.closePath();
+      p.moveTo(X(0.90), Y(0.44)); p.lineTo(X(0.56), Y(0.30)); p.lineTo(X(0.865), Y(0.035)); p.closePath();
+    }
+  },
+  {
+    id: "rabbit", name: "토끼 귀", emoji: "🐰",
+    build(p, B) {
+      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
+      shapeRR(p, X(0.105), Y(0.315), R(0.79), R(0.645), R(0.27));
+      p.ellipse(X(0.305), Y(0.215), R(0.098), R(0.205), -0.14, 0, Math.PI * 2);
+      p.ellipse(X(0.695), Y(0.215), R(0.098), R(0.205), 0.14, 0, Math.PI * 2);
+    }
+  },
+  {
+    id: "devil", name: "악마 뿔", emoji: "😈",
+    build(p, B) {
+      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
+      shapeRR(p, X(0.075), Y(0.245), R(0.85), R(0.695), R(0.30));
+      p.moveTo(X(0.10), Y(0.40)); p.lineTo(X(0.28), Y(0.02)); p.lineTo(X(0.44), Y(0.34)); p.closePath();
+      p.moveTo(X(0.90), Y(0.40)); p.lineTo(X(0.56), Y(0.34)); p.lineTo(X(0.72), Y(0.02)); p.closePath();
+    }
+  }
+];
+
+const SH_MAP = {};
+SHAPES.forEach(s => { SH_MAP[s.id] = s; });
+
+function isShape() { return state.frame === "shape"; }
+
+let shapeCache = { key: "", path: null };
+function shapePath() {
+  const key = state.frameShape + "|" + state.sw + "|" + state.sh;
+  if (shapeCache.key !== key || !shapeCache.path) {
+    const mn = Math.min(state.sw, state.sh);
+    const s = mn * 0.94;
+    const B = { x: (state.sw - s) / 2, y: (state.sh - s) / 2, s };
+    const p = new Path2D();
+    const def = SH_MAP[state.frameShape] || SHAPES[0];
+    def.build(p, B);
+    shapeCache = { key, path: p, box: B };
+  }
+  return shapeCache.path;
+}
+function shapeBox() {
+  shapePath();
+  return shapeCache.box;
+}
 
 /* =========================================================
    state
@@ -523,7 +732,8 @@ const state = {
   textFont: "Jua",
   textColor: "#FFFFFF",
   textOutline: true,
-  frame: "none"
+  frame: "none",
+  frameShape: "heart"
 };
 
 let view = { k: 1, w: 0, h: 0 };
@@ -669,6 +879,7 @@ function layout() {
   frameWrap.style.padding = `${p.t * k}px ${p.r * k}px ${p.b * k}px ${p.l * k}px`;
   frameWrap.classList.toggle("framed", state.frame !== "none");
   frameWrap.classList.toggle("cream", state.frame === "cream");
+  frameWrap.classList.toggle("shapef", isShape());
 
   draw();
 }
@@ -742,6 +953,25 @@ function drawStroke(c, s) {
     const r = s.w * 0.62;
     walkPts(pts, gap, (x, y) => {
       c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
+    });
+  } else if (s.brush.indexOf("stamp:") === 0) {
+    const def = ST_MAP[s.brush.slice(6)];
+    if (!def) { c.restore(); return; }
+    const size = Math.max(s.w * 3.4, 18);
+    const gap = size * 0.82;
+    walkPts(pts, gap, (x, y, i) => {
+      const j1 = Math.sin(i * 12.9898) * 43758.5453;
+      const j2 = Math.sin(i * 78.233) * 12345.678;
+      const jx = ((j1 - Math.floor(j1)) - 0.5) * size * 0.16;
+      const jy = ((j2 - Math.floor(j2)) - 0.5) * size * 0.16;
+      const rot = (((i * 0.73) % 1) - 0.5) * 0.44;
+      drawSticker(c, {
+        type: def.id,
+        x: x + jx,
+        y: y + jy,
+        size: size * (0.93 + ((i * 13) % 5) * 0.035),
+        rot
+      });
     });
   } else {
     const pool = [s.color, "#FFFFFF", "#FFF3C4", s.color];
@@ -825,9 +1055,73 @@ function drawText(c, it) {
 }
 
 function drawScene(c) {
-  if (state.photo) c.drawImage(state.photo.el, 0, 0, state.sw, state.sh);
+  const shaped = isShape();
+  if (shaped) drawShapeBg(c);
+  if (state.photo) {
+    if (shaped) {
+      const b = shapeBox();
+      const pr = coverRect(state.photo.w, state.photo.h, b.x, b.y, b.s, b.s);
+      c.save();
+      c.clip(shapePath());
+      c.drawImage(state.photo.el, pr.x, pr.y, pr.w, pr.h);
+      c.restore();
+      drawShapeEdge(c);
+    } else {
+      c.drawImage(state.photo.el, 0, 0, state.sw, state.sh);
+    }
+  }
   state.strokes.forEach(s => drawStroke(c, s));
   state.items.forEach(it => (it.kind === "sticker" ? drawSticker(c, it) : drawText(c, it)));
+}
+
+function coverRect(pw, ph, x, y, w, h) {
+  const sc = Math.max(w / pw, h / ph);
+  const dw = pw * sc, dh = ph * sc;
+  return { x: x + (w - dw) / 2, y: y + (h - dh) / 2, w: dw, h: dh };
+}
+
+function drawShapeBg(c) {
+  const { sw, sh } = state;
+  const g = c.createLinearGradient(0, 0, sw * 0.32, sh);
+  g.addColorStop(0, "#FFFBF6");
+  g.addColorStop(0.5, "#FFF0F5");
+  g.addColorStop(1, "#FFE4EF");
+  c.fillStyle = g;
+  c.fillRect(0, 0, sw, sh);
+
+  const glow = (x, y, r, col) => {
+    const rg = c.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, col);
+    rg.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = rg;
+    c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
+  };
+  glow(sw * 0.08, sh * 0.05, sw * 0.62, "rgba(255,255,255,0.92)");
+  glow(sw * 1.0, sh * 1.02, sw * 0.58, "rgba(255,203,227,0.62)");
+
+  const p = shapePath();
+  const u = Math.min(sw, sh);
+  c.save();
+  c.shadowColor = "rgba(198,132,157,0.30)";
+  c.shadowBlur = 0.03 * u;
+  c.shadowOffsetY = 0.009 * u;
+  c.fillStyle = "#FFFFFF";
+  c.fill(p);
+  c.restore();
+}
+
+function drawShapeEdge(c) {
+  const p = shapePath();
+  const u = shapeBox().s;
+  c.save();
+  c.lineJoin = "round";
+  c.strokeStyle = "rgba(255,255,255,0.98)";
+  c.lineWidth = u * 0.019;
+  c.stroke(p);
+  c.strokeStyle = "#F8A6C4";
+  c.lineWidth = u * 0.006;
+  c.stroke(p);
+  c.restore();
 }
 
 /* bounds / hit testing */
@@ -1179,7 +1473,20 @@ PALETTE.forEach((p, i) => {
 $$("[data-brush]").forEach(b => b.addEventListener("click", () => {
   state.brush = b.dataset.brush;
   $$("[data-brush]").forEach(x => x.classList.toggle("on", x === b));
+  syncBrushUI();
+  b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
 }));
+
+function isStampBrush() { return state.brush.indexOf("stamp:") === 0; }
+function syncBrushUI() {
+  const st = isStampBrush();
+  const row = $("#penColorRow");
+  const note = $("#stampNote");
+  if (row) row.style.display = st ? "none" : "";
+  if (note) note.style.display = st ? "flex" : "none";
+  const lb = $("#widthLabel");
+  if (lb) lb.textContent = st ? "크기" : "굵기";
+}
 
 const penWidth = $("#penWidth");
 const penDot = $("#penDot");
@@ -1307,8 +1614,66 @@ txtInput.addEventListener("focus", () => {
 $$("[data-frame]").forEach(b => b.addEventListener("click", () => {
   state.frame = b.dataset.frame;
   $$("[data-frame]").forEach(x => x.classList.toggle("on", x === b));
+  $$(".sh").forEach(x => x.classList.remove("on"));
   layout();
 }));
+
+/* --- shape frames --- */
+const shapeList = $("#shapeList");
+SHAPES.forEach(def => {
+  const b = document.createElement("button");
+  b.className = "sh";
+  b.dataset.shape = def.id;
+  b.setAttribute("aria-label", def.name + " 모양틀");
+  const S = 40;
+  const cv = document.createElement("canvas");
+  cv.width = S * 2; cv.height = S * 2;
+  cv.style.width = S + "px"; cv.style.height = S + "px";
+  const g = cv.getContext("2d");
+  g.scale(2, 2);
+  const bg = g.createLinearGradient(0, 0, S, S);
+  bg.addColorStop(0, "#FFFBF6");
+  bg.addColorStop(1, "#FFE6F0");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, S, S);
+  const path = new Path2D();
+  const sz = S * 0.86;
+  def.build(path, { x: (S - sz) / 2, y: (S - sz) / 2, s: sz });
+  g.save();
+  g.clip(path);
+  const photo = g.createLinearGradient(0, 0, S * 0.6, S);
+  photo.addColorStop(0, "#FFC4DA");
+  photo.addColorStop(0.55, "#F4D0EE");
+  photo.addColorStop(1, "#C6DCF6");
+  g.fillStyle = photo;
+  g.fillRect(0, 0, S, S);
+  g.fillStyle = "rgba(255,255,255,0.85)";
+  g.beginPath(); g.arc(S * 0.34, S * 0.28, S * 0.09, 0, 6.2832); g.fill();
+  g.restore();
+  g.lineJoin = "round";
+  g.strokeStyle = "#FFFFFF";
+  g.lineWidth = 2.6;
+  g.stroke(path);
+  g.strokeStyle = "#F49CBB";
+  g.lineWidth = 1;
+  g.stroke(path);
+  b.appendChild(cv);
+  const sp = document.createElement("span");
+  sp.textContent = def.name;
+  b.appendChild(sp);
+  b.addEventListener("click", () => setShape(def.id));
+  shapeList.appendChild(b);
+});
+
+function setShape(id) {
+  state.frame = "shape";
+  state.frameShape = id;
+  $$("[data-frame]").forEach(x => x.classList.remove("on"));
+  $$(".sh").forEach(x => x.classList.toggle("on", x.dataset.shape === id));
+  layout();
+  const def = SH_MAP[id];
+  if (def) toast(`${def.emoji} ${def.name} 틀에 사진을 쏙 넣었어!`);
+}
 
 /* --- photo --- */
 $("#btnPick").addEventListener("click", () => $("#fileInput").click());
@@ -1455,16 +1820,19 @@ function buildExportCanvas() {
   const g = c.getContext("2d");
 
   if (state.frame !== "none") {
-    const r = state.frame === "cream" ? 0.055 * state.sw * k : 0.008 * state.sw * k;
+    const shaped = isShape();
+    const r = shaped ? 0.05 * Math.min(state.sw, state.sh) * k
+            : state.frame === "cream" ? 0.055 * state.sw * k : 0.008 * state.sw * k;
     g.save();
     roundRect(g, 0, 0, W, H, r);
-    g.fillStyle = state.frame === "cream" ? "#FFF6E9" : "#FFFDFB";
+    g.fillStyle = shaped ? "#FFF7F9" : state.frame === "cream" ? "#FFF6E9" : "#FFFDFB";
     g.fill();
     g.restore();
   }
 
   g.save();
-  const innerR = state.frame === "cream" ? 0.032 * state.sw * k
+  const innerR = isShape() ? 0.05 * Math.min(state.sw, state.sh) * k
+               : state.frame === "cream" ? 0.032 * state.sw * k
                : state.frame === "polaroid" ? 0.006 * state.sw * k : 0;
   roundRect(g, p.l * k, p.t * k, state.sw * k, state.sh * k, innerR);
   g.clip();
@@ -1632,6 +2000,7 @@ function demo() {
 function boot() {
   loadSample();
   syncPanel();
+  syncBrushUI();
   updateUndo();
 
   const fonts = ['40px "Jua"', '40px "Gaegu"', '40px "Gowun Dodum"'];
@@ -1649,7 +2018,7 @@ function boot() {
 }
 
 boot();
-window.__deco = { state, draw, layout, addSticker, saveImage, demo, undo, setTool };
+window.__deco = { state, draw, layout, addSticker, saveImage, demo, undo, setTool, setShape, SHAPES, STICKERS, buildExportCanvas, toast };
 })();
 </script>
 </body>

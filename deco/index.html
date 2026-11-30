@@ -837,7 +837,7 @@ function paintSticker(g, def) {
     // 채우기가 선의 안쪽 절반을 덮으므로 두 배로 그려 보이는 두께를 맞춘다
     g.strokeStyle = def.union.stroke || OC;
     g.lineWidth = (def.union.lw || 2.8) * 2;
-    def.layers.forEach(L => { if (L.stroke) g.stroke(L.path); });
+    def.layers.forEach(L => g.stroke(L.path));
     def.layers.forEach(L => {
       if (L.fill && L.fill !== "none") {
         g.globalAlpha = L.a == null ? 1 : L.a;

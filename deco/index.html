@@ -564,11 +564,11 @@ const STICKERS = [
     { d: "M83 82 C81 62 78 44 75 33 C74 27 71 27 69 33 C65 47 62 64 59 82 Z", fill: "#FFDCE8" }
   ]},
   { id: "dogear", name: "강아지 귀", union: { stroke: OC, lw: 3 }, layers: [
-    { d: "M18 20 C8 34 4 58 10 82 C14 97 31 99 37 86 C43 71 40 44 34 22 Z", fill: "#E7C9AE" },
-    { d: "M82 20 C92 34 96 58 90 82 C86 97 69 99 63 86 C57 71 60 44 66 22 Z", fill: "#E7C9AE" }
+    { d: "M33 20 C19 21 7 33 5 54 C3 73 10 92 22 94 C30 95 34 88 33 78 C30 58 32 38 37 24 Z", fill: "#E7C9AE" },
+    { d: "M67 20 C81 21 93 33 95 54 C97 73 90 92 78 94 C70 95 66 88 67 78 C70 58 68 38 63 24 Z", fill: "#E7C9AE" }
   ], detail: [
-    { d: "M24 33 C17 46 15 64 19 80 C21 88 28 89 31 82 C35 69 33 47 29 34 Z", fill: "#F8E6D5" },
-    { d: "M76 33 C83 46 85 64 81 80 C79 88 72 89 69 82 C65 69 67 47 71 34 Z", fill: "#F8E6D5" }
+    { d: "M31 28 C21 30 13 40 12 56 C11 70 16 84 24 86 C29 87 31 82 30 75 C28 59 29 42 33 30 Z", fill: "#F8E6D5" },
+    { d: "M69 28 C79 30 87 40 88 56 C89 70 84 84 76 86 C71 87 69 82 70 75 C72 59 71 42 67 30 Z", fill: "#F8E6D5" }
   ]},
   { id: "bunnyear", name: "토끼 귀", union: { stroke: OC, lw: 3 }, layers: [
     { d: E(33, 31, 10.5, 26), fill: "#FFFDFF" },
@@ -834,8 +834,9 @@ function paintSticker(g, def) {
   };
   if (def.union) {
     // 겹친 도형을 하나의 실루엣처럼: 외곽선 먼저 전부, 그 다음 채우기
+    // 채우기가 선의 안쪽 절반을 덮으므로 두 배로 그려 보이는 두께를 맞춘다
     g.strokeStyle = def.union.stroke || OC;
-    g.lineWidth = def.union.lw || 2.8;
+    g.lineWidth = (def.union.lw || 2.8) * 2;
     def.layers.forEach(L => { if (L.stroke) g.stroke(L.path); });
     def.layers.forEach(L => {
       if (L.fill && L.fill !== "none") {

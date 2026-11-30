@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🍓 수혜의 12월 다이어트 일지</title>
+<meta name="description" content="로이가 대신 적어 주는 수혜의 12월 다이어트 일지 — 물, 러닝, 아랫배 루틴, 식단, 몸무게까지 한눈에.">
+<meta name="theme-color" content="#FFF9F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="12월 다이어트">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="🍓 수혜의 12월 다이어트 일지">
+<meta property="og:description" content="로이가 대신 적어 주는 12월 다이어트 일지 🤍">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%93%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --f-title: "Jua", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    --f-body: "Gowun Dodum", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    --f-ui: "Nunito", "Gowun Dodum", -apple-system, sans-serif;
+
+    --bg: #FFF9F5;
+    --bg-deep: #FDEFE7;
+    --card: #FFFEFD;
+    --ink: #3A2E36;
+    --ink-soft: #86737E;
+    --ink-faint: #B5A4AD;
+    --rose: #F0729D;
+    --rose-deep: #D8577F;
+    --rose-wash: #FFEAF2;
+    --lav: #EDE6FB;
+    --lav-deep: #9C86C9;
+    --cream: #FFF6E9;
+    --mint: #E7F5EC;
+    --line: rgba(58, 46, 54, .09);
+    --line-soft: rgba(58, 46, 54, .055);
+    --shadow: 0 12px 30px rgba(214, 141, 166, .13);
+    --shadow-sm: 0 5px 16px rgba(214, 141, 166, .10);
+    --r-lg: 24px;
+    --r-md: 18px;
+    --r-sm: 13px;
+  }
+  html, body { margin: 0; padding: 0; }
+  html { scrollbar-width: none; }
+  body::-webkit-scrollbar, html::-webkit-scrollbar { width: 0; height: 0; }
+  body {
+    font-family: var(--f-body);
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.62;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* 몽실몽실 배경 */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(46px);
+    opacity: .62;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 300px; height: 300px;
+    top: -110px; right: -90px;
+    background: radial-gradient(circle at 40% 40%, #FFD3E4, rgba(255, 211, 228, 0));
+  }
+  body::after {
+    width: 340px; height: 340px;
+    bottom: -140px; left: -120px;
+    background: radial-gradient(circle at 50% 50%, #E6DCFB, rgba(230, 220, 251, 0));
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 14px calc(38px + env(safe-area-inset-bottom));
+  }
+  .cols { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 13px;
+  }
+
+  /* ---------- 인사 카드 ---------- */
+  .hero { padding: 18px 16px 16px; overflow: hidden; position: relative; }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(255, 234, 242, .95), rgba(255, 234, 242, 0) 62%);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-top { display: flex; align-items: flex-start; gap: 10px; }
+  .berry {
+    font-size: 26px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 6px rgba(214, 141, 166, .3));
+    animation: bob 3.4s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+  .hero h1 {
+    font-family: var(--f-title);
+    font-size: 21px;
+    font-weight: 400;
+    margin: 0;
+    letter-spacing: -.2px;
+    line-height: 1.35;
+    flex: 1;
+  }
+  .goal {
+    margin: 7px 0 0;
+    display: inline-block;
+    font-size: 12.5px;
+    color: var(--rose-deep);
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid rgba(240, 114, 157, .22);
+    border-radius: 999px;
+    padding: 4px 11px;
+    line-height: 1.45;
+  }
+  .refresh {
+    flex: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .8);
+    color: var(--ink-soft);
+    font-size: 15px;
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: transform .5s ease, background .2s;
+  }
+  .refresh:active { transform: rotate(180deg); background: var(--rose-wash); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, .72);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-sm);
+    padding: 8px 4px 7px;
+    text-align: center;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--f-title);
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--rose-deep);
+    line-height: 1.25;
+  }
+  .stat b.alt { color: var(--lav-deep); }
+  .stat span { font-size: 10.5px; color: var(--ink-faint); letter-spacing: -.1px; }
+
+  .cheer {
+    margin-top: 13px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #FFF4F8, #FBF3FF 70%, #FFF9F1);
+    border: 1px dashed rgba(240, 114, 157, .3);
+    border-radius: 15px;
+    padding: 11px 12px;
+  }
+  .cheer .who {
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid; place-items: center;
+    font-size: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .cheer p { margin: 0; font-size: 12.5px; color: #6E5563; line-height: 1.6; }
+
+  /* ---------- 카드 헤더 ---------- */
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 11px;
+  }
+  .card-head h2 {
+    font-family: var(--f-title);
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0;
+    letter-spacing: -.1px;
+  }
+  .badge {
+    font-family: var(--f-ui);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rose-deep);
+    background: var(--rose-wash);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .badge.down { color: #5E8F72; background: var(--mint); }
+  .badge.up { color: #B9744E; background: var(--cream); }
+
+  /* ---------- 그래프 ---------- */
+  #chartArea svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart-empty {
+    border: 1.5px dashed rgba(240, 114, 157, .28);
+    border-radius: var(--r-md);
+    background: linear-gradient(160deg, #FFF7FA, #FDF6FF);
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .chart-empty .big { font-size: 24px; display: block; margin-bottom: 6px; }
+  .chart-empty b { color: var(--rose-deep); font-weight: 400; font-family: var(--f-title); }
+  .hint {
+    margin: 9px 2px 0;
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+
+  /* ---------- 달력 ---------- */
+  .cal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .cal-head h2 {
+    font-family: var(--f-title);
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0;
+  }
+  .cal-head .month {
+    font-family: var(--f-ui);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--lav-deep);
+    background: var(--lav);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .dow {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px; margin-bottom: 5px;
+  }
+  .dow span {
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    font-family: var(--f-ui);
+  }
+  .dow span:first-child { color: #DE7B93; }
+  .dow span:last-child { color: #9B86C6; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cell {
+    position: relative;
+    aspect-ratio: 1 / 1.06;
+    border: 0;
+    padding: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--f-ui);
+    font-size: 12.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 5px;
+    transition: background .18s, transform .18s, box-shadow .18s;
+  }
+  .cell.empty { cursor: default; }
+  .cell.has { background: #FFF5F8; }
+  .cell.sun { color: #DE7B93; }
+  .cell.sat { color: #9B86C6; }
+  .cell .num { position: relative; z-index: 1; }
+  .cell .stamp {
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    font-size: 8.5px;
+    letter-spacing: -1px;
+    line-height: 1;
+    text-align: center;
+  }
+  .cell.today::after {
+    content: "";
+    position: absolute; inset: 2px;
+    border: 1.5px solid rgba(240, 114, 157, .55);
+    border-radius: 11px;
+    pointer-events: none;
+  }
+  .cell.sel {
+    background: linear-gradient(160deg, #F587AC, #EE7DB0);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(240, 114, 157, .35);
+    transform: translateY(-1px);
+  }
+  .cell.sel.sun, .cell.sel.sat { color: #fff; }
+  .cell:active { transform: scale(.95); }
+  .cell.future .num { opacity: .42; }
+  .cal-legend {
+    display: flex; gap: 12px; justify-content: center;
+    margin-top: 10px;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- 하루 상세 ---------- */
+  .day-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .day-head h2 {
+    font-family: var(--f-title);
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pill {
+    font-family: var(--f-ui);
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .pill.now { background: var(--rose-wash); color: var(--rose-deep); }
+  .pill.done { background: var(--mint); color: #4F8567; }
+  .pill.plan { background: var(--lav); color: var(--lav-deep); }
+
+  .row {
+    display: flex; gap: 10px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .row:first-of-type { border-top: 0; padding-top: 2px; }
+  .row-ic {
+    flex: none;
+    width: 30px; height: 30px;
+    border-radius: 10px;
+    background: #FFF6FA;
+    display: grid; place-items: center;
+    font-size: 15px;
+  }
+  .row-body { flex: 1; min-width: 0; }
+  .row-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .row-label { font-size: 12.5px; color: var(--ink-soft); }
+  .row-val {
+    font-family: var(--f-ui);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rose-deep);
+    white-space: nowrap;
+  }
+  .row-val.mute { color: var(--ink-faint); font-weight: 600; }
+  .row-note {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    word-break: keep-all;
+  }
+  .row-note.empty { color: var(--ink-faint); }
+
+  .cups { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+  .cup {
+    width: 21px; height: 21px;
+    border-radius: 7px 7px 9px 9px;
+    border: 1.2px solid rgba(240, 114, 157, .3);
+    background: #fff;
+    font-size: 10px;
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background .2s, transform .2s, border-color .2s;
+    padding: 0;
+    line-height: 1;
+  }
+  .cup.on {
+    background: linear-gradient(160deg, #CFE9FB, #B9DCF6);
+    border-color: rgba(120, 179, 219, .55);
+  }
+  .cup:active { transform: scale(.9); }
+  .tiny-note { font-size: 10px; color: var(--ink-faint); margin-top: 5px; }
+
+  .routine { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
+  .routine div { font-size: 11.5px; color: var(--ink-soft); }
+  .routine div b { font-weight: 400; color: var(--ink); }
+
+  .meals { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .chip {
+    font-size: 11.5px;
+    background: #FFF7F1;
+    border: 1px solid rgba(214, 168, 130, .22);
+    color: #8A6D57;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .chip.snack { background: #FBF4FF; border-color: rgba(156, 134, 201, .22); color: #7C69A6; }
+
+  .weight-big {
+    display: flex; align-items: baseline; gap: 7px;
+    margin-top: 2px;
+  }
+  .weight-big b {
+    font-family: var(--f-title);
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--rose-deep);
+    line-height: 1.1;
+  }
+  .weight-big span { font-size: 12px; color: var(--ink-soft); }
+  .delta { font-family: var(--f-ui); font-size: 11.5px; font-weight: 700; }
+  .delta.down { color: #4F8567; }
+  .delta.up { color: #C08055; }
+
+  .letter {
+    margin-top: 6px;
+    display: flex; gap: 9px; align-items: flex-start;
+    background: linear-gradient(140deg, #FFF5F9, #FBF5FF);
+    border-radius: 15px;
+    padding: 11px 12px;
+    border: 1px solid rgba(240, 114, 157, .14);
+  }
+  .letter .who {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; display: grid; place-items: center; font-size: 13px;
+    box-shadow: var(--shadow-sm);
+  }
+  .letter p { margin: 0; font-size: 12.5px; color: #6E5563; white-space: pre-line; }
+  .letter .from {
+    display: block;
+    font-size: 10px;
+    color: var(--ink-faint);
+    margin-top: 4px;
+    font-family: var(--f-ui);
+  }
+
+  /* ---------- 사용법 / 푸터 ---------- */
+  .howto h3 {
+    font-family: var(--f-title);
+    font-weight: 400;
+    font-size: 14.5px;
+    margin: 0 0 7px;
+  }
+  .howto p { margin: 0 0 8px; font-size: 12px; color: var(--ink-soft); }
+  .howto .ex {
+    background: #FFF7FA;
+    border: 1px dashed rgba(240, 114, 157, .26);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    color: #7A5A69;
+    white-space: pre-line;
+  }
+  .btn-copy {
+    margin-top: 10px;
+    width: 100%;
+    border: 0;
+    border-radius: 13px;
+    padding: 10px;
+    font-family: var(--f-title);
+    font-size: 13.5px;
+    color: #fff;
+    background: linear-gradient(135deg, #F587AC, #EB7BAE);
+    box-shadow: 0 8px 18px rgba(240, 114, 157, .28);
+    cursor: pointer;
+  }
+  .btn-copy:active { transform: translateY(1px); }
+
+  .foot {
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    line-height: 1.8;
+    margin-top: 4px;
+  }
+  .foot .warn { color: #C08055; }
+  .toast {
+    position: fixed;
+    left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    background: rgba(58, 46, 54, .92);
+    color: #fff;
+    font-size: 12px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 50;
+    white-space: nowrap;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 아이패드/넓은 화면 ---------- */
+  @media (min-width: 700px) {
+    .wrap { max-width: 980px; padding: 26px 22px 46px; }
+    .cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .cols > div { min-width: 0; }
+    .card { padding: 19px 20px; margin-bottom: 14px; }
+    .hero { padding: 22px 22px 19px; }
+    .hero h1 { font-size: 25px; }
+    .cell { font-size: 13.5px; }
+    .cell .stamp { font-size: 10px; }
+    .row-label, .row-note, .letter p, .cheer p { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="card hero">
+    <div class="hero-top">
+      <span class="berry">🍓</span>
+      <div style="flex:1;min-width:0">
+        <h1 id="title">수혜의 12월 다이어트 일지</h1>
+        <p class="goal" id="goal">12월 한 달 건강하게 -3~4kg &amp; 아랫배 쏙!</p>
+      </div>
+      <button class="refresh" id="refreshBtn" aria-label="새로고침" title="새로고침">↻</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="cheer">
+      <span class="who">🐰</span>
+      <p id="cheer">로이가 매일 밤 물어보고 대신 적어 줄게 🤍</p>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <section class="card">
+        <div class="card-head">
+          <h2>⚖️ 몸무게 그래프</h2>
+          <span class="badge" id="chartBadge"></span>
+        </div>
+        <div id="chartArea"></div>
+        <p class="hint">몸무게는 채팅으로 말해 주면 로이가 여기에 채워 줄게 🤍</p>
+      </section>
+
+      <section class="card">
+        <div class="cal-head">
+          <h2>📅 12월 달력</h2>
+          <span class="month" id="monthLabel">2026. 12</span>
+        </div>
+        <div class="dow">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span>🍓 기록한 날</span><span>🏃‍♀️ 러닝</span><span>💧 물 달성</span>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card" id="dayCard"></section>
+
+      <section class="card howto">
+        <h3>💌 이 일지는 로이가 대신 적어요</h3>
+        <p>채팅으로 오늘 한 것만 편하게 말해 주면 돼. 물·운동·먹은 것·몸무게를 로이가 여기 예쁘게 적어 둘게!</p>
+        <div class="ex">예) 오늘 러닝 25분 했어! 물 6잔 마심
+저녁은 닭가슴살 샐러드, 간식은 귤 2개
+몸무게 58.2키로 🤍</div>
+        <button class="btn-copy" id="copyBtn">이 일지 링크 복사하기</button>
+      </section>
+
+      <p class="foot" id="foot"></p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- 기본값 / 미리보기용 샘플 ----------
+  var FALLBACK = {
+    meta: {
+      title: "🍓 수혜의 12월 다이어트 일지",
+      goal: "12월 한 달 건강하게 -3~4kg & 아랫배 쏙!",
+      month: "2026-12",
+      startDate: "2026-12-01",
+      waterGoal: 8,
+      updatedAt: null,
+      cheer: "오늘 밤 9시, 첫 러닝 가는 날이야 🏃‍♀️ 무리하지 말고 20분만 가볍게 뛰고 와.",
+      routine: [
+        { name: "데드버그", detail: "10회 × 3세트" },
+        { name: "무릎 플랭크", detail: "20초 × 3세트" }
+      ]
+    },
+    days: [{
+      date: "2026-12-01",
+      weight: null,
+      water: 0,
+      running: { done: false, km: null, note: "밤 9시에 첫 러닝 출발!" },
+      core: { done: false, note: "" },
+      meals: [],
+      snack: "",
+      mood: "",
+      comment: "오늘 밤 9시 첫 러닝 시작 예정! 9시 30분에 로이가 적으러 올게요 🤍"
+    }]
+  };
+
+  var DATA = null;
+  var live = true;            // data.json 을 실제로 불러왔는지
+  var selected = null;        // 선택된 날짜 'YYYY-MM-DD'
+  var waterPreview = {};      // 이 기기에서만 노는 임시 물 체크
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- 날짜 유틸 ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseYmd(s) {
+    var p = String(s).split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function todayStr() { return ymd(new Date()); }
+  function dayNum(s) { return +String(s).slice(8, 10); }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  // ---------- 데이터 정리 ----------
+  function normalize(raw) {
+    var meta = Object.assign({}, FALLBACK.meta, raw && raw.meta ? raw.meta : {});
+    var days = (raw && Array.isArray(raw.days) ? raw.days : []).map(function (d) {
+      var run = d.running || {};
+      var core = d.core || {};
+      return {
+        date: d.date,
+        weight: (typeof d.weight === 'number' && d.weight > 0) ? d.weight : null,
+        water: typeof d.water === 'number' ? d.water : 0,
+        running: {
+          done: !!run.done,
+          km: (typeof run.km === 'number') ? run.km : null,
+          note: run.note || ''
+        },
+        core: { done: !!core.done, note: core.note || '' },
+        meals: Array.isArray(d.meals) ? d.meals.filter(Boolean) : [],
+        snack: d.snack || '',
+        mood: d.mood || '',
+        comment: d.comment || ''
+      };
+    }).filter(function (d) { return d && d.date; });
+
+    days.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+
+    // 없는 날짜는 기본값으로
+    var map = {};
+    days.forEach(function (d) { map[d.date] = d; });
+    return { meta: meta, days: map, list: days };
+  }
+
+  function dayOf(date) {
+    return DATA.days[date] || {
+      date: date, weight: null, water: 0,
+      running: { done: false, km: null, note: '' },
+      core: { done: false, note: '' },
+      meals: [], snack: '', mood: '', comment: ''
+    };
+  }
+
+  function hasRecord(d) {
+    return !!(d && (d.weight || d.water > 0 || d.running.done || d.running.note ||
+      d.core.done || d.core.note || d.meals.length || d.snack || d.comment));
+  }
+
+  // ---------- 연속 기록일 ----------
+  function streakCount() {
+    var t = todayStr();
+    var start = t;
+    if (!DATA.days[start] || !hasRecord(DATA.days[start])) {
+      // 오늘 기록이 없으면 가장 최근 기록일부터
+      var recs = DATA.list.filter(hasRecord);
+      if (!recs.length) return 0;
+      start = recs[recs.length - 1].date;
+      if (start > t) return 0;
+    }
+    var n = 0, cur = parseYmd(start);
+    while (n < 400) {
+      var s = ymd(cur);
+      if (hasRecord(DATA.days[s])) { n++; cur.setDate(cur.getDate() - 1); }
+      else break;
+    }
+    return n;
+  }
+
+  // ---------- 인사 카드 ----------
+  function renderHero() {
+    var m = DATA.meta;
+    $('title').textContent = (m.title || '수혜의 다이어트 일지').replace(/^🍓\s*/, '');
+    $('goal').textContent = m.goal || '';
+    $('cheer').textContent = m.cheer || '오늘도 천천히, 같이 가 보자 🤍';
+
+    var t = todayStr();
+    var startDate = m.startDate || (DATA.list[0] && DATA.list[0].date) || t;
+    var dPlus = Math.max(1, Math.floor((parseYmd(t) - parseYmd(startDate)) / 86400000) + 1);
+    var monthCount = DATA.list.filter(function (d) {
+      return d.date.slice(0, 7) === (m.month || t.slice(0, 7)) && hasRecord(d);
+    }).length;
+
+    $('stats').innerHTML =
+      '<div class="stat"><b>D+' + dPlus + '</b><span>' + numDate(startDate) + ' 시작</span></div>' +
+      '<div class="stat"><b class="alt">' + streakCount() + '일</b><span>연속 기록</span></div>' +
+      '<div class="stat"><b>' + monthCount + '일</b><span>이번 달 기록</span></div>';
+  }
+  function numDate(s) {
+    var d = parseYmd(s);
+    return (d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+
+  // ---------- 몸무게 그래프 ----------
+  function weightPoints() {
+    return DATA.list.filter(function (d) { return d.weight; })
+      .map(function (d) { return { date: d.date, w: d.weight, day: dayNum(d.date) }; });
+  }
+
+  function renderChart() {
+    var wrapEl = $('chartArea');
+    var badge = $('chartBadge');
+    var pts = weightPoints();
+
+    if (pts.length === 0) {
+      badge.textContent = '아직 비어 있어요';
+      badge.className = 'badge';
+      wrapEl.innerHTML =
+        '<div class="chart-empty"><span class="big">🍓</span>' +
+        '오늘 <b>첫 몸무게</b>를 로이에게 알려 주면<br>그래프가 시작돼요!</div>';
+      return;
+    }
+
+    var ws = pts.map(function (p) { return p.w; });
+    var min = Math.min.apply(null, ws), max = Math.max.apply(null, ws);
+    if (max - min < 1.2) { var c = (min + max) / 2; min = c - 0.7; max = c + 0.7; }
+    else { var padY = (max - min) * 0.28; min -= padY; max += padY; }
+
+    var last = pts[pts.length - 1];
+    var diff = pts.length >= 2 ? (last.w - pts[0].w) : 0;
+    if (pts.length >= 2) {
+      var sign = diff < 0 ? '▼ ' : (diff > 0 ? '▲ ' : '· ');
+      badge.textContent = last.w.toFixed(1) + 'kg ' + sign + Math.abs(diff).toFixed(1);
+      badge.className = 'badge ' + (diff < 0 ? 'down' : (diff > 0 ? 'up' : ''));
+    } else {
+      badge.textContent = last.w.toFixed(1) + 'kg';
+      badge.className = 'badge';
+    }
+
+    var W = 320, H = 172, padL = 33, padR = 15, padT = 20, padB = 24;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    function X(day) { return padL + ((day - 1) / 30) * iw; }
+    function Y(w) { return padT + ((max - w) / (max - min)) * ih; }
+
+    var coords = pts.map(function (p) { return { x: X(p.day), y: Y(p.w), w: p.w, date: p.date }; });
+    coords.forEach(function (c) { c.x = +c.x.toFixed(1); c.y = +c.y.toFixed(1); });
+
+    var svg = [];
+    svg.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="몸무게 변화 그래프">');
+
+    // 그라데이션
+    svg.push('<defs>' +
+      '<linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#F58FB4" stop-opacity="0.34"/>' +
+      '<stop offset="100%" stop-color="#F58FB4" stop-opacity="0"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="lineG" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0%" stop-color="#F58FB4"/>' +
+      '<stop offset="55%" stop-color="#EF7EA8"/>' +
+      '<stop offset="100%" stop-color="#B89AE8"/>' +
+      '</linearGradient>' +
+      '</defs>');
+
+    // 가로 안내선 + kg 눈금
+    var ticks = [max, (max + min) / 2, min];
+    ticks.forEach(function (v) {
+      var y = +Y(v).toFixed(1);
+      svg.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y +
+        '" stroke="rgba(58,46,54,0.07)" stroke-width="1" stroke-dasharray="3 4"/>');
+      svg.push('<text x="' + (padL - 6) + '" y="' + (y + 3.4) +
+        '" font-size="8.5" fill="#B5A4AD" text-anchor="end" font-family="Nunito, sans-serif">' +
+        v.toFixed(1) + '</text>');
+    });
+
+    // 날짜 눈금
+    [1, 10, 20, 31].forEach(function (d) {
+      var x = +X(d).toFixed(1);
+      svg.push('<text x="' + x + '" y="' + (H - 7) +
+        '" font-size="8.5" fill="#B5A4AD" text-anchor="middle" font-family="Nunito, sans-serif">' +
+        d + '일</text>');
+    });
+
+    // 선
+    var path = coords.length === 1
+      ? 'M ' + coords[0].x + ' ' + coords[0].y
+      : smoothPath(coords);
+
+    if (coords.length >= 2) {
+      var area = path +
+        ' L ' + coords[coords.length - 1].x + ' ' + (padT + ih) +
+        ' L ' + coords[0].x + ' ' + (padT + ih) + ' Z';
+      svg.push('<path d="' + area + '" fill="url(#areaG)"/>');
+    }
+    svg.push('<path d="' + path + '" fill="none" stroke="url(#lineG)" stroke-width="2.6"' +
+      ' stroke-linecap="round" stroke-linejoin="round"/>');
+
+    // 점
+    coords.forEach(function (c, i) {
+      var isLast = i === coords.length - 1;
+      svg.push('<circle class="wdot" data-date="' + c.date + '" cx="' + c.x + '" cy="' + c.y +
+        '" r="' + (isLast ? 4.6 : 3.2) + '" fill="#fff" stroke="#EF7EA8" stroke-width="2"' +
+        ' style="cursor:pointer"/>');
+      if (isLast) {
+        svg.push('<circle cx="' + c.x + '" cy="' + c.y + '" r="8.5" fill="#EF7EA8" opacity="0.13"/>');
+        var tx = Math.min(Math.max(c.x, padL + 14), W - padR - 14);
+        svg.push('<text x="' + tx + '" y="' + (c.y - 11) +
+          '" font-size="10" font-weight="700" fill="#D8577F" text-anchor="middle"' +
+          ' font-family="Nunito, sans-serif">' + c.w.toFixed(1) + '</text>');
+      }
+    });
+
+    svg.push('</svg>');
+    wrapEl.innerHTML = svg.join('');
+
+    var note = document.createElement('p');
+    note.className = 'hint';
+    if (coords.length === 1) {
+      note.innerHTML = '오늘 첫 몸무게를 로이에게 알려 주면 <b>그래프가 시작</b>돼요!';
+      note.style.color = '#D8577F';
+    } else {
+      var dd = last.w - coords[0].w;
+      note.textContent = '시작 ' + coords[0].w.toFixed(1) + 'kg → 지금 ' + last.w.toFixed(1) +
+        'kg · ' + (dd <= 0 ? '' : '+') + dd.toFixed(1) + 'kg';
+    }
+    wrapEl.appendChild(note);
+
+    Array.prototype.forEach.call(wrapEl.querySelectorAll('.wdot'), function (el) {
+      el.addEventListener('click', function () { select(el.getAttribute('data-date')); });
+    });
+  }
+
+  function smoothPath(cs) {
+    var d = 'M ' + cs[0].x + ' ' + cs[0].y;
+    for (var i = 0; i < cs.length - 1; i++) {
+      var p0 = cs[i - 1] || cs[i], p1 = cs[i], p2 = cs[i + 1], p3 = cs[i + 2] || cs[i + 1];
+      var t = 0.16;
+      var c1x = p1.x + (p2.x - p0.x) * t, c1y = p1.y + (p2.y - p0.y) * t;
+      var c2x = p2.x - (p3.x - p1.x) * t, c2y = p2.y - (p3.y - p1.y) * t;
+      d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' +
+        c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x + ' ' + p2.y;
+    }
+    return d;
+  }
+
+  // ---------- 달력 ----------
+  function renderCalendar() {
+    var monthStr = DATA.meta.month || todayStr().slice(0, 7);
+    var y = +monthStr.slice(0, 4), mo = +monthStr.slice(5, 7);
+    $('monthLabel').textContent = y + '. ' + mo;
+
+    var first = new Date(y, mo - 1, 1);
+    var lastDay = new Date(y, mo, 0).getDate();
+    var lead = first.getDay();
+    var today = todayStr();
+    var goal = DATA.meta.waterGoal || 8;
+
+    var html = '';
+    for (var i = 0; i < lead; i++) html += '<div class="cell empty"></div>';
+
+    for (var d = 1; d <= lastDay; d++) {
+      var date = y + '-' + pad(mo) + '-' + pad(d);
+      var dow = new Date(y, mo - 1, d).getDay();
+      var info = DATA.days[date];
+      var rec = hasRecord(info);
+      var stamps = '';
+      if (rec) {
+        stamps += '🍓';
+        if (info.running.done) stamps += '🏃';
+        else if (info.water >= goal) stamps += '💧';
+        else if (info.core.done) stamps += '🔥';
+      }
+      var cls = ['cell'];
+      if (dow === 0) cls.push('sun');
+      if (dow === 6) cls.push('sat');
+      if (rec) cls.push('has');
+      if (date === today) cls.push('today');
+      if (date === selected) cls.push('sel');
+      if (date > today) cls.push('future');
+      html += '<button class="' + cls.join(' ') + '" data-date="' + date + '"' +
+        ' aria-label="' + (mo) + '월 ' + d + '일' + (rec ? ' 기록 있음' : '') + '">' +
+        '<span class="num">' + d + '</span>' +
+        (stamps ? '<span class="stamp">' + stamps + '</span>' : '') +
+        '</button>';
+    }
+
+    var grid = $('calGrid');
+    grid.innerHTML = html;
+    Array.prototype.forEach.call(grid.querySelectorAll('.cell[data-date]'), function (el) {
+      el.addEventListener('click', function () { select(el.getAttribute('data-date')); });
+    });
+  }
+
+  // ---------- 하루 상세 ----------
+  function select(date) {
+    selected = date;
+    renderCalendar();
+    renderDay();
+    var card = $('dayCard');
+    if (card && window.innerWidth < 700) {
+      // 모바일에서는 살짝만 시선 이동
+      var r = card.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.75) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  function renderDay() {
+    var d = dayOf(selected);
+    var m = DATA.meta;
+    var goal = m.waterGoal || 8;
+    var date = parseYmd(selected);
+    var isToday = selected === todayStr();
+
+    var water = (waterPreview[selected] !== undefined) ? waterPreview[selected] : d.water;
+    var cups = '';
+    for (var i = 1; i <= goal; i++) {
+      cups += '<button class="cup' + (i <= water ? ' on' : '') + '" data-cup="' + i +
+        '" aria-label="물 ' + i + '잔">' + (i <= water ? '💧' : '') + '</button>';
+    }
+
+    var parts = [];
+    parts.push(
+      '<div class="day-head">' +
+      '<h2>' + (isToday ? '🌙 오늘' : '📖 ' + (date.getMonth() + 1) + '월 ' + date.getDate() + '일 (' + WD[date.getDay()] + ')') + '</h2>' +
+      '<span class="pill ' + (isToday ? 'now' : (hasRecord(d) ? 'done' : 'plan')) + '">' +
+      (isToday ? '기록 중' : (hasRecord(d) ? '기록 완료' : '아직 비어 있음')) + '</span>' +
+      '</div>'
+    );
+
+    // 물
+    parts.push(
+      '<div class="row">' +
+      '<div class="row-ic">💧</div>' +
+      '<div class="row-body">' +
+      '<div class="row-top"><span class="row-label">물 마시기</span>' +
+      '<span class="row-val' + (water >= goal ? '' : ' mute') + '">' + water + ' / ' + goal + '잔</span></div>' +
+      '<div class="cups">' + cups + '</div>' +
+      '<div class="tiny-note">' + (water >= goal ? '오늘 물 목표 달성! 🎉' : '여기서 눌러 보면 임시로 채워져요 · 진짜 기록은 로이한테 말만 해 🤍') + '</div>' +
+      '</div></div>'
+    );
+
+    // 러닝
+    var runVal, runNote;
+    if (d.running.done) {
+      runVal = '완료' + (d.running.km ? ' ' + d.running.km + 'km' : '');
+      runNote = d.running.note || '오늘 러닝 성공! 정말 잘했어 🏃‍♀️';
+    } else if (d.running.note) {
+      runVal = '예정';
+      runNote = d.running.note;
+    } else {
+      runVal = '아직';
+      runNote = '러닝은 가볍게 20분만이라도 좋아. 오늘 하면 로이가 적어 줄게 🤍';
+    }
+    parts.push(
+      '<div class="row">' +
+      '<div class="row-ic">🏃‍♀️</div>' +
+      '<div class="row-body">' +
+      '<div class="row-top"><span class="row-label">러닝</span>' +
+      '<span class="row-val' + (d.running.done ? '' : ' mute') + '">' + runVal + '</span></div>' +
+      '<div class="row-note' + (d.running.note || d.running.done ? '' : ' empty') + '">' + esc(runNote) + '</div>' +
+      '</div></div>'
+    );
+
+    // 아랫배 루틴
+    var routineHtml = (m.routine && m.routine.length ? m.routine : FALLBACK.meta.routine)
+      .map(function (r) { return '<div>· <b>' + esc(r.name) + '</b> ' + esc(r.detail) + '</div>'; })
+      .join('');
+    parts.push(
+      '<div class="row">' +
+      '<div class="row-ic">🔥</div>' +
+      '<div class="row-body">' +
+      '<div class="row-top"><span class="row-label">아랫배 루틴</span>' +
+      '<span class="row-val' + (d.core.done ? '' : ' mute') + '">' + (d.core.done ? '완료' : '아직') + '</span></div>' +
+      '<div class="routine">' + routineHtml + '</div>' +
+      (d.core.note ? '<div class="row-note">' + esc(d.core.note) + '</div>' : '') +
+      '</div></div>'
+    );
+
+    // 식단
+    var mealHtml = d.meals.length
+      ? '<div class="meals">' + d.meals.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') +
+        (d.snack ? '<span class="chip snack">🍪 ' + esc(d.snack) + '</span>' : '') + '</div>'
+      : '<div class="row-note empty">아직 적힌 게 없어. 먹은 것도 로이한테 말해 주면 여기 적어 줄게!</div>';
+    parts.push(
+      '<div class="row">' +
+      '<div class="row-ic">🍽️</div>' +
+      '<div class="row-body">' +
+      '<div class="row-top"><span class="row-label">식단 · 간식</span>' +
+      '<span class="row-val mute">' + (d.meals.length ? d.meals.length + '개' : '—') + '</span></div>' +
+      mealHtml +
+      '</div></div>'
+    );
+
+    // 몸무게
+    var wHtml, delta = '';
+    if (d.weight) {
+      var prev = null;
+      for (var k = 0; k < DATA.list.length; k++) {
+        var it = DATA.list[k];
+        if (it.date < selected && it.weight) prev = it.weight;
+      }
+      if (prev) {
+        var df = d.weight - prev;
+        delta = '<span class="delta ' + (df <= 0 ? 'down' : 'up') + '">' +
+          (df <= 0 ? '▼ ' : '▲ ') + Math.abs(df).toFixed(1) + 'kg</span>';
+      }
+      wHtml = '<div class="weight-big"><b>' + d.weight.toFixed(1) + '</b><span>kg</span>' + delta + '</div>';
+    } else {
+      wHtml = '<div class="row-note empty">아직 몸무게 기록이 없어. 재고 나서 편하게 알려 줘 🤍</div>';
+    }
+    parts.push(
+      '<div class="row">' +
+      '<div class="row-ic">⚖️</div>' +
+      '<div class="row-body">' +
+      '<div class="row-top"><span class="row-label">몸무게</span>' +
+      '<span class="row-val mute">' + (d.weight ? '' : '—') + '</span></div>' +
+      wHtml +
+      '</div></div>'
+    );
+
+    // 로이의 한마디
+    var comment = d.comment || (isToday
+      ? '오늘 하루도 수고했어. 물 한 잔 마시고 푹 쉬자 🤍'
+      : '이 날은 아직 비어 있어. 기억나는 대로 말해 주면 내가 채워 둘게 🤍');
+    parts.push(
+      '<div class="letter">' +
+      '<span class="who">🐰</span>' +
+      '<div><p>' + esc(comment) + '</p><span class="from">로이의 한마디</span></div>' +
+      '</div>'
+    );
+
+    var card = $('dayCard');
+    card.innerHTML = parts.join('');
+
+    Array.prototype.forEach.call(card.querySelectorAll('.cup'), function (el) {
+      el.addEventListener('click', function () {
+        var n = +el.getAttribute('data-cup');
+        waterPreview[selected] = (water === n) ? n - 1 : n;
+        renderDay();
+      });
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // ---------- 푸터 ----------
+  function renderFoot() {
+    var bits = [];
+    if (DATA.meta.updatedAt) {
+      var u = new Date(DATA.meta.updatedAt);
+      if (!isNaN(u)) {
+        bits.push('마지막 업데이트 · ' + (u.getMonth() + 1) + '월 ' + u.getDate() + '일 ' +
+          pad(u.getHours()) + ':' + pad(u.getMinutes()));
+      }
+    }
+    bits.push('로이와 수혜의 12월 기록 🤍');
+    if (!live) bits.push('<span class="warn">지금은 미리보기 화면이에요</span>');
+    $('foot').innerHTML = bits.join('<br>');
+  }
+
+  // ---------- 렌더 ----------
+  function renderAll() {
+    renderHero();
+    renderChart();
+    renderCalendar();
+    renderDay();
+    renderFoot();
+  }
+
+  // ---------- 불러오기 ----------
+  function load() {
+    return fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        if (!json || !Array.isArray(json.days)) throw new Error('bad shape');
+        live = true;
+        return json;
+      })
+      .catch(function () {
+        live = false;
+        return FALLBACK;
+      })
+      .then(function (json) {
+        DATA = normalize(json);
+        var t = todayStr();
+        var inMonth = t.slice(0, 7) === (DATA.meta.month || t.slice(0, 7));
+        if (selected && DATA.days[selected] !== undefined) {
+          // 그대로 둠
+        } else if (inMonth) {
+          selected = t;
+        } else if (DATA.list.length) {
+          selected = DATA.list[DATA.list.length - 1].date;
+        } else {
+          selected = (DATA.meta.month || t.slice(0, 7)) + '-01';
+        }
+        renderAll();
+      });
+  }
+
+  // ---------- 버튼 ----------
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('on'); }, 1900);
+  }
+
+  $('refreshBtn').addEventListener('click', function () {
+    waterPreview = {};
+    load().then(function () { toast(live ? '새로 불러왔어!' : '미리보기 화면이야 🤍'); });
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var url = location.href.split('?')[0];
+    var done = function () { toast('링크 복사했어! 🤍'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { toast(url); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast(url); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -166,10 +166,10 @@
   .frames{display:flex;gap:10px;}
   .fr{
     flex:1;border-radius:14px;background:#FDF6F8;border:1.5px solid transparent;
-    padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .14s;
+    padding:6px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;transition:all .14s;
   }
   .fr.on{border-color:#F5A7C4;background:#FFF0F6;}
-  .fr .mini{width:100%;height:44px;border-radius:6px;display:grid;place-items:center;background:#F2E7EE;}
+  .fr .mini{width:100%;height:38px;border-radius:6px;display:grid;place-items:center;background:#F2E7EE;}
   .fr .mini i{display:block;width:60%;height:100%;border-radius:2px;background:linear-gradient(135deg,#FFD9E6,#DDEAFB);}
   .fr .mini.pad{padding:4px 4px 9px;background:#fff;}
   .fr .mini.cream{padding:4px;background:#FFF6E9;}
@@ -179,8 +179,8 @@
   .shapes{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 4px;scrollbar-width:none;}
   .shapes::-webkit-scrollbar{display:none;}
   .sh{
-    flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:4px;
-    padding:5px 3px 4px;border-radius:14px;background:#FDF6F8;border:1.5px solid transparent;
+    flex:none;width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:4px 3px 3px;border-radius:13px;background:#FDF6F8;border:1.5px solid transparent;
     transition:all .13s;
   }
   .sh:active{transform:scale(.94);background:#FFEFF5;}
@@ -535,15 +535,15 @@ const STICKERS = [
     { d: E(40, 58, 6, 9), fill: "#FFFFFF", a: 0.65 }
   ]},
   { id: "devilhorn", name: "악마 뿔", layers: [
-    { d: "M27 88 C23 62 16 36 17 12 C30 26 43 56 48 88 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.6 },
-    { d: "M73 88 C77 62 84 36 83 12 C70 26 57 56 52 88 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.6 },
-    { d: "M31 80 C28 58 23 40 23 28 C30 42 37 62 41 80 Z", fill: "#FFC6D6" },
-    { d: "M69 80 C72 58 77 40 77 28 C70 42 63 62 59 80 Z", fill: "#FFC6D6" }
+    { d: "M22 88 C26 60 22 32 16 10 C34 24 46 54 48 88 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.6 },
+    { d: "M78 88 C74 60 78 32 84 10 C66 24 54 54 52 88 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.6 },
+    { d: "M28 80 C31 60 28 40 24 26 C35 39 41 62 42 80 Z", fill: "#FFC6D6" },
+    { d: "M72 80 C69 60 72 40 76 26 C65 39 59 62 58 80 Z", fill: "#FFC6D6" }
   ]},
   { id: "deviltail", name: "악마 꼬리", layers: [
-    { d: "M18 94 C20 68 40 54 62 54 C78 54 88 62 87 74", stroke: "#C0405F", lw: 6, fill: null },
-    { d: "M87 76 C77 78 69 69 73 60 C77 51 90 50 94 58 C98 67 95 74 87 76 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.4 },
-    { d: "M79 63 C81 59 86 59 88 63", stroke: "#FFC6D6", lw: 3, fill: null }
+    { d: "M16 94 C18 66 40 50 62 50 C74 50 82 56 84 66", stroke: "#C0405F", lw: 6, fill: null },
+    { d: "M85 78 C77 71 70 64 71 56 C72 49 80 47 84 52 C85 53 85 54 85 55 C85 54 85 53 86 52 C90 47 98 49 99 56 C100 64 93 71 85 78 Z", fill: "#EE7C9B", stroke: "#C0405F", lw: 2.4 },
+    { d: "M76 60 C77 56 81 55 83 57", stroke: "#FFC6D6", lw: 3, fill: null }
   ]},
   { id: "trident", name: "삼지창", layers: [
     { d: "M50 97 L50 45", stroke: "#B8435F", lw: 6.5, fill: null },
@@ -554,9 +554,10 @@ const STICKERS = [
     { d: CIR(50, 47, 7), fill: "#FFC6D6", stroke: "#B8435F", lw: 2.2 }
   ]},
   { id: "angelwing", name: "천사 날개", layers: [
-    { d: "M92 88 C86 60 68 34 28 20 C36 36 36 52 30 64 C42 56 54 62 56 76 C66 68 78 74 80 88 C85 82 90 84 92 88 Z", fill: "#FFFFFF", stroke: "#D9C3DA", lw: 2.6 },
-    { d: "M84 82 C76 60 60 40 34 28 C44 42 46 56 40 68 C50 62 60 68 62 80 C70 74 80 78 84 82 Z", fill: "#FFF3FA" },
-    { d: "M74 22 C80 30 84 40 86 50", stroke: "#E7D3E8", lw: 2.2, fill: null }
+    { d: "M50 44 C57 26 73 14 93 19 C93 29 85 36 75 41 C86 47 90 58 85 68 C76 60 64 58 57 67 C59 55 56 47 50 44 Z", fill: "#FFFDFF", stroke: "#E2C8DE", lw: 2.6 },
+    { d: "M50 44 C43 26 27 14 7 19 C7 29 15 36 25 41 C14 47 10 58 15 68 C24 60 36 58 43 67 C41 55 44 47 50 44 Z", fill: "#FFFDFF", stroke: "#E2C8DE", lw: 2.6 },
+    { d: "M30 40 C22 45 17 52 16 59", stroke: "#F2E2F2", lw: 2, fill: null },
+    { d: "M70 40 C78 45 83 52 84 59", stroke: "#F2E2F2", lw: 2, fill: null }
   ]},
   { id: "batwing", name: "박쥐 날개", layers: [
     { d: "M50 48 C60 30 78 18 96 20 C90 32 84 38 76 42 C84 48 86 58 82 66 C74 58 64 58 58 66 C60 56 56 50 50 48 Z", fill: "#B9A6E6", stroke: "#8E7BC4", lw: 2.6 },
@@ -697,23 +698,34 @@ SHAPES.forEach(s => { SH_MAP[s.id] = s; });
 
 function isShape() { return state.frame === "shape"; }
 
-let shapeCache = { key: "", path: null };
-function shapePath() {
-  const key = state.frameShape + "|" + state.sw + "|" + state.sh;
-  if (shapeCache.key !== key || !shapeCache.path) {
-    const mn = Math.min(state.sw, state.sh);
-    const s = mn * 0.94;
-    const B = { x: (state.sw - s) / 2, y: (state.sh - s) / 2, s };
-    const p = new Path2D();
-    const def = SH_MAP[state.frameShape] || SHAPES[0];
-    def.build(p, B);
-    shapeCache = { key, path: p, box: B };
-  }
-  return shapeCache.path;
+let shapeCache = {};
+function shapePathAt(off) {
+  const key = state.frameShape + "|" + state.sw + "|" + state.sh + "|" + Math.round(off * 1000);
+  let hit = shapeCache[key];
+  if (hit) return hit;
+  const mn = Math.min(state.sw, state.sh);
+  const s = mn * 0.94 - off * 2;
+  const box = { x: (state.sw - s) / 2, y: (state.sh - s) / 2, s };
+  const p = new Path2D();
+  (SH_MAP[state.frameShape] || SHAPES[0]).build(p, box);
+  hit = { path: p, box };
+  shapeCache[key] = hit;
+  return hit;
 }
-function shapeBox() {
-  shapePath();
-  return shapeCache.box;
+
+let shapeMemo = null;
+function shapeMetrics() {
+  const key = state.frameShape + "|" + state.sw + "|" + state.sh;
+  if (shapeMemo && shapeMemo.key === key) return shapeMemo;
+  const u = Math.min(state.sw, state.sh) * 0.94;
+  const rim = u * 0.013;
+  const line = u * 0.0045;
+  shapeMemo = {
+    key, u, rim, line,
+    outer: shapePathAt(0),
+    inner: shapePathAt(rim + line)
+  };
+  return shapeMemo;
 }
 
 /* =========================================================
@@ -1059,13 +1071,13 @@ function drawScene(c) {
   if (shaped) drawShapeBg(c);
   if (state.photo) {
     if (shaped) {
-      const b = shapeBox();
+      const m = shapeMetrics();
+      const b = m.inner.box;
       const pr = coverRect(state.photo.w, state.photo.h, b.x, b.y, b.s, b.s);
       c.save();
-      c.clip(shapePath());
+      c.clip(m.inner.path);
       c.drawImage(state.photo.el, pr.x, pr.y, pr.w, pr.h);
       c.restore();
-      drawShapeEdge(c);
     } else {
       c.drawImage(state.photo.el, 0, 0, state.sw, state.sh);
     }
@@ -1099,29 +1111,21 @@ function drawShapeBg(c) {
   glow(sw * 0.08, sh * 0.05, sw * 0.62, "rgba(255,255,255,0.92)");
   glow(sw * 1.0, sh * 1.02, sw * 0.58, "rgba(255,203,227,0.62)");
 
-  const p = shapePath();
+  const m = shapeMetrics();
   const u = Math.min(sw, sh);
   c.save();
   c.shadowColor = "rgba(198,132,157,0.30)";
   c.shadowBlur = 0.03 * u;
   c.shadowOffsetY = 0.009 * u;
   c.fillStyle = "#FFFFFF";
-  c.fill(p);
+  c.fill(m.outer.path);
   c.restore();
-}
 
-function drawShapeEdge(c) {
-  const p = shapePath();
-  const u = shapeBox().s;
-  c.save();
-  c.lineJoin = "round";
-  c.strokeStyle = "rgba(255,255,255,0.98)";
-  c.lineWidth = u * 0.019;
-  c.stroke(p);
-  c.strokeStyle = "#F8A6C4";
-  c.lineWidth = u * 0.006;
-  c.stroke(p);
-  c.restore();
+  // white rim, then a thin pink line, then the photo opens inside
+  c.fillStyle = "#F9AECB";
+  c.fill(shapePathAt(m.rim).path);
+  c.fillStyle = "#FFFFFF";
+  c.fill(shapePathAt(m.rim + m.line).path);
 }
 
 /* bounds / hit testing */
@@ -1625,7 +1629,7 @@ SHAPES.forEach(def => {
   b.className = "sh";
   b.dataset.shape = def.id;
   b.setAttribute("aria-label", def.name + " 모양틀");
-  const S = 40;
+  const S = 36;
   const cv = document.createElement("canvas");
   cv.width = S * 2; cv.height = S * 2;
   cv.style.width = S + "px"; cv.style.height = S + "px";
@@ -1636,11 +1640,20 @@ SHAPES.forEach(def => {
   bg.addColorStop(1, "#FFE6F0");
   g.fillStyle = bg;
   g.fillRect(0, 0, S, S);
-  const path = new Path2D();
   const sz = S * 0.86;
-  def.build(path, { x: (S - sz) / 2, y: (S - sz) / 2, s: sz });
+  const bx = (S - sz) / 2, by = (S - sz) / 2;
+  const build = off => {
+    const p = new Path2D();
+    def.build(p, { x: bx + off, y: by + off, s: sz - off * 2 });
+    return p;
+  };
+  const rim = sz * 0.035, line = sz * 0.014;
+  g.fillStyle = "#FFFFFF";
+  g.fill(build(0));
+  g.fillStyle = "#F9AECB";
+  g.fill(build(rim));
   g.save();
-  g.clip(path);
+  g.clip(build(rim + line));
   const photo = g.createLinearGradient(0, 0, S * 0.6, S);
   photo.addColorStop(0, "#FFC4DA");
   photo.addColorStop(0.55, "#F4D0EE");
@@ -1650,13 +1663,6 @@ SHAPES.forEach(def => {
   g.fillStyle = "rgba(255,255,255,0.85)";
   g.beginPath(); g.arc(S * 0.34, S * 0.28, S * 0.09, 0, 6.2832); g.fill();
   g.restore();
-  g.lineJoin = "round";
-  g.strokeStyle = "#FFFFFF";
-  g.lineWidth = 2.6;
-  g.stroke(path);
-  g.strokeStyle = "#F49CBB";
-  g.lineWidth = 1;
-  g.stroke(path);
   b.appendChild(cv);
   const sp = document.createElement("span");
   sp.textContent = def.name;

@@ -13,8 +13,13 @@
 </head>
 <body>
 <div class="row">
-  <iframe id="m" src="./?v=390" width="390" height="844" title="390 미리보기"></iframe>
-  <iframe id="t" src="./?v=820" width="820" height="900" title="820 미리보기"></iframe>
+  <iframe id="m" src="./" width="390" height="844" title="390 미리보기"></iframe>
+  <iframe id="t" src="./" width="820" height="900" title="820 미리보기"></iframe>
 </div>
+<script>
+  var v = Date.now();
+  document.getElementById('m').src = './?v=m' + v;
+  document.getElementById('t').src = './?v=t' + v;
+</script>
 </body>
 </html>

@@ -2314,35 +2314,55 @@ function thumbFlat(g, S, id) {
   g.beginPath(); g.arc(px + pw * 0.34, py + ph * 0.3, pw * 0.1, 0, 6.2832); g.fill();
   g.restore();
 }
+/* 모양틀 칩 안에 그릴 귀 안쪽 디테일(0..1 박스) */
+const SHAPE_DETAIL = {
+  cat: ["M0.115 0.13 L0.215 0.31 L0.135 0.31 Z", "M0.885 0.13 L0.785 0.31 L0.865 0.31 Z"],
+  rabbit: [E(0.345, 0.205, 0.036, 0.115), E(0.655, 0.205, 0.036, 0.115)],
+  devil: ["M0.085 0.145 L0.175 0.33 L0.095 0.33 Z", "M0.915 0.145 L0.825 0.33 L0.905 0.33 Z"]
+};
+
 function thumbShape(g, S, id) {
   const def = SH_MAP[id];
   if (!def) return;
   const sz = S * 0.84, bx = (S - sz) / 2, by = (S - sz) / 2;
-  const build = off => {
+  const build = (off, d) => {
     const p = new Path2D();
     const s2 = sz - off * 2;
-    try { p.addPath(def.unit, new DOMMatrix([s2, 0, 0, s2, bx + off, by + off])); } catch (_) {}
+    if (d) {
+      const inner = new Path2D(d);
+      try { p.addPath(inner, new DOMMatrix([s2, 0, 0, s2, bx + off, by + off])); } catch (_) {}
+    } else {
+      try { p.addPath(def.unit, new DOMMatrix([s2, 0, 0, s2, bx + off, by + off])); } catch (_) {}
+    }
     return p;
   };
   const rim = sz * 0.045, line = sz * 0.018;
   g.save();
-  g.shadowColor = "rgba(90,70,65,.20)";
-  g.shadowBlur = S * 0.06;
+  g.shadowColor = "rgba(90,70,65,.22)";
+  g.shadowBlur = S * 0.07;
   g.fillStyle = "#FFFFFF";
   g.fill(build(0));
   g.restore();
-  g.fillStyle = "#D9CBEE";
+  g.strokeStyle = "rgba(90,62,66,.42)";
+  g.lineWidth = 1.1;
+  g.stroke(build(0));
+  g.fillStyle = "#CDB9EC";
   g.fill(build(rim));
   g.save();
   g.clip(build(rim + line));
   const grd = g.createLinearGradient(0, 0, S * 0.6, S);
-  grd.addColorStop(0, "#FFC9DC");
-  grd.addColorStop(0.55, "#E7D8F8");
-  grd.addColorStop(1, "#CFE6F2");
+  grd.addColorStop(0, "#FFC2D8");
+  grd.addColorStop(0.55, "#E4D3F6");
+  grd.addColorStop(1, "#CBE3F2");
   g.fillStyle = grd;
   g.fillRect(0, 0, S, S);
-  g.fillStyle = "rgba(255,255,255,.85)";
-  g.beginPath(); g.arc(S * 0.36, S * 0.3, S * 0.09, 0, 6.2832); g.fill();
+  g.fillStyle = "rgba(255,255,255,.8)";
+  g.beginPath(); g.arc(S * 0.36, S * 0.34, S * 0.085, 0, 6.2832); g.fill();
+  const det = SHAPE_DETAIL[id];
+  if (det) {
+    g.fillStyle = "rgba(249,168,198,.92)";
+    det.forEach(d => { g.fill(build(rim + line, d)); });
+  }
   g.restore();
 }
 const frameList = $("#frameList");

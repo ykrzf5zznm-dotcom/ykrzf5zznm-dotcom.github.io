@@ -606,95 +606,38 @@ STICKERS.forEach(s => {
 /* =========================================================
    shape frames (모양틀) — unit box 0..1, drawn into a square
    ========================================================= */
-function shapeRR(p, x, y, w, h, r) {
-  r = Math.min(r, w / 2, h / 2);
-  p.moveTo(x + r, y);
-  p.lineTo(x + w - r, y);
-  p.arcTo(x + w, y, x + w, y + r, r);
-  p.lineTo(x + w, y + h - r);
-  p.arcTo(x + w, y + h, x + w - r, y + h, r);
-  p.lineTo(x + r, y + h);
-  p.arcTo(x, y + h, x, y + h - r, r);
-  p.lineTo(x, y + r);
-  p.arcTo(x, y, x + r, y, r);
-  p.closePath();
-}
-function shapeCircle(p, cx, cy, r) {
-  p.moveTo(cx + r, cy);
-  p.arc(cx, cy, r, 0, Math.PI * 2);
+function starPathD(points) {
+  const cx = 0.5, cy = 0.52, RO = 0.49, RI = 0.215;
+  let d = "";
+  for (let i = 0; i < points * 2; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / points;
+    const r = i % 2 ? RI : RO;
+    d += (i ? " L" : "M") + (cx + Math.cos(a) * r).toFixed(4) + " " + (cy + Math.sin(a) * r).toFixed(4);
+  }
+  return d + " Z";
 }
 
+/* each 모양틀 is one closed contour in a 0..1 box, so the border ring
+   can be drawn by scaling the whole outline inward */
 const SHAPES = [
-  {
-    id: "heart", name: "하트", emoji: "🤍",
-    build(p, B) {
-      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s;
-      p.moveTo(X(0.5), Y(0.955));
-      p.bezierCurveTo(X(0.44), Y(0.88), X(0.045), Y(0.63), X(0.045), Y(0.35));
-      p.bezierCurveTo(X(0.045), Y(0.13), X(0.225), Y(0.02), X(0.375), Y(0.075));
-      p.bezierCurveTo(X(0.45), Y(0.10), X(0.49), Y(0.16), X(0.5), Y(0.235));
-      p.bezierCurveTo(X(0.51), Y(0.16), X(0.55), Y(0.10), X(0.625), Y(0.075));
-      p.bezierCurveTo(X(0.775), Y(0.02), X(0.955), Y(0.13), X(0.955), Y(0.35));
-      p.bezierCurveTo(X(0.955), Y(0.63), X(0.56), Y(0.88), X(0.5), Y(0.955));
-      p.closePath();
-    }
-  },
-  {
-    id: "cloud", name: "구름", emoji: "☁️",
-    build(p, B) {
-      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
-      shapeRR(p, X(0.14), Y(0.50), R(0.72), R(0.40), R(0.19));
-      shapeCircle(p, X(0.31), Y(0.50), R(0.24));
-      shapeCircle(p, X(0.51), Y(0.40), R(0.29));
-      shapeCircle(p, X(0.72), Y(0.52), R(0.23));
-      shapeCircle(p, X(0.50), Y(0.63), R(0.25));
-    }
-  },
-  {
-    id: "star", name: "별", emoji: "⭐",
-    build(p, B) {
-      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
-      const cx = X(0.5), cy = Y(0.52), RO = R(0.49), RI = R(0.215);
-      for (let i = 0; i < 10; i++) {
-        const a = -Math.PI / 2 + (i * Math.PI) / 5;
-        const rr = i % 2 ? RI : RO;
-        const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
-        if (i === 0) p.moveTo(px, py); else p.lineTo(px, py);
-      }
-      p.closePath();
-    }
-  },
-  {
-    id: "cat", name: "고양이 귀", emoji: "🐱",
-    build(p, B) {
-      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
-      shapeRR(p, X(0.055), Y(0.185), R(0.89), R(0.755), R(0.30));
-      p.moveTo(X(0.10), Y(0.44)); p.lineTo(X(0.135), Y(0.035)); p.lineTo(X(0.44), Y(0.30)); p.closePath();
-      p.moveTo(X(0.90), Y(0.44)); p.lineTo(X(0.56), Y(0.30)); p.lineTo(X(0.865), Y(0.035)); p.closePath();
-    }
-  },
-  {
-    id: "rabbit", name: "토끼 귀", emoji: "🐰",
-    build(p, B) {
-      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
-      shapeRR(p, X(0.105), Y(0.315), R(0.79), R(0.645), R(0.27));
-      p.ellipse(X(0.305), Y(0.215), R(0.098), R(0.205), -0.14, 0, Math.PI * 2);
-      p.ellipse(X(0.695), Y(0.215), R(0.098), R(0.205), 0.14, 0, Math.PI * 2);
-    }
-  },
-  {
-    id: "devil", name: "악마 뿔", emoji: "😈",
-    build(p, B) {
-      const X = u => B.x + u * B.s, Y = v => B.y + v * B.s, R = r => r * B.s;
-      shapeRR(p, X(0.075), Y(0.245), R(0.85), R(0.695), R(0.30));
-      p.moveTo(X(0.10), Y(0.40)); p.lineTo(X(0.28), Y(0.02)); p.lineTo(X(0.44), Y(0.34)); p.closePath();
-      p.moveTo(X(0.90), Y(0.40)); p.lineTo(X(0.56), Y(0.34)); p.lineTo(X(0.72), Y(0.02)); p.closePath();
-    }
-  }
+  { id: "heart", name: "하트", emoji: "🤍",
+    d: "M0.5 0.955 C0.44 0.88 0.045 0.63 0.045 0.35 C0.045 0.13 0.225 0.02 0.375 0.075 C0.45 0.10 0.49 0.16 0.5 0.235 C0.51 0.16 0.55 0.10 0.625 0.075 C0.775 0.02 0.955 0.13 0.955 0.35 C0.955 0.63 0.56 0.88 0.5 0.955 Z" },
+  { id: "cloud", name: "구름", emoji: "☁️",
+    d: "M0.10 0.82 C0.02 0.80 0.00 0.70 0.04 0.62 C0.02 0.50 0.10 0.40 0.22 0.42 C0.24 0.28 0.36 0.20 0.48 0.26 C0.58 0.16 0.74 0.18 0.78 0.32 C0.90 0.30 0.98 0.40 0.96 0.52 C1.00 0.60 0.98 0.72 0.92 0.78 C0.70 0.86 0.30 0.86 0.10 0.82 Z" },
+  { id: "star", name: "별", emoji: "⭐", d: starPathD(5) },
+  { id: "cat", name: "고양이 귀", emoji: "🐱",
+    d: "M0.17 0.02 L0.08 0.34 C0.04 0.52 0.06 0.70 0.20 0.80 C0.36 0.89 0.64 0.89 0.80 0.80 C0.94 0.70 0.96 0.52 0.92 0.34 L0.83 0.02 L0.58 0.30 C0.54 0.35 0.46 0.35 0.42 0.30 Z" },
+  { id: "rabbit", name: "토끼 귀", emoji: "🐰",
+    d: "M0.20 0.36 C0.19 0.24 0.19 0.14 0.19 0.12 C0.19 0.02 0.35 0.02 0.35 0.12 C0.35 0.14 0.35 0.24 0.36 0.36 C0.42 0.41 0.58 0.41 0.64 0.36 C0.65 0.24 0.65 0.14 0.65 0.12 C0.65 0.02 0.81 0.02 0.81 0.12 C0.81 0.14 0.81 0.24 0.80 0.36 C0.88 0.46 0.91 0.58 0.88 0.70 C0.83 0.85 0.68 0.91 0.50 0.91 C0.32 0.91 0.17 0.85 0.12 0.70 C0.09 0.58 0.12 0.46 0.20 0.36 Z" },
+  { id: "devil", name: "악마 뿔", emoji: "😈",
+    d: "M0.17 0.02 C0.13 0.14 0.10 0.26 0.09 0.38 C0.05 0.54 0.08 0.70 0.22 0.79 C0.37 0.87 0.63 0.87 0.78 0.79 C0.92 0.70 0.95 0.54 0.91 0.38 C0.90 0.26 0.87 0.14 0.83 0.02 C0.76 0.14 0.70 0.26 0.62 0.33 C0.55 0.37 0.45 0.37 0.38 0.33 C0.30 0.26 0.24 0.14 0.17 0.02 Z" }
 ];
 
 const SH_MAP = {};
-SHAPES.forEach(s => { SH_MAP[s.id] = s; });
+SHAPES.forEach(s => {
+  try { s.unit = new Path2D(s.d); } catch (_) { s.unit = new Path2D(); }
+  SH_MAP[s.id] = s;
+});
 
 function isShape() { return state.frame === "shape"; }
 
@@ -707,7 +650,10 @@ function shapePathAt(off) {
   const s = mn * 0.94 - off * 2;
   const box = { x: (state.sw - s) / 2, y: (state.sh - s) / 2, s };
   const p = new Path2D();
-  (SH_MAP[state.frameShape] || SHAPES[0]).build(p, box);
+  const def = SH_MAP[state.frameShape] || SHAPES[0];
+  try {
+    p.addPath(def.unit, new DOMMatrix([box.s, 0, 0, box.s, box.x, box.y]));
+  } catch (_) { /* keep an empty path rather than break the page */ }
   hit = { path: p, box };
   shapeCache[key] = hit;
   return hit;
@@ -1644,7 +1590,8 @@ SHAPES.forEach(def => {
   const bx = (S - sz) / 2, by = (S - sz) / 2;
   const build = off => {
     const p = new Path2D();
-    def.build(p, { x: bx + off, y: by + off, s: sz - off * 2 });
+    const s2 = sz - off * 2;
+    try { p.addPath(def.unit, new DOMMatrix([s2, 0, 0, s2, bx + off, by + off])); } catch (_) {}
     return p;
   };
   const rim = sz * 0.035, line = sz * 0.014;

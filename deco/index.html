@@ -915,7 +915,7 @@ function drawStroke(c, s) {
   } else if (s.brush.indexOf("stamp:") === 0) {
     const def = ST_MAP[s.brush.slice(6)];
     if (!def) { c.restore(); return; }
-    const size = Math.max(s.w * 3.4, 18);
+    const size = Math.max(s.w * 4.2, 24);
     const gap = size * 0.82;
     walkPts(pts, gap, (x, y, i) => {
       const j1 = Math.sin(i * 12.9898) * 43758.5453;

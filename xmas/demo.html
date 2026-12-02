@@ -95,8 +95,8 @@
   .pill .dot{opacity:.45;font-size:9px;}
   .musicrow{display:flex;justify-content:center;gap:6px;margin-top:7px;}
   .mpill{height:27px;display:inline-flex;align-items:center;gap:5px;padding:0 11px;border-radius:999px;
-    font-size:11px;color:rgba(255,246,230,.66);background:rgba(255,246,230,.06);
-    border:1px solid rgba(255,246,230,.12);transition:all .2s;}
+    font-size:11px;color:rgba(255,246,230,.78);background:rgba(255,246,230,.09);
+    border:1px solid rgba(255,246,230,.18);transition:all .2s;}
   .mpill:active{transform:scale(.95);}
   .mpill.on{color:#4E3212;background:linear-gradient(180deg,rgba(246,205,126,.95),rgba(236,184,104,.95));
     border-color:rgba(255,255,255,.5);box-shadow:0 3px 12px rgba(240,180,90,.28);}
@@ -141,7 +141,8 @@
   .slot .thread{position:absolute;left:50%;top:-9px;width:1px;height:9px;
     background:linear-gradient(180deg,rgba(255,246,230,0),rgba(255,246,230,.5));transform:translateX(-50%);}
   .dots{display:flex;justify-content:center;gap:5px;height:12px;align-items:center;margin-top:2px;}
-  .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,246,230,.25);transition:.25s;}
+  .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,246,230,.25);transition:.25s;
+    border:0;padding:0;display:block;}
   .dots i.on{width:14px;border-radius:3px;background:var(--gold);}
   .stage-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     pointer-events:none;}
@@ -808,9 +809,17 @@
     dotsEl.innerHTML = "";
     if (pages > 1) {
       for (var d = 0; d < pages; d++) {
-        var dot = document.createElement("i");
-        if (d === state.page) dot.className = "on";
-        dotsEl.appendChild(dot);
+        (function (idx) {
+          var dot = document.createElement("i");
+          if (idx === state.page) dot.className = "on";
+          dot.setAttribute("role", "button");
+          dot.setAttribute("aria-label", (idx + 1) + "번째 트리");
+          dot.addEventListener("click", function () {
+            state.page = idx;
+            pagerEl.scrollTo({ left: idx * pagerEl.clientWidth, behavior: "smooth" });
+          });
+          dotsEl.appendChild(dot);
+        })(d);
       }
     }
     fitTree();

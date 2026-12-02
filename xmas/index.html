@@ -643,6 +643,27 @@
       var grad = "url(#g" + (3 - i) + ")";
       var p = tierPath(t.a, t.b, t.h, t.n);
       var e = tierEdge(t.a, t.b, t.h, t.n);
+      /* 옆으로 뻗은 가지 뭉치 */
+      for (var side = -1; side <= 1; side += 2) {
+        var fs = [0.34, 0.62];
+        for (var fi = 0; fi < fs.length; fi++) {
+          var fy = t.a + (t.b - t.a) * fs[fi];
+          var fx = 180 + side * t.h * Math.pow(fs[fi], 0.92);
+          var w1 = 15 + fi * 4, d1 = 17 + fi * 3;
+          var tuft = "M" + fx.toFixed(1) + " " + (fy - 9).toFixed(1) +
+            "C" + (fx + side * w1 * 0.4).toFixed(1) + " " + (fy - 2).toFixed(1) + " " +
+            (fx + side * w1 * 0.85).toFixed(1) + " " + (fy + d1 * 0.4).toFixed(1) + " " +
+            (fx + side * w1).toFixed(1) + " " + (fy + d1).toFixed(1) +
+            "C" + (fx + side * w1 * 0.6).toFixed(1) + " " + (fy + d1 * 0.72).toFixed(1) + " " +
+            (fx + side * w1 * 0.2).toFixed(1) + " " + (fy + 6).toFixed(1) + " " + fx.toFixed(1) + " " + (fy + 5).toFixed(1) + "Z";
+          s += '<path d="' + tuft + '" fill="' + grad + '" stroke="#154434" stroke-width="1.8" stroke-linejoin="round"/>';
+          s += '<path d="M' + fx.toFixed(1) + " " + (fy - 8).toFixed(1) +
+            "C" + (fx + side * w1 * 0.4).toFixed(1) + " " + (fy - 1).toFixed(1) + " " +
+            (fx + side * w1 * 0.85).toFixed(1) + " " + (fy + d1 * 0.4).toFixed(1) + " " +
+            (fx + side * w1 * 0.96).toFixed(1) + " " + (fy + d1 * 0.96).toFixed(1) +
+            '" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".38"/>';
+        }
+      }
       s += '<path d="' + p + '" fill="' + grad + '" stroke="#154434" stroke-width="2.1" stroke-linejoin="round"/>';
       s += '<path d="' + p + '" fill="url(#sheen)"/>';
       /* 가지 결 (안쪽 곡선) */

@@ -141,8 +141,9 @@
   .slot .thread{position:absolute;left:50%;top:-9px;width:1px;height:9px;
     background:linear-gradient(180deg,rgba(255,246,230,0),rgba(255,246,230,.5));transform:translateX(-50%);}
   .dots{display:flex;justify-content:center;gap:5px;height:12px;align-items:center;margin-top:2px;}
-  .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,246,230,.25);transition:.25s;
+  .dots i{position:relative;width:5px;height:5px;border-radius:50%;background:rgba(255,246,230,.25);transition:.25s;
     border:0;padding:0;display:block;}
+  .dots i::after{content:"";position:absolute;inset:-12px;}
   .dots i.on{width:14px;border-radius:3px;background:var(--gold);}
   .stage-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     pointer-events:none;}

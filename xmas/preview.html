@@ -8,7 +8,7 @@
 <body><div class="wrap"><iframe id="f"></iframe></div>
 <script>
   var q = location.search || "";
-  if (/clear=1/.test(q)) { try { localStorage.removeItem("xmas_queue"); } catch (e) {} }
+  if (/clear=1/.test(q)) { try { localStorage.removeItem("xmas_queue"); sessionStorage.removeItem("xmas_open"); } catch (e) {} }
   var n = ((q.match(/n=(\d+)/) || [0,"12"])[1]);
   var src = /src=index/.test(q) ? "./index.html" : "./demo.html?n=" + n;
   document.getElementById("f").src = src + (src.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();

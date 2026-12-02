@@ -936,6 +936,7 @@
         state.storageOk = false;
         state.loaded = true;
         refresh();
+        updateHint();
         if (!opts.silent) console.warn("[xmas] storage not ready:", err && err.message);
       });
   }
@@ -974,7 +975,7 @@
   function refresh() {
     var letters = allLetters();
     var sig = letters.map(function (l) { return l.id + ":" + l.ornament + ":" + l.nickname; }).join("|");
-    if (sig === state.sig) { cntEl.textContent = String(letters.length); return; }
+    if (sig === state.sig) { cntEl.textContent = String(letters.length); updateHint(); return; }
     state.sig = sig;
     render();
   }

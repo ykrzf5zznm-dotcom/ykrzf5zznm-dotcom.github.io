@@ -125,14 +125,16 @@
   .slots{position:absolute;inset:0;}
   .slot{position:absolute;transform:translate(-50%,-50%);}
   .slot .orn-btn{display:block;width:34px;height:34px;padding:0;display:grid;place-items:center;}
-  .slot .orn{width:30px;height:30px;display:block;transform:rotate(var(--rot));
+  .slot .orn{width:28px;height:28px;display:block;transform:rotate(var(--rot));
     filter:drop-shadow(0 3px 4px rgba(10,6,20,.45));transition:transform .16s ease;}
   .slot .orn-btn:active .orn{transform:rotate(var(--rot)) scale(.86);}
   .slot svg{width:100%;height:100%;display:block;overflow:visible;}
-  .slot .oname{position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
-    max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-    font-size:8.5px;line-height:1.1;color:#FFF3E2;text-shadow:0 1px 3px rgba(0,0,0,.9);
-    letter-spacing:-.2px;pointer-events:none;opacity:.92;}
+  .slot .oname{position:absolute;top:calc(100% - 8px);left:50%;transform:translateX(-50%);
+    max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:8px;line-height:1;padding:2px 4px;border-radius:5px;
+    background:rgba(11,17,34,.5);border:.6px solid rgba(255,246,230,.16);
+    color:#FFF6E6;text-shadow:0 1px 2px rgba(0,0,0,.7);
+    letter-spacing:-.2px;pointer-events:none;opacity:.96;backdrop-filter:blur(2px);}
   .slot.is-new .orn{animation:pop .65s cubic-bezier(.34,1.56,.64,1);}
   @keyframes pop{0%{transform:rotate(var(--rot)) scale(0)}60%{transform:rotate(var(--rot)) scale(1.25)}100%{transform:rotate(var(--rot)) scale(1)}}
   .slot .thread{position:absolute;left:50%;top:-9px;width:1px;height:9px;
@@ -713,8 +715,8 @@
     return w;
   }
   var SLOT_ROWS = [
-    { y: 160, n: 1 }, { y: 202, n: 3 }, { y: 246, n: 4 }, { y: 292, n: 4 },
-    { y: 336, n: 5 }, { y: 380, n: 4 }, { y: 420, n: 6 }, { y: 452, n: 6 }
+    { y: 158, n: 1 }, { y: 200, n: 3 }, { y: 244, n: 4 }, { y: 288, n: 4 },
+    { y: 332, n: 5 }, { y: 374, n: 4 }, { y: 412, n: 6 }, { y: 446, n: 6 }
   ];
   var SLOTS = [];
   (function buildSlots() {
@@ -730,6 +732,7 @@
       }
     });
   })();
+  SLOTS.reverse(); /* 아래쪽 가지부터 채워 트리가 안정적으로 보이게 */
   function slotRot(i) { return ((i * 53) % 17) - 8; }
 
   /* ══════════════════════════════════════════════

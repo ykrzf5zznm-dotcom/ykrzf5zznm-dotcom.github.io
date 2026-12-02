@@ -942,7 +942,7 @@
   }
 
   var uploading = false;
-  function uploadPending() {
+  function uploadPending(notify) {
     if (uploading || !state.pending.length) return;
     uploading = true;
     var item = state.pending[0];
@@ -969,6 +969,7 @@
       uploading = false;
       state.storageOk = false;
       updateHint();
+      if (notify) toast("지금은 이 기기에 저장됐어요 · 연결되면 트리에 올라가요", true);
     });
   }
 
@@ -1071,9 +1072,10 @@
     refresh();
     scrollToLetter(item.id);
     chime();
-    toast("장식이 트리에 달렸어요 🎄");
+    if (state.storageOk) toast("장식이 트리에 달렸어요 🎄");
+    else toast("지금은 이 기기에 저장됐어요 · 연결되면 트리에 올라가요");
     updateSendState();
-    uploadPending();
+    uploadPending(true);
     setTimeout(function () { delete state.newIds[item.id]; }, 1200);
   });
 

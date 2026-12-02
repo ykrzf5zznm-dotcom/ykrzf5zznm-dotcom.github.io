@@ -7,7 +7,9 @@
 </style></head>
 <body><div class="wrap"><iframe id="f"></iframe></div>
 <script>
-  var n = ((location.search.match(/n=(\d+)/) || [0,"12"])[1]);
-  document.getElementById("f").src = "./demo.html?n=" + n + "&t=" + Date.now();
+  var q = location.search || "";
+  var n = ((q.match(/n=(\d+)/) || [0,"12"])[1]);
+  var src = /src=index/.test(q) ? "./index.html" : "./demo.html?n=" + n;
+  document.getElementById("f").src = src + (src.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
 </script>
 </body></html>

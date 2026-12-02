@@ -5,4 +5,10 @@
   .wrap{position:absolute;left:50%;top:0;transform:translateX(-50%);width:390px;height:844px}
   iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;display:block}
 </style></head>
-<body><div class="wrap"><iframe id="f" src="./demo.html?n=12&v=10"></iframe></div></body></html>
+<body><div class="wrap" id="w"></div>
+<script>
+  var q = location.search || "?n=12";
+  var n = (q.match(/n=(\d+)/) || [0,"12"])[1];
+  document.write('<iframe id="f" src="./demo.html?n=' + n + '&t=' + Date.now() + '"></iframe>');
+</script>
+</body></html>

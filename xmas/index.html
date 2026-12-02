@@ -81,8 +81,9 @@
     transition:transform .14s ease, background .2s;}
   .icon:active{transform:scale(.9);background:rgba(255,246,230,.16);}
   .icon.on{background:rgba(246,205,126,.22);border-color:rgba(246,205,126,.55);}
-  h1{flex:1;margin:0;font-family:var(--f-title);font-weight:400;font-size:19px;line-height:1.15;
-    letter-spacing:-.4px;color:#FFF7EA;text-shadow:0 2px 14px rgba(20,10,30,.55);}
+  h1{flex:1;min-width:0;margin:0;font-family:var(--f-title);font-weight:400;font-size:19px;line-height:1.15;
+    letter-spacing:-.4px;color:#FFF7EA;text-shadow:0 2px 14px rgba(20,10,30,.55);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   h1 .tw{display:inline-block;font-size:16px;transform:translateY(-1px);}
   .pills{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:9px;}
   .pill{height:26px;display:inline-flex;align-items:center;gap:4px;padding:0 11px;border-radius:999px;
@@ -281,8 +282,65 @@
   .toast.show{opacity:1;transform:translate(-50%,0);}
   .toast.err{background:rgba(120,40,45,.94);}
 
+  /* ───── tree bar / create ───── */
+  .treebar{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:7px;}
+  .tbtn{height:29px;display:inline-flex;align-items:center;gap:4px;padding:0 12px;border-radius:999px;
+    font-family:var(--f-title);font-size:11.5px;letter-spacing:-.2px;line-height:1;
+    background:linear-gradient(180deg,#FFEBC0,#F7CE84 55%,#EFBB6C);color:#5E3C14;
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 3px 12px rgba(240,180,90,.28), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .14s ease, filter .2s;}
+  .tbtn:active{transform:scale(.95);filter:brightness(.98);}
+  .tbtn.ghost{background:rgba(255,246,230,.09);color:rgba(255,246,230,.82);
+    border-color:rgba(255,246,230,.2);box-shadow:none;}
+  .tbtn.ghost:active{background:rgba(255,246,230,.16);}
+
+  /* create sheet */
+  .prev{margin:12px 0 2px;padding:14px 10px;border-radius:15px;text-align:center;
+    font-family:var(--f-title);font-size:15px;color:#6B4A20;letter-spacing:-.3px;
+    background:linear-gradient(180deg,#FFF6DF,#FFECC5);
+    border:1.5px dashed rgba(224,168,86,.55);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .prev small{display:block;margin-top:4px;font-family:var(--f-body);font-size:10.5px;color:#A98A63;letter-spacing:-.2px;}
+  .pinf input{letter-spacing:9px;text-align:center;font-family:var(--f-num);font-size:20px;font-weight:800;
+    color:#5A463B;padding-left:0;}
+  .pinf input::placeholder{letter-spacing:1px;font-family:var(--f-body);font-size:14px;font-weight:400;}
+  .make{width:100%;height:52px;border-radius:16px;margin-top:14px;
+    background:linear-gradient(180deg,#FFE3A8,#F6C777 55%,#EDB25F);color:#5B3A16;
+    font-family:var(--f-title);font-size:16.5px;
+    box-shadow:0 8px 20px rgba(233,170,80,.34), inset 0 1px 0 rgba(255,255,255,.7);
+    transition:transform .13s, filter .2s;}
+  .make:active{transform:scale(.98);}
+  .make[disabled]{opacity:.7;filter:grayscale(.2);}
+
+  /* created modal */
+  .back.center .sheet{border-radius:24px;max-width:352px;max-height:88dvh;
+    transform:scale(.94);opacity:0;
+    transition:transform .28s cubic-bezier(.34,1.4,.64,1), opacity .2s;}
+  .back.center.open .sheet{transform:none;opacity:1;}
+  .made-wrap{text-align:center;}
+  .made-emoji{font-size:38px;line-height:1;margin:8px 0 2px;}
+  .made-h{margin:6px 0 0;font-family:var(--f-title);font-weight:400;font-size:17.5px;color:#4A3831;letter-spacing:-.3px;}
+  .made-title{margin:9px 0 0;font-family:var(--f-title);font-size:16px;color:#6B4A20;letter-spacing:-.3px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .made-sub{margin:8px 2px 0;font-size:11.5px;line-height:1.6;color:#967D6B;}
+  .linkbox{margin:14px 0 0;display:flex;align-items:center;gap:7px;padding:5px 5px 5px 12px;
+    border-radius:13px;background:rgba(255,255,255,.75);border:1.5px solid rgba(140,105,85,.16);}
+  .linkbox input{flex:1;min-width:0;border:0;background:none;outline:none;padding:0;
+    font-family:var(--f-num);font-size:11.5px;color:#7C6559;text-align:left;
+    user-select:text;-webkit-user-select:text;}
+  .linkbox .cp{flex:none;height:34px;padding:0 12px;border-radius:10px;
+    background:linear-gradient(180deg,#FFE7B4,#F7CD82);color:#5E3C14;font-family:var(--f-title);font-size:12px;
+    border:1px solid rgba(255,255,255,.6);}
+  .linkbox .cp:active{transform:scale(.96);}
+  .go{width:100%;height:50px;border-radius:15px;margin-top:10px;
+    background:linear-gradient(180deg,#8FCBAB,#5FAE8B);color:#fff;font-family:var(--f-title);font-size:16px;
+    box-shadow:0 8px 20px rgba(90,170,135,.32), inset 0 1px 0 rgba(255,255,255,.4);}
+  .go:active{transform:scale(.98);}
+
   @media (max-height:730px){
     h1{font-size:17px}
+    .treebar{margin-top:5px}
     .add{height:50px;font-size:16px}
     .pills{margin-top:6px}
     .musicrow{margin-top:5px}
@@ -306,7 +364,7 @@
 <header class="hdr">
   <div class="topbar">
     <button class="icon" id="lockBtn" aria-label="편지 잠금">🔒</button>
-    <h1><span class="tw">🎄</span> 수혜의 크리스마스 트리</h1>
+    <h1 id="treeTitle"><span class="tw">🎄</span> 수혜의 크리스마스 트리</h1>
     <button class="icon" id="shareBtn" aria-label="링크 공유">🔗</button>
   </div>
   <div class="pills">
@@ -316,6 +374,11 @@
   <div class="musicrow">
     <button class="mpill" id="musicBtn" aria-pressed="false"><span aria-hidden="true">🎵</span><span id="musicTxt">캐롤 OFF</span></button>
     <button class="mpill" id="songBtn" disabled><span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="songTxt">징글벨</span></button>
+  </div>
+  <div class="treebar" id="treebar">
+    <button class="tbtn" id="createBtn">🎄 나도 트리 만들기</button>
+    <button class="tbtn ghost" id="mineBtn" style="display:none">🎄 내 트리 보기</button>
+    <button class="tbtn ghost" id="homeBtn" style="display:none">🏠 수혜 트리</button>
   </div>
 </header>
 
@@ -371,11 +434,52 @@
 
 <div class="back center" id="pinBack" aria-hidden="true">
   <div class="pin" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
-    <p class="pin-t" id="pinTitle">비밀번호 4자리</p>
-    <p class="pin-s">수혜의 편지함 열쇠를 눌러줘 🔑</p>
+    <p class="pin-t" id="pinTitle">수혜의 편지함</p>
+    <p class="pin-s" id="pinSub">비밀번호 4자리를 눌러줘 🔑</p>
     <div class="dots4" id="pinDots"><i></i><i></i><i></i><i></i></div>
     <div class="pad" id="pad"></div>
     <button class="pin-x" data-close="pin">닫기</button>
+  </div>
+</div>
+
+<div class="back" id="createBack" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+    <div class="grab"></div>
+    <div class="sh-top">
+      <div style="flex:1">
+        <h2 id="createTitle">🎄 나만의 크리스마스 트리</h2>
+        <p>이름만 정하면 바로 내 트리가 생겨요</p>
+      </div>
+      <button class="x" data-close="create" aria-label="닫기">✕</button>
+    </div>
+    <div class="prev" id="prevTitle">🎄 지민의 크리스마스 트리<small>친구들에게 보여질 이름이에요</small></div>
+    <div class="field">
+      <label for="treeName">트리 주인 이름<span class="lim"><b id="nameLen">0</b>/8</span></label>
+      <input id="treeName" maxlength="8" placeholder="닉네임 (예: 지민)" autocomplete="off" enterkeyhint="next">
+    </div>
+    <div class="field pinf">
+      <label for="treePin">편지함 비밀번호<span class="lim">숫자 4자리</span></label>
+      <input id="treePin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4자리 숫자" autocomplete="off" enterkeyhint="done">
+    </div>
+    <p class="note">🔑 친구들이 남긴 편지는 이 비밀번호로만 열 수 있어요</p>
+    <button class="make" id="makeBtn">✨ 내 트리 생성하기</button>
+  </div>
+</div>
+
+<div class="back center" id="doneBack" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="doneH">
+    <div class="made-wrap">
+      <div class="made-emoji">🎉</div>
+      <h2 class="made-h" id="doneH">나만의 크리스마스 트리가 만들어졌어요!</h2>
+      <p class="made-title" id="madeTitle">🎄 지민의 크리스마스 트리</p>
+      <p class="made-sub">이 링크를 친구들에게 보내면<br>친구들이 내 트리에 편지를 달아줘요 🎁</p>
+    </div>
+    <div class="linkbox">
+      <input id="madeLink" readonly>
+      <button class="cp" id="madeCopy">🔗 복사</button>
+    </div>
+    <button class="go" id="madeGo">🎄 내 트리로 바로 이동하기</button>
+    <button class="ghost-btn" data-close="done" style="width:100%;margin-top:8px">닫기</button>
   </div>
 </div>
 
@@ -401,7 +505,32 @@
   var PER_PAGE = 33;
   var LS_NICK  = "xmas_nick";
   var LS_QUEUE = "xmas_queue";
+  var LS_MY    = "xmas_my_tree";
   var SS_OPEN  = "xmas_open";
+
+  /* ══════════════════════════════════════════════
+     트리 컨텍스트 (?tree= & ?name=)
+     ══════════════════════════════════════════════ */
+  var QS = (function () {
+    try { return new URLSearchParams(location.search); } catch (e) { return null; }
+  })();
+  function qsGet(k) {
+    if (QS) return QS.get(k);
+    var m = new RegExp("[?&]" + k + "=([^&]*)").exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null;
+  }
+  function normalizeTreeId(v) {
+    v = String(v || "").trim();
+    if (!v) return "suhye";
+    if (v === "suhye" || v === "default") return "suhye";
+    if (/^[A-Za-z0-9_-]{1,32}$/.test(v)) return v;
+    return "suhye";
+  }
+  var TREE_ID    = normalizeTreeId(qsGet("tree") || qsGet("t") || "");
+  var NAME_PARAM = String(qsGet("name") || "").trim().slice(0, 12);
+  var IS_OWNER   = TREE_ID === "suhye";
+  var myTree     = lsGet(LS_MY, null);
+  if (!myTree || typeof myTree !== "object" || !myTree.id) myTree = null;
 
   /* ══════════════════════════════════════════════
      유틸
@@ -772,14 +901,19 @@
      ══════════════════════════════════════════════ */
   var state = {
     rows: [], pending: [], loaded: false, storageOk: true,
-    pick: "santa", page: 0, newIds: {}, unlocked: false,
+    trees: {}, pick: "santa", page: 0, newIds: {}, unlocked: false,
     readingId: null, pinBuf: "", sending: false, sig: ""
   };
   var pagerEl = $("pager"), dotsEl = $("dots"), cntEl = $("cnt"), hintEl = $("hint");
 
   function allLetters() {
-    var out = state.rows.slice();
-    for (var i = 0; i < state.pending.length; i++) out.push(state.pending[i]);
+    var out = [];
+    for (var i = 0; i < state.rows.length; i++) {
+      if (state.rows[i].tree === TREE_ID) out.push(state.rows[i]);
+    }
+    for (var j = 0; j < state.pending.length; j++) {
+      if (normalizeTreeId(state.pending[j].tree) === TREE_ID) out.push(state.pending[j]);
+    }
     return out;
   }
   function findLetter(id) {
@@ -870,10 +1004,16 @@
   function updateHint() {
     if (!state.storageOk) {
       hintEl.textContent = "편지 저장소를 준비 중이에요 · 잠깐 뒤에 자동으로 연결돼요";
+    } else if (!IS_OWNER && state.loaded && !state.trees[TREE_ID] && !(myTree && myTree.id === TREE_ID)) {
+      hintEl.textContent = "아직 없는 트리예요 · 🎄 나도 트리 만들기로 시작해 보세요";
     } else if (!allLetters().length) {
-      hintEl.textContent = "첫 번째 장식을 달아 크리스마스 트리를 채워줘 🎁";
+      hintEl.textContent = IS_OWNER
+        ? "첫 번째 장식을 달아 크리스마스 트리를 채워줘 🎁"
+        : ownerName() + "의 트리에 첫 장식을 달아줘 🎁";
     } else {
-      hintEl.textContent = "장식을 눌러 편지를 읽어보세요 · 캐롤은 🎵 버튼으로";
+      hintEl.textContent = IS_OWNER
+        ? "장식을 눌러 편지를 읽어보세요 · 캐롤은 🎵 버튼으로"
+        : "장식을 눌러 " + ownerName() + "에게 남긴 편지를 읽어보세요";
     }
   }
 
@@ -905,32 +1045,71 @@
   }
   function saveQueue() { lsSet(LS_QUEUE, state.pending); }
 
+  /* DB의 한 행 → { 편지 } 또는 { 트리 메타 } */
+  function parseRow(r) {
+    var msg = r.message == null ? "" : String(r.message);
+    var orn = r.ornament ? String(r.ornament) : "star";
+    if (orn === "__tree__" || msg.indexOf("[tree_meta:") === 0) {
+      var tm = /^\[tree_meta:([A-Za-z0-9_-]{1,32})\]\s*([\s\S]*)$/.exec(msg);
+      if (!tm) return null;
+      var meta = null;
+      try { meta = JSON.parse(tm[2]); } catch (e) { meta = null; }
+      if (!meta || typeof meta !== "object") meta = {};
+      meta.id = tm[1];
+      meta.owner = String(meta.owner || r.nickname || "").slice(0, 12);
+      meta.title = String(meta.title || (meta.owner + "의 크리스마스 트리"));
+      meta.created_at = r.created_at;
+      return { meta: meta };
+    }
+    /* __ 로 시작하는 예약 항목은 트리에 달지 않는다 */
+    if (orn.indexOf("__") === 0) return null;
+    var tree = "suhye", body = msg;
+    var pm = /^\[t:([A-Za-z0-9_-]{1,32})\]\s?/.exec(msg);
+    if (pm) {
+      tree = pm[1];
+      body = msg.slice(pm[0].length);
+    }
+    if (tree === "default") tree = "suhye";
+    return {
+      letter: {
+        id: r.id,
+        nickname: (r.nickname && String(r.nickname).trim()) || "산타의 친구",
+        ornament: orn,
+        message: body,
+        created_at: r.created_at,
+        tree: tree
+      }
+    };
+  }
+
   function loadLetters(opts) {
     opts = opts || {};
-    return sb("/rest/v1/" + TABLE + "?select=id,nickname,ornament,message,created_at&order=created_at.asc&limit=300")
+    return sb("/rest/v1/" + TABLE + "?select=id,nickname,ornament,message,created_at&order=created_at.desc&limit=500")
       .then(function (rows) {
         state.storageOk = true;
-        state.rows = (Array.isArray(rows) ? rows : []).map(function (r) {
-          return {
-            id: r.id,
-            nickname: (r.nickname && String(r.nickname).trim()) || "산타의 친구",
-            ornament: r.ornament || "star",
-            message: r.message || "",
-            created_at: r.created_at
-          };
-        });
+        state.rows = [];
+        state.trees = {};
+        var list = Array.isArray(rows) ? rows.slice().reverse() : [];
+        for (var i = 0; i < list.length; i++) {
+          var parsed = parseRow(list[i]);
+          if (!parsed) continue;
+          if (parsed.meta) state.trees[parsed.meta.id] = parsed.meta;
+          else state.rows.push(parsed.letter);
+        }
         state.loaded = true;
         /* 이미 서버에 올라간 편지가 대기열에 남아 있으면 중복 방지 */
         if (state.pending.length) {
           state.pending = state.pending.filter(function (p) {
             var t = Date.parse(p.created_at) || 0;
+            var pTree = normalizeTreeId(p.tree);
             return !state.rows.some(function (r) {
-              return r.nickname === p.nickname && r.message === p.message &&
+              return r.tree === pTree && r.nickname === p.nickname && r.message === p.message &&
                 Math.abs((Date.parse(r.created_at) || 0) - t) < 180000;
             });
           });
           saveQueue();
         }
+        applyTreeChrome();
         refresh();
         if (state.pending.length) uploadPending();
       })
@@ -948,9 +1127,14 @@
     if (uploading || !state.pending.length) return;
     uploading = true;
     var item = state.pending[0];
+    var itemTree = normalizeTreeId(item.tree);
     sb("/rest/v1/" + TABLE, {
       method: "POST",
-      body: { nickname: item.nickname, ornament: item.ornament, message: item.message },
+      body: {
+        nickname: item.nickname,
+        ornament: item.ornament,
+        message: "[t:" + itemTree + "] " + item.message
+      },
       prefer: "return=representation"
     }).then(function (rows) {
       var row = Array.isArray(rows) && rows[0];
@@ -960,8 +1144,9 @@
         id: row.id,
         nickname: row.nickname || item.nickname,
         ornament: row.ornament || item.ornament,
-        message: row.message !== undefined ? row.message : item.message,
-        created_at: row.created_at || item.created_at
+        message: item.message,
+        created_at: row.created_at || item.created_at,
+        tree: itemTree
       });
       state.storageOk = true;
       refresh();
@@ -989,7 +1174,9 @@
   var backs = {
     compose: $("composeBack"),
     read: $("readBack"),
-    pin: $("pinBack")
+    pin: $("pinBack"),
+    create: $("createBack"),
+    done: $("doneBack")
   };
   function openSheet(name) {
     backs[name].classList.add("open");
@@ -1013,7 +1200,8 @@
   /* ══════════════════════════════════════════════
      장식 고르기 & 편지 쓰기
      ══════════════════════════════════════════════ */
-  var gridEl = $("grid"), nickEl = $("nick"), msgEl = $("msg"), msgLenEl = $("msgLen"), sendBtn = $("sendBtn");
+  var gridEl = $("grid"), nickEl = $("nick"), msgEl = $("msg"), msgLenEl = $("msgLen"), sendBtn = $("sendBtn"),
+      modeNoteEl = $("modeNote");
 
   function buildGrid() {
     gridEl.innerHTML = "";
@@ -1034,6 +1222,8 @@
 
   function openCompose() {
     buildGrid();
+    msgEl.placeholder = ownerName() + "에게 전하고 싶은 말을 적어줘 🤍";
+    modeNoteEl.textContent = "🔒 이 편지는 " + ownerName() + "만 볼 수 있어요";
     nickEl.value = lsGet(LS_NICK, "") || "";
     msgEl.value = "";
     msgLenEl.textContent = "0";
@@ -1060,7 +1250,8 @@
       nickname: nick,
       ornament: state.pick,
       message: msg,
-      created_at: new Date().toISOString()
+      created_at: new Date().toISOString(),
+      tree: TREE_ID
     };
     state.sending = true;
     updateSendState();
@@ -1125,7 +1316,7 @@
         '<div class="paper locked-paper" style="padding:4px 10px 2px">' +
           '<div class="locked">' +
             '<div class="lk">🔒</div>' +
-            "<p>수혜의 비밀 편지함<br>비밀번호를 입력하면 읽을 수 있어요</p>" +
+            "<p>" + esc(ownerName()) + "의 비밀 편지함<br>비밀번호를 입력하면 읽을 수 있어요</p>" +
             '<button class="unl" type="button">🔑 비밀번호 입력</button>' +
           "</div>" +
         "</div>";
@@ -1196,11 +1387,19 @@
   }
   function checkPin() {
     var attempt = state.pinBuf;
+    var meta = state.trees[TREE_ID];
+    var expected = IS_OWNER ? PIN_SHA : (meta && meta.pinHash ? String(meta.pinHash) : "");
+    if (!expected) {
+      state.pinBuf = "";
+      drawPinDots();
+      toast("이 트리의 열쇠 정보를 아직 찾지 못했어요", true);
+      return;
+    }
     hashPin(attempt).then(function (h) {
-      var ok = (h === PIN_SHA) || (h === "djb:" + PIN_FALLBACK);
+      var ok = (h === expected) || (IS_OWNER && h === "djb:" + PIN_FALLBACK);
       if (ok) {
         state.unlocked = true;
-        ssSet(SS_OPEN, "1");
+        ssSet(SS_OPEN + ":" + TREE_ID, "1");
         updateLockUI();
         closeSheet("pin");
         toast("편지함을 열었어요 🔓");
@@ -1217,7 +1416,7 @@
   }
   function lockNow() {
     state.unlocked = false;
-    ssDel(SS_OPEN);
+    ssDel(SS_OPEN + ":" + TREE_ID);
     updateLockUI();
     if (state.readingId) { var l = findLetter(state.readingId); if (l) drawReadBody(l); }
     toast("편지함을 잠갔어요 🔒");
@@ -1419,18 +1618,191 @@
     }
   }
 
-  $("shareBtn").addEventListener("click", function () {
-    var url = location.href.split("#")[0];
-    var data = { title: "🎄 수혜의 크리스마스 트리", text: "트리에 장식 달고 편지 남겨줘 🎁", url: url };
-    if (navigator.share) {
-      navigator.share(data).catch(function () {});
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요!"); })
-        .catch(function () { toast(url); });
-    } else {
-      toast(url);
+  /* ══════════════════════════════════════════════
+     트리 이름 · 공유 링크
+     ══════════════════════════════════════════════ */
+  var h1El = $("treeTitle"), pinTitleEl = $("pinTitle"), pinSubEl = $("pinSub");
+  var createBtn = $("createBtn"), mineBtn = $("mineBtn"), homeBtn = $("homeBtn");
+
+  function ownerName() {
+    if (IS_OWNER) return "수혜";
+    var meta = state.trees[TREE_ID];
+    if (meta && meta.owner) return String(meta.owner).slice(0, 12);
+    if (myTree && myTree.id === TREE_ID && myTree.owner) return String(myTree.owner).slice(0, 12);
+    return NAME_PARAM || "친구";
+  }
+  function treeLabel() { return ownerName() + "의 크리스마스 트리"; }
+  function baseUrl() {
+    return location.origin + location.pathname.replace(/index\.html$/, "");
+  }
+  function treeUrl(id, name) {
+    var u = baseUrl();
+    if (id && id !== "suhye") u += "?tree=" + encodeURIComponent(id);
+    if (name) u += (u.indexOf("?") >= 0 ? "&" : "?") + "name=" + encodeURIComponent(name);
+    return u;
+  }
+  function setMeta(sel, val) {
+    var el = document.querySelector(sel);
+    if (el) el.setAttribute("content", val);
+  }
+
+  function applyTreeChrome() {
+    var who = ownerName();
+    h1El.innerHTML = '<span class="tw">🎄</span> ' + esc(treeLabel());
+    document.title = "🎄 " + treeLabel();
+    setMeta('meta[name="apple-mobile-web-app-title"]', who + "의 트리");
+    setMeta('meta[property="og:title"]', "🎄 " + treeLabel());
+    setMeta('meta[property="og:description"]', "따뜻한 밤하늘 아래, " + who + "의 크리스마스 트리에 장식을 달고 편지를 남겨줘 🎁");
+    if (msgEl) msgEl.placeholder = who + "에게 전하고 싶은 말을 적어줘 🤍";
+    if (modeNoteEl) modeNoteEl.textContent = "🔒 이 편지는 " + who + "만 볼 수 있어요";
+    if (pinTitleEl) pinTitleEl.textContent = who + "의 편지함";
+    if (pinSubEl) pinSubEl.textContent = "비밀번호 4자리를 눌러줘 🔑";
+    updateTreeBar();
+  }
+
+  function updateTreeBar() {
+    homeBtn.style.display = IS_OWNER ? "none" : "";
+    var mine = !!(myTree && myTree.id && myTree.id !== TREE_ID);
+    mineBtn.style.display = mine ? "" : "none";
+    if (mine) mineBtn.textContent = "🎄 내 트리 보기";
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && location.protocol !== "file:") {
+      return navigator.clipboard.writeText(text).then(function () { return true; })
+        .catch(function () { return fallbackCopy(text); });
     }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function shareTree() {
+    var url = treeUrl(TREE_ID, IS_OWNER ? "" : ownerName());
+    copyText(url).then(function (ok) {
+      if (ok) toast("🎄 " + treeLabel() + " 링크가 복사되었어요! 친구들에게 공유해 보세요 ✨");
+      else toast(url);
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     새 트리 만들기
+     ══════════════════════════════════════════════ */
+  var nameInput = $("treeName"), pinInput = $("treePin"), prevTitleEl = $("prevTitle"),
+      nameLenEl = $("nameLen"), makeBtn = $("makeBtn"),
+      madeTitleEl = $("madeTitle"), madeLinkEl = $("madeLink");
+  var creating = false, doneId = "", doneOwner = "";
+
+  function newTreeId() {
+    var abc = "abcdefghijklmnopqrstuvwxyz0123456789", s = "t_";
+    var buf = new Uint8Array(7), i;
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(buf);
+    else for (i = 0; i < 7; i++) buf[i] = Math.floor(Math.random() * 256);
+    for (i = 0; i < 7; i++) s += abc.charAt(buf[i] % abc.length);
+    return s;
+  }
+  function drawPreview() {
+    var n = nameInput.value.trim();
+    nameLenEl.textContent = String(nameInput.value.length);
+    prevTitleEl.innerHTML = "🎄 " + esc(n || "지민") + "의 크리스마스 트리" +
+      "<small>친구들에게 보여질 이름이에요</small>";
+  }
+  function openCreate() {
+    nameInput.value = "";
+    pinInput.value = "";
+    drawPreview();
+    openSheet("create");
+    setTimeout(function () { try { nameInput.focus({ preventScroll: true }); } catch (e) {} }, 340);
+  }
+  nameInput.addEventListener("input", drawPreview);
+  pinInput.addEventListener("input", function () {
+    pinInput.value = pinInput.value.replace(/[^0-9]/g, "").slice(0, 4);
   });
+
+  function createTree() {
+    var name = nameInput.value.trim().slice(0, 8);
+    var pin = pinInput.value.trim();
+    if (!name) { toast("트리에 쓸 이름을 적어줘 🎄"); try { nameInput.focus(); } catch (e) {} return; }
+    if (!/^\d{4}$/.test(pin)) { toast("비밀번호는 숫자 4자리로 정해줘 🔑"); try { pinInput.focus(); } catch (e) {} return; }
+    if (creating) return;
+    creating = true;
+    makeBtn.disabled = true;
+    makeBtn.textContent = "만드는 중…";
+    var id = newTreeId();
+    hashPin(pin).then(function (h) {
+      var meta = {
+        title: name + "의 크리스마스 트리",
+        pinHash: h,
+        owner: name,
+        createdAt: new Date().toISOString()
+      };
+      return sb("/rest/v1/" + TABLE, {
+        method: "POST",
+        body: { nickname: name, ornament: "__tree__", message: "[tree_meta:" + id + "] " + JSON.stringify(meta) },
+        prefer: "return=representation"
+      }).then(function (rows) {
+        var row = Array.isArray(rows) && rows[0];
+        var rec = {
+          id: id, title: meta.title, owner: name, pinHash: h,
+          created_at: (row && row.created_at) || meta.createdAt
+        };
+        state.trees[id] = rec;
+        myTree = { id: id, title: meta.title, owner: name, pinHash: h, createdAt: meta.createdAt };
+        lsSet(LS_MY, myTree);
+        closeSheet("create");
+        openDone(id, name);
+        updateTreeBar();
+      });
+    }).catch(function (err) {
+      console.warn("[xmas] create failed:", err && err.message);
+      toast("트리를 만들지 못했어요 · 잠시 후 다시 해볼까요?", true);
+    }).then(function () {
+      creating = false;
+      makeBtn.disabled = false;
+      makeBtn.textContent = "✨ 내 트리 생성하기";
+    });
+  }
+
+  function openDone(id, owner) {
+    doneId = id;
+    doneOwner = owner;
+    madeTitleEl.textContent = "🎄 " + owner + "의 크리스마스 트리";
+    madeLinkEl.value = treeUrl(id, owner);
+    openSheet("done");
+  }
+
+  $("madeCopy").addEventListener("click", function () {
+    copyText(madeLinkEl.value).then(function (ok) {
+      if (ok) toast("링크를 복사했어요 🔗 친구들에게 보내보세요 ✨");
+      else { try { madeLinkEl.focus(); madeLinkEl.select(); } catch (e) {} toast(madeLinkEl.value); }
+    });
+  });
+  $("madeGo").addEventListener("click", function () {
+    if (doneId) location.href = treeUrl(doneId, doneOwner);
+  });
+
+  createBtn.addEventListener("click", openCreate);
+  homeBtn.addEventListener("click", function () { location.href = treeUrl("suhye", ""); });
+  mineBtn.addEventListener("click", function () {
+    if (myTree && myTree.id) location.href = treeUrl(myTree.id, myTree.owner || "");
+  });
+  makeBtn.addEventListener("click", createTree);
+
+  $("shareBtn").addEventListener("click", shareTree);
 
   $("addBtn").addEventListener("click", openCompose);
 
@@ -1518,8 +1890,9 @@
   updateDday();
   updateMusicUI();
   loadQueue();
-  state.unlocked = !!ssGet(SS_OPEN);
+  state.unlocked = !!ssGet(SS_OPEN + ":" + TREE_ID);
   updateLockUI();
+  applyTreeChrome();
   state.sig = "";
   render();
   loadLetters();

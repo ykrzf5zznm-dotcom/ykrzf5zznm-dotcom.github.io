@@ -242,7 +242,8 @@
   .paper-sign{margin:12px 0 0;text-align:right;font-family:var(--f-title);font-size:12.5px;color:#A98468;}
   .locked{text-align:center;padding:22px 6px 6px;}
   .locked .lk{font-size:28px;line-height:1;opacity:.92;}
-  .locked .paper-tape{display:none;}
+  .paper.locked-paper::before{display:none;}
+  .locked .lk{margin-top:2px;}
   .locked p{margin:8px 0 0;font-size:12px;color:#9B8272;line-height:1.6;}
   .locked .unl{margin-top:12px;height:44px;padding:0 20px;border-radius:13px;
     background:linear-gradient(180deg,#FFF0CF,#FBDCA4);border:1.5px solid #EDC077;
@@ -1121,7 +1122,7 @@
     readFoot.innerHTML = "";
     if (locked) {
       readBodyWrap.innerHTML =
-        '<div class="paper" style="padding:6px 10px 4px">' +
+        '<div class="paper locked-paper" style="padding:4px 10px 2px">' +
           '<div class="locked">' +
             '<div class="lk">🔒</div>' +
             "<p>수혜의 비밀 편지함<br>비밀번호를 입력하면 읽을 수 있어요</p>" +

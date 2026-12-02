@@ -249,6 +249,18 @@
   .locked .unl{margin-top:12px;height:44px;padding:0 20px;border-radius:13px;
     background:linear-gradient(180deg,#FFF0CF,#FBDCA4);border:1.5px solid #EDC077;
     color:#7A4B14;font-family:var(--f-title);font-size:13.5px;}
+  /* 12월 25일 봉인 */
+  .paper.sealed-paper{padding:24px 16px 26px;}
+  .paper.sealed-paper::before{display:none;}
+  .sealed{text-align:center;}
+  .sealed .gift{font-size:34px;line-height:1;display:inline-block;
+    filter:drop-shadow(0 5px 12px rgba(200,120,90,.28));animation:sealbeat 2.6s ease-in-out infinite;}
+  @keyframes sealbeat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+  @media (prefers-reduced-motion:reduce){.sealed .gift{animation:none}}
+  .seal-t{margin:11px 0 0;font-family:var(--f-title);font-size:15.5px;color:#7A4B14;letter-spacing:-.3px;}
+  .seal-d{margin:8px 0 0;font-size:12px;color:#9B8272;line-height:1.8;}
+  .seal-d b{font-family:var(--f-num);color:#DF8449;font-size:12.5px;}
+  .seal-s{margin:11px 0 0;font-size:11px;color:#B39A88;line-height:1.6;}
   .read-foot{margin-top:12px;display:flex;gap:8px;}
   .ghost-btn{flex:1;height:44px;border-radius:13px;background:rgba(90,60,45,.06);color:#8A6A57;
     font-size:12.5px;border:1px solid rgba(140,105,85,.12);}
@@ -502,6 +514,10 @@
   var PIN_SALT    = "|xmas2026";
   var PIN_FALLBACK= "03a2a7d8";
 
+  /* 🎁 크리스마스 봉인 — 2026-12-25 00:00:00 (Asia/Seoul, UTC+9) 전에는 편지를 열 수 없어요 */
+  var SEAL_UNTIL = Date.UTC(2026, 11, 24, 15, 0, 0);
+  var SEAL_TXT   = "12월 25일 크리스마스부터 편지함을 열 수 있어요 🎄";
+
   var PER_PAGE = 33;
   var LS_NICK  = "xmas_nick";
   var LS_QUEUE = "xmas_queue";
@@ -569,6 +585,18 @@
       }).catch(function () { return "djb:" + djb2(s); });
     }
     return Promise.resolve("djb:" + djb2(s));
+  }
+
+  /* ══════════════════════════════════════════════
+     🎁 크리스마스 봉인 (Asia/Seoul 기준)
+     ══════════════════════════════════════════════ */
+  function isSealed() { return Date.now() < SEAL_UNTIL; }
+  function sealDays() {
+    var k = new Date(Date.now() + 9 * 3600 * 1000); /* KST */
+    var today = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+    var xmas  = Date.UTC(2026, 11, 25);
+    var d = Math.round((xmas - today) / 86400000);
+    return d > 0 ? d : 0;
   }
 
   /* ══════════════════════════════════════════════
@@ -1312,11 +1340,33 @@
     readOrn.innerHTML = ornSVG(l.ornament);
     readName.textContent = l.nickname;
     readDate.textContent = fmtDate(l.created_at) + " · " + ornName(l.ornament);
-    drawReadBody(l);
+    if (isSealed()) drawSealedBody(l);
+    else drawReadBody(l);
     openSheet("read");
   }
 
+  /* 12월 25일 전 — 오너먼트와 보낸 사람은 보이지만 편지 본문은 봉인 */
+  function drawSealedBody(l) {
+    var d = sealDays();
+    readBodyWrap.innerHTML =
+      '<div class="paper sealed-paper">' +
+        '<div class="sealed">' +
+          '<span class="gift" aria-hidden="true">🎁</span>' +
+          '<p class="seal-t">12월 25일에 열려요!</p>' +
+          '<p class="seal-d">크리스마스까지 <b>D-' + d + '</b> 남았어요.<br>25일이 되면 비밀번호로 편지를 읽어볼 수 있어요 🎄</p>' +
+          '<p class="seal-s">이 편지는 리본으로 곱게 묶여 기다리고 있어요 🤍</p>' +
+        '</div>' +
+      '</div>';
+    readFoot.innerHTML = "";
+    var b = document.createElement("button");
+    b.className = "ghost-btn";
+    b.textContent = "닫기";
+    b.addEventListener("click", function () { closeSheet("read"); });
+    readFoot.appendChild(b);
+  }
+
   function drawReadBody(l) {
+    if (isSealed()) { drawSealedBody(l); return; }
     var locked = SECRET_MODE && !state.unlocked;
     readFoot.innerHTML = "";
     if (locked) {
@@ -1376,6 +1426,7 @@
   })();
 
   function openPin() {
+    if (isSealed()) { toast(SEAL_TXT); return; }
     state.pinBuf = "";
     drawPinDots();
     openSheet("pin");
@@ -1394,6 +1445,13 @@
     if (state.pinBuf.length === 4) setTimeout(checkPin, 120);
   }
   function checkPin() {
+    if (isSealed()) {
+      state.pinBuf = "";
+      drawPinDots();
+      closeSheet("pin");
+      toast(SEAL_TXT);
+      return;
+    }
     var attempt = state.pinBuf;
     var meta = state.trees[TREE_ID];
     var expected = IS_OWNER ? PIN_SHA : (meta && meta.pinHash ? String(meta.pinHash) : "");
@@ -1434,11 +1492,18 @@
       lockBtn.style.display = "none";
       return;
     }
+    if (isSealed()) {
+      lockBtn.textContent = "🔒";
+      lockBtn.classList.remove("on");
+      lockBtn.setAttribute("aria-label", "12월 25일부터 편지함을 열 수 있어요");
+      return;
+    }
     lockBtn.textContent = state.unlocked ? "🔓" : "🔒";
     lockBtn.classList.toggle("on", state.unlocked);
     lockBtn.setAttribute("aria-label", state.unlocked ? "편지함 잠그기" : "편지함 열기");
   }
   lockBtn.addEventListener("click", function () {
+    if (isSealed()) { toast(SEAL_TXT); return; }
     if (state.unlocked) lockNow();
     else openPin();
   });
@@ -1898,19 +1963,25 @@
   updateDday();
   updateMusicUI();
   loadQueue();
-  state.unlocked = !!ssGet(SS_OPEN + ":" + TREE_ID);
+  state.unlocked = !isSealed() && !!ssGet(SS_OPEN + ":" + TREE_ID);
   updateLockUI();
   applyTreeChrome();
   state.sig = "";
   render();
   loadLetters();
 
-  setInterval(function () { if (!document.hidden) loadLetters({ silent: true }); }, 30000);
+  setInterval(function () {
+    if (document.hidden) return;
+    updateDday();
+    updateLockUI();
+    loadLetters({ silent: true });
+  }, 30000);
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) { loadLetters({ silent: true }); }
+    if (!document.hidden) { updateDday(); updateLockUI(); loadLetters({ silent: true }); }
   });
 
-  window.__xmas = { state: state, slots: SLOTS, treeSVG: treeSVG, render: render, refresh: refresh };
+  window.__xmas = { state: state, slots: SLOTS, treeSVG: treeSVG, render: render, refresh: refresh,
+    seal: { until: SEAL_UNTIL, isSealed: isSealed, days: sealDays } };
 })();
 </script>
 </body>

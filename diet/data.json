@@ -5,7 +5,7 @@
     "month": "2026-12",
     "startDate": "2026-12-01",
     "waterGoal": 8,
-    "updatedAt": "2026-12-02T18:24:00+09:00",
+    "updatedAt": "2026-12-02T18:43:00+09:00",
     "cheer": "96.5 → 94.8kg! 하루 만에 -1.7kg 빠졌어 🎉 오늘도 참치·계란으로 단백질 챙기고 물 자주 마시자 🤍",
     "routine": [
       { "name": "데드버그", "detail": "10회 × 3세트" },
@@ -34,7 +34,7 @@
     {
       "date": "2026-12-02",
       "weight": 94.8,
-      "water": 2,
+      "water": 4,
       "running": {
         "done": false,
         "km": null,

@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>window.__err=[];addEventListener("error",function(e){window.__err.push(String(e.message||e.error))});addEventListener("unhandledrejection",function(e){window.__err.push("rej:"+e.reason)});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>🎄 수혜의 크리스마스 트리</title>
 <meta name="description" content="따뜻한 밤하늘 아래 크리스마스 트리에 오너먼트를 달고 편지를 남기는 곳. 캐롤이 흐르는 겨울 편지 트리.">
@@ -72,7 +73,7 @@
   #snow{position:fixed;inset:0;z-index:1;pointer-events:none;}
 
   /* ───── header ───── */
-  .hdr{position:relative;z-index:4;padding:calc(8px + env(safe-area-inset-top)) 14px 0;text-align:center;}
+  .hdr{position:relative;z-index:4;width:100%;max-width:452px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 0;text-align:center;}
   .topbar{display:flex;align-items:center;gap:6px;}
   .icon{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
     font-size:14px;line-height:1;background:rgba(255,246,230,.08);
@@ -109,7 +110,7 @@
 
   /* ───── stage / tree ───── */
   .stage{position:relative;z-index:3;flex:1 1 auto;display:flex;flex-direction:column;
-    justify-content:center;min-height:0;padding:2px 0 0;}
+    justify-content:center;min-height:0;padding:2px 0 0;width:100%;max-width:452px;margin:0 auto;}
   .pager{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
     scrollbar-width:none;-ms-overflow-style:none;flex:1 1 auto;}
   .pager::-webkit-scrollbar{display:none;}
@@ -148,7 +149,7 @@
   @keyframes rise{0%{opacity:0;transform:translateY(4px)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
 
   /* ───── footer ───── */
-  .ftr{position:relative;z-index:4;padding:6px 18px calc(12px + env(safe-area-inset-bottom));text-align:center;}
+  .ftr{position:relative;z-index:4;width:100%;max-width:452px;margin:0 auto;padding:6px 18px calc(12px + env(safe-area-inset-bottom));text-align:center;}
   .add{position:relative;width:100%;height:56px;border-radius:19px;
     background:linear-gradient(180deg,#FFE7B4,#F8C877 52%,#EFB063);
     color:#5B3A16;font-family:var(--f-title);font-size:17.5px;letter-spacing:-.2px;
@@ -573,39 +574,77 @@
   }
   function treeSVG() {
     var s = "";
-    s += "<style>.bulb{animation:blink 3.2s ease-in-out infinite}@keyframes blink{0%,100%{opacity:.45}50%{opacity:1}}.star-glow{animation:pulse 4.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.06)}}</style>";
+    s += "<style>" +
+      ".bulb{animation:blink 3.4s ease-in-out infinite}" +
+      "@keyframes blink{0%,100%{opacity:.38}50%{opacity:1}}" +
+      ".star-glow{animation:pulse 5s ease-in-out infinite}" +
+      "@keyframes pulse{0%,100%{opacity:.62;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}" +
+      "</style>";
     s += "<defs>" +
       '<radialGradient id="glowG" cx="50%" cy="50%" r="50%">' +
-        '<stop offset="0%" stop-color="#FFE6A8" stop-opacity=".75"/>' +
-        '<stop offset="55%" stop-color="#F7C06A" stop-opacity=".22"/>' +
-        '<stop offset="100%" stop-color="#F7C06A" stop-opacity="0"/>' +
+        '<stop offset="0%" stop-color="#FFE7AC" stop-opacity=".8"/>' +
+        '<stop offset="50%" stop-color="#F8C271" stop-opacity=".24"/>' +
+        '<stop offset="100%" stop-color="#F8C271" stop-opacity="0"/>' +
       "</radialGradient>" +
-      '<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7A5B"/><stop offset="1" stop-color="#1D5742"/></linearGradient>' +
-      '<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39916C"/><stop offset="1" stop-color="#25664E"/></linearGradient>' +
-      '<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45A17B"/><stop offset="1" stop-color="#2D7859"/></linearGradient>' +
-      '<linearGradient id="trunkG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6D4630"/><stop offset=".45" stop-color="#8B5C3E"/><stop offset="1" stop-color="#5E3B28"/></linearGradient>' +
-      '<radialGradient id="groundG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2F8FF" stop-opacity=".38"/><stop offset="100%" stop-color="#F2F8FF" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="g1" x1=".15" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#35815F"/><stop offset=".55" stop-color="#276F52"/><stop offset="1" stop-color="#1A5440"/></linearGradient>' +
+      '<linearGradient id="g2" x1=".15" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#3E9973"/><stop offset=".55" stop-color="#2F8161"/><stop offset="1" stop-color="#226446"/></linearGradient>' +
+      '<linearGradient id="g3" x1=".15" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#4BA37C"/><stop offset=".55" stop-color="#3A9670"/><stop offset="1" stop-color="#2C7A5B"/></linearGradient>' +
+      '<linearGradient id="sheen" x1="0" y1="0" x2=".35" y2="1">' +
+        '<stop offset="0" stop-color="#FFFFFF" stop-opacity=".20"/>' +
+        '<stop offset=".45" stop-color="#FFFFFF" stop-opacity=".03"/>' +
+        '<stop offset="1" stop-color="#000000" stop-opacity=".06"/>' +
+      "</linearGradient>" +
+      '<linearGradient id="trunkG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#63402C"/><stop offset=".4" stop-color="#8A5B3D"/><stop offset=".75" stop-color="#70472F"/><stop offset="1" stop-color="#543425"/></linearGradient>' +
+      '<radialGradient id="groundG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EAF4FF" stop-opacity=".34"/><stop offset="100%" stop-color="#EAF4FF" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="moundG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FAFF" stop-opacity=".55"/><stop offset="1" stop-color="#DCEBFA" stop-opacity=".10"/></linearGradient>' +
       "</defs>";
 
     /* 은은한 트리 뒤 빛 */
-    s += '<circle cx="180" cy="230" r="180" fill="url(#groundG)" opacity=".55"/>';
+    s += '<ellipse cx="180" cy="250" rx="178" ry="196" fill="url(#groundG)" opacity=".9"/>';
 
     /* 눈 언덕 */
-    s += '<ellipse cx="180" cy="493" rx="150" ry="22" fill="url(#groundG)"/>';
-    s += '<ellipse cx="180" cy="488" rx="86" ry="13" fill="#EAF4FF" opacity=".16"/>';
+    s += '<ellipse cx="180" cy="492" rx="158" ry="26" fill="url(#groundG)"/>';
+    s += '<path d="M40 492c18-11 58-16 140-16s122 5 140 16c-14 9-70 13-140 13s-126-4-140-13z" fill="url(#moundG)"/>';
+    s += '<ellipse cx="180" cy="487" rx="88" ry="12" fill="#FFFFFF" opacity=".10"/>';
+
+    /* 작은 소나무 (배경) */
+    function miniPine(x, y, sc, op) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')" opacity="' + op + '">' +
+        '<path d="M0 0 L-13 22 L13 22 Z" fill="#1E5644"/>' +
+        '<path d="M0 10 L-17 36 L17 36 Z" fill="#1B4E3E"/>' +
+        '<rect x="-2.4" y="35" width="4.8" height="8" fill="#4B3423"/>' +
+        '<path d="M-13 21.4 Q-6 25 0 22.4 Q7 25.6 13 21.6" stroke="#EAF6FF" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>' +
+        "</g>";
+    }
+    s += miniPine(58, 452, 1.05, 0.85);
+    s += miniPine(302, 460, 0.86, 0.75);
+    s += miniPine(28, 470, 0.7, 0.55);
 
     /* 줄기 */
-    s += '<path d="M168 444h24v38c0 4.4-3.4 8-7.6 8h-8.8c-4.2 0-7.6-3.6-7.6-8z" fill="url(#trunkG)" stroke="#3D2A1F" stroke-width="1.4" stroke-linejoin="round" opacity=".96"/>';
+    s += '<path d="M167 436h26v42c0 5-3.2 8.6-7.8 8.6h-10.4c-4.6 0-7.8-3.6-7.8-8.6z" fill="url(#trunkG)" stroke="#3E2A1E" stroke-width="1.3" stroke-linejoin="round"/>';
+    s += '<path d="M174 442c1.4 9 1 22 .4 36M187 442c-.8 8-.6 20-.2 34" stroke="#4A3020" stroke-width="1.2" stroke-linecap="round" opacity=".55" fill="none"/>';
 
     /* 가지 3단 (아래→위) */
     for (var i = 0; i < TIERS.length; i++) {
       var t = TIERS[i];
       var grad = "url(#g" + (3 - i) + ")";
-      s += '<path d="' + tierPath(t.a, t.b, t.h, t.n) + '" fill="' + grad + '" stroke="#184638" stroke-width="2.2" stroke-linejoin="round"/>';
-      /* 나뭇가지 결 */
-      s += '<path d="' + tierEdge(t.a, t.b, t.h, t.n) + '" fill="none" stroke="#F3FAF6" stroke-width="4.6" stroke-linecap="round" opacity=".14" transform="translate(0,-3.4)"/>';
-      s += '<path d="' + tierEdge(t.a, t.b, t.h, t.n) + '" fill="none" stroke="#123B2F" stroke-width="1.2" stroke-linecap="round" opacity=".28" transform="translate(0,1.6)"/>';
+      var p = tierPath(t.a, t.b, t.h, t.n);
+      var e = tierEdge(t.a, t.b, t.h, t.n);
+      s += '<path d="' + p + '" fill="' + grad + '" stroke="#154434" stroke-width="2.1" stroke-linejoin="round"/>';
+      s += '<path d="' + p + '" fill="url(#sheen)"/>';
+      /* 가지 결 (안쪽 곡선) */
+      var yy = t.a + (t.b - t.a) * 0.52;
+      s += '<path d="M' + (180 - t.h * 0.52).toFixed(1) + ' ' + (yy + (t.b - t.a) * 0.16).toFixed(1) +
+        ' Q180 ' + (yy + 26).toFixed(1) + ' ' + (180 + t.h * 0.52).toFixed(1) + ' ' + (yy + (t.b - t.a) * 0.16).toFixed(1) +
+        '" stroke="#0F3B2C" stroke-width="1.3" fill="none" opacity=".22" stroke-linecap="round"/>';
+      /* 눈이 소복이 쌓인 가지 끝 */
+      s += '<path d="' + e + '" fill="none" stroke="#0E3A2B" stroke-width="1.4" stroke-linecap="round" opacity=".25" transform="translate(0,2)"/>';
+      s += '<path d="' + e + '" fill="none" stroke="#F7FCFF" stroke-width="5.4" stroke-linecap="round" opacity=".34" transform="translate(0,-3)"/>';
+      s += '<path d="' + e + '" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" opacity=".62" transform="translate(0,-5.4)"/>';
     }
+
+    /* 꼭대기 눈 */
+    s += '<path d="M180 110c-7 0-12-4-13-9 5 2 9 1 13-2 4 3 8 4 13 2-1 5-6 9-13 9z" fill="#FFFFFF" opacity=".55"/>';
 
     /* 장식 전구 */
     var bulbColors = ["#FFD98A", "#F7A8B8", "#A9E3C6", "#FFE9B0", "#C9B6F2"];
@@ -613,24 +652,37 @@
     for (var k = 0; k < TIERS.length; k++) {
       var tt = TIERS[k], count = 7 + k;
       for (var j = 0; j < count; j++) {
-        var f = (j + 0.6) / count;
-        var x = 180 - tt.h * 0.94 + (tt.h * 1.88) * f;
-        var y = tt.b - 6 + Math.sin(f * Math.PI * 2.1) * 4;
+        var f = (j + 0.55) / count;
+        var x = 180 - tt.h * 0.9 + (tt.h * 1.8) * f;
+        var y = tt.b - 5 + Math.sin(f * Math.PI * 2.1) * 3.6;
         var col = bulbColors[bi++ % bulbColors.length];
-        s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.1" fill="' + col + '" opacity=".8" class="bulb" style="animation-delay:-' + ((bi * 0.37) % 3).toFixed(2) + 's"/>';
-        s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6.2" fill="' + col + '" opacity=".16"/>';
+        s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" fill="' + col + '" opacity=".13"/>';
+        s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.9" fill="' + col + '" opacity=".85" class="bulb" style="animation-delay:-' + ((bi * 0.41) % 3.2).toFixed(2) + 's"/>';
       }
     }
 
+    /* 나무 아래 선물 상자 */
+    s += '<g transform="translate(104 468)">' +
+      '<rect x="0" y="6" width="30" height="19" rx="3" fill="#E88FA1" stroke="#3E2A1E" stroke-width="1.2"/>' +
+      '<rect x="-2" y="1" width="34" height="8" rx="2.6" fill="#F3A6B4" stroke="#3E2A1E" stroke-width="1.2"/>' +
+      '<path d="M15 1v24" stroke="#F7D07A" stroke-width="3"/>' +
+      '<path d="M15 2c-2-4.4-6-4.6-6.6-2.2C7.8 2 10.6 3.2 15 2zm0 0c2-4.4 6-4.6 6.6-2.2C22.2 2 19.4 3.2 15 2z" fill="#F7D07A" stroke="#3E2A1E" stroke-width="1"/>' +
+      "</g>";
+    s += '<g transform="translate(226 472)">' +
+      '<rect x="0" y="5" width="26" height="16" rx="3" fill="#8FCFAE" stroke="#3E2A1E" stroke-width="1.2"/>' +
+      '<rect x="-2" y="0" width="30" height="7" rx="2.4" fill="#A6DBBE" stroke="#3E2A1E" stroke-width="1.2"/>' +
+      '<path d="M13 0v21" stroke="#FFF6E6" stroke-width="2.6"/>' +
+      "</g>";
+
     /* 꼭대기 별 */
     s += '<g class="star-glow" style="transform-origin:180px 84px">';
-    s += '<circle cx="180" cy="84" r="46" fill="url(#glowG)"/>';
-    s += '<path d="' + starPath(180, 84, 23, 9.6) + '" fill="#F9D57F" stroke="#E5A94F" stroke-width="1.6" stroke-linejoin="round"/>';
-    s += '<path d="' + starPath(180, 84, 12, 5) + '" fill="#FFF0C4" opacity=".75"/>';
+    s += '<circle cx="180" cy="84" r="52" fill="url(#glowG)"/>';
+    s += '<path d="' + starPath(180, 84, 24, 10) + '" fill="#F9D57F" stroke="#E2A44A" stroke-width="1.7" stroke-linejoin="round"/>';
+    s += '<path d="' + starPath(180, 84, 12.4, 5.2) + '" fill="#FFF2CC" opacity=".8"/>';
     s += "</g>";
 
-    /* 작은 눈송이 장식 */
-    s += '<circle cx="126" cy="300" r="1.6" fill="#FFF" opacity=".35"/><circle cx="232" cy="262" r="1.4" fill="#FFF" opacity=".3"/><circle cx="206" cy="392" r="1.7" fill="#FFF" opacity=".28"/>';
+    /* 잔눈 */
+    s += '<circle cx="126" cy="300" r="1.7" fill="#FFF" opacity=".4"/><circle cx="232" cy="262" r="1.4" fill="#FFF" opacity=".34"/><circle cx="206" cy="392" r="1.8" fill="#FFF" opacity=".3"/><circle cx="140" cy="418" r="1.4" fill="#FFF" opacity=".28"/>';
     return s;
   }
 

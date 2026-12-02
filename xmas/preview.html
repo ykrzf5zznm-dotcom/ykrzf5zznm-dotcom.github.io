@@ -2,13 +2,12 @@
 <html><head><meta charset="utf-8"><title>preview 390x844</title>
 <style>
   html,body{margin:0;background:#11141f;height:100%;overflow:hidden}
-  .wrap{position:absolute;left:50%;top:0;transform:translateX(-50%);width:390px;height:844px}
-  iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;display:block}
+  .wrap{position:absolute;left:0;top:0;width:390px;height:844px}
+  iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;display:block;background:#0B1026}
 </style></head>
-<body><div class="wrap" id="w"></div>
+<body><div class="wrap"><iframe id="f"></iframe></div>
 <script>
-  var q = location.search || "?n=12";
-  var n = (q.match(/n=(\d+)/) || [0,"12"])[1];
-  document.write('<iframe id="f" src="./demo.html?n=' + n + '&t=' + Date.now() + '"></iframe>');
+  var n = ((location.search.match(/n=(\d+)/) || [0,"12"])[1]);
+  document.getElementById("f").src = "./demo.html?n=" + n + "&t=" + Date.now();
 </script>
 </body></html>

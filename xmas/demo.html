@@ -850,7 +850,7 @@
 
   function updateHint() {
     if (!state.storageOk) {
-      hintEl.textContent = "지금은 이 기기에 편지가 저장돼요 · 잠시 뒤 자동으로 올라가요";
+      hintEl.textContent = "편지 저장소를 준비 중이에요 · 잠깐 뒤에 자동으로 연결돼요";
     } else if (!allLetters().length) {
       hintEl.textContent = "첫 번째 장식을 달아 크리스마스 트리를 채워줘 🎁";
     } else {
@@ -901,6 +901,17 @@
           };
         });
         state.loaded = true;
+        /* 이미 서버에 올라간 편지가 대기열에 남아 있으면 중복 방지 */
+        if (state.pending.length) {
+          state.pending = state.pending.filter(function (p) {
+            var t = Date.parse(p.created_at) || 0;
+            return !state.rows.some(function (r) {
+              return r.nickname === p.nickname && r.message === p.message &&
+                Math.abs((Date.parse(r.created_at) || 0) - t) < 180000;
+            });
+          });
+          saveQueue();
+        }
         refresh();
         if (state.pending.length) uploadPending();
       })

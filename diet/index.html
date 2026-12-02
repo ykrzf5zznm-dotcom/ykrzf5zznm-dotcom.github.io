@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🍓 수혜의 12월 다이어트 일지</title>
-<meta name="description" content="로이가 대신 적어 주는 수혜의 12월 다이어트 일지 — 물, 러닝, 아랫배 루틴, 식단, 몸무게까지 한눈에.">
+<meta name="description" content="로이가 대신 적어 주는 수혜의 12월 다이어트 일지 — 물, 식단, 몸무게까지 한눈에.">
 <meta name="theme-color" content="#FFF9F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="12월 다이어트">
@@ -409,10 +409,6 @@
   .cup:active { transform: scale(.9); }
   .tiny-note { font-size: 10px; color: var(--ink-faint); margin-top: 5px; }
 
-  .routine { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
-  .routine div { font-size: 11.5px; color: var(--ink-soft); }
-  .routine div b { font-weight: 400; color: var(--ink); }
-
   .meals { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .chip {
     font-size: 11.5px;
@@ -578,7 +574,7 @@
         </div>
         <div class="grid" id="calGrid"></div>
         <div class="cal-legend">
-          <span>🍓 기록한 날</span><span>🏃‍♀️ 러닝</span><span>💧 물 달성</span>
+          <span>🍓 기록한 날</span><span>💧 물 달성</span>
         </div>
       </section>
     </div>
@@ -588,10 +584,10 @@
 
       <section class="card howto">
         <h3>💌 이 일지는 로이가 대신 적어요</h3>
-        <p>채팅으로 오늘 한 것만 편하게 말해 주면 돼. 물·운동·먹은 것·몸무게를 로이가 여기 예쁘게 적어 둘게!</p>
-        <div class="ex">예) 오늘 러닝 25분 했어! 물 6잔 마심
-저녁은 닭가슴살 샐러드, 간식은 귤 2개
-몸무게 58.2키로 🤍</div>
+        <p>채팅으로 오늘 한 것만 편하게 말해 주면 돼. 물·먹은 것·몸무게를 로이가 여기 예쁘게 적어 둘게! 운동을 했다면 말해 줄 때만 한 줄로 살짝 적어 둘게 🤍</p>
+        <div class="ex">예) 물 6잔 마심
+점심은 닭가슴살 샐러드, 간식은 귤 2개
+몸무게 94.8키로 🤍</div>
         <button class="btn-copy" id="copyBtn">이 일지 링크 복사하기</button>
       </section>
 
@@ -923,9 +919,7 @@
       var stamps = '';
       if (rec) {
         stamps += '🍓';
-        if (info.running.done) stamps += '🏃';
-        else if (info.water >= goal) stamps += '💧';
-        else if (info.core.done) stamps += '🔥';
+        if (info.water >= goal) stamps += '💧';
       }
       var cls = ['cell'];
       if (dow === 0) cls.push('sun');
@@ -998,42 +992,22 @@
       '</div></div>'
     );
 
-    // 러닝
-    var runVal, runNote;
-    if (d.running.done) {
-      runVal = '완료' + (d.running.km ? ' ' + d.running.km + 'km' : '');
-      runNote = d.running.note || '오늘 러닝 성공! 정말 잘했어 🏃‍♀️';
-    } else if (d.running.note) {
-      runVal = '예정';
-      runNote = d.running.note;
-    } else {
-      runVal = '아직';
-      runNote = '러닝은 가볍게 20분만이라도 좋아. 오늘 하면 로이가 적어 줄게 🤍';
+    // 운동 — 수혜가 했다고 말한 날에만 한 줄로
+    if (d.running.done || d.core.done) {
+      var workBits = [];
+      if (d.running.done) workBits.push('러닝' + (d.running.km ? ' ' + d.running.km + 'km' : ''));
+      if (d.core.done) workBits.push('아랫배 루틴');
+      var workNote = d.running.note || d.core.note || '';
+      parts.push(
+        '<div class="row">' +
+        '<div class="row-ic">👟</div>' +
+        '<div class="row-body">' +
+        '<div class="row-top"><span class="row-label">운동</span>' +
+        '<span class="row-val">' + esc(workBits.join(' · ')) + '</span></div>' +
+        (workNote ? '<div class="row-note">' + esc(workNote) + '</div>' : '') +
+        '</div></div>'
+      );
     }
-    parts.push(
-      '<div class="row">' +
-      '<div class="row-ic">🏃‍♀️</div>' +
-      '<div class="row-body">' +
-      '<div class="row-top"><span class="row-label">러닝</span>' +
-      '<span class="row-val' + (d.running.done ? '' : ' mute') + '">' + runVal + '</span></div>' +
-      '<div class="row-note' + (d.running.note || d.running.done ? '' : ' empty') + '">' + esc(runNote) + '</div>' +
-      '</div></div>'
-    );
-
-    // 아랫배 루틴
-    var routineHtml = (m.routine && m.routine.length ? m.routine : FALLBACK.meta.routine)
-      .map(function (r) { return '<div>· <b>' + esc(r.name) + '</b> ' + esc(r.detail) + '</div>'; })
-      .join('');
-    parts.push(
-      '<div class="row">' +
-      '<div class="row-ic">🔥</div>' +
-      '<div class="row-body">' +
-      '<div class="row-top"><span class="row-label">아랫배 루틴</span>' +
-      '<span class="row-val' + (d.core.done ? '' : ' mute') + '">' + (d.core.done ? '완료' : '아직') + '</span></div>' +
-      '<div class="routine">' + routineHtml + '</div>' +
-      (d.core.note ? '<div class="row-note">' + esc(d.core.note) + '</div>' : '') +
-      '</div></div>'
-    );
 
     // 식단
     var mealHtml = d.meals.length

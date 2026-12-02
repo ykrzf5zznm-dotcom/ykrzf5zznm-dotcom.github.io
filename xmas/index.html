@@ -703,6 +703,16 @@
     s += '<path d="' + starPath(180, 84, 12.4, 5.2) + '" fill="#FFF2CC" opacity=".8"/>';
     s += "</g>";
 
+    /* 나무 위 잔별 (상시 장식) */
+    var sparkles = [[150, 186, 5.4, 0], [219, 232, 4.2, 1], [133, 268, 4.8, 2], [231, 318, 4.4, 1], [166, 352, 5.6, 0], [206, 412, 4.2, 2]];
+    for (var sp = 0; sp < sparkles.length; sp++) {
+      var sx = sparkles[sp][0], sy = sparkles[sp][1], sr = sparkles[sp][2];
+      s += '<g class="bulb" style="animation-delay:-' + (sp * 0.9).toFixed(1) + 's" opacity=".7">' +
+        '<path d="M' + sx + " " + (sy - sr) + "Q" + sx + " " + sy + " " + (sx + sr) + " " + sy +
+        "Q" + sx + " " + sy + " " + sx + " " + (sy + sr) + "Q" + sx + " " + sy + " " + (sx - sr) + " " + sy +
+        "Q" + sx + " " + sy + " " + sx + " " + (sy - sr) + 'Z" fill="#FFF3D2"/></g>';
+    }
+
     /* 잔눈 */
     s += '<circle cx="126" cy="300" r="1.7" fill="#FFF" opacity=".4"/><circle cx="232" cy="262" r="1.4" fill="#FFF" opacity=".34"/><circle cx="206" cy="392" r="1.8" fill="#FFF" opacity=".3"/><circle cx="140" cy="418" r="1.4" fill="#FFF" opacity=".28"/>';
     return s;
@@ -725,19 +735,24 @@
   ];
   var SLOTS = [];
   (function buildSlots() {
-    SLOT_ROWS.forEach(function (row) {
+    /* 아래쪽 가지 → 위쪽, 각 줄은 가운데에서 바깥으로 채운다 */
+    for (var r = SLOT_ROWS.length - 1; r >= 0; r--) {
+      var row = SLOT_ROWS[r];
       var avail = Math.max(0, halfWidth(row.y) - 20);
       var n = row.n;
       if (n > 1 && avail < 14) n = 1;
-      var span = Math.min(avail, 24 * (n - 1) + 6 * (n - 1) * 0.4);
-      for (var i = 0; i < n; i++) {
-        var x = n === 1 ? 180 : 180 - span + (span * 2) * (i / (n - 1));
-        if (n === 1) span = 0;
-        SLOTS.push({ x: x, y: row.y });
+      var span = Math.min(avail, 26.4 * (n - 1));
+      var xs = [];
+      for (var i = 0; i < n; i++) xs.push(n === 1 ? 180 : 180 - span + (span * 2) * (i / (n - 1)));
+      xs.sort(function (a, b) { return Math.abs(a - 180) - Math.abs(b - 180); });
+      var ordered = [];
+      while (xs.length) {
+        if (ordered.length % 2 === 0) ordered.push(xs.shift());
+        else ordered.push(xs.pop());
       }
-    });
+      for (var k = 0; k < ordered.length; k++) SLOTS.push({ x: ordered[k], y: row.y });
+    }
   })();
-  SLOTS.reverse(); /* 아래쪽 가지부터 채워 트리가 안정적으로 보이게 */
   PER_PAGE = SLOTS.length;
   function slotRot(i) { return ((i * 53) % 17) - 8; }
 

@@ -5,8 +5,8 @@
     "month": "2026-12",
     "startDate": "2026-12-01",
     "waterGoal": 8,
-    "updatedAt": "2026-12-03T06:12:00+09:00",
-    "cheer": "어제 떡볶이·닭강정·딸기우유 먹고 밤샜는데 94.9kg — 사실상 그대로 유지야! 시작 96.5kg에서 -1.6kg 🤍 오늘은 물부터 천천히 채워 보자",
+    "updatedAt": "2026-12-04T00:07:00+09:00",
+    "cheer": "96.5 → 94.7kg! -1.8kg 🎉 어제보다 또 0.2kg 빠졌어!",
     "routine": [
       { "name": "데드버그", "detail": "10회 × 3세트" },
       { "name": "무릎 플랭크", "detail": "20초 × 3세트" }
@@ -52,7 +52,7 @@
     {
       "date": "2026-12-03",
       "weight": 94.9,
-      "water": 0,
+      "water": 2,
       "running": {
         "done": false,
         "km": null,
@@ -66,6 +66,24 @@
       "snack": "",
       "mood": "밤샘",
       "comment": "94.8kg → 94.9kg, +0.1kg. 떡볶이·닭강정·딸기우유 먹고 밤새운 걸 생각하면 사실상 유지! 시작 96.5kg에서 -1.6kg 🤍"
+    },
+    {
+      "date": "2026-12-04",
+      "weight": 94.7,
+      "water": 0,
+      "running": {
+        "done": false,
+        "km": null,
+        "note": ""
+      },
+      "core": {
+        "done": false,
+        "note": ""
+      },
+      "meals": [],
+      "snack": "",
+      "mood": "",
+      "comment": "96.5kg → 94.7kg, -1.8kg! 어제보다 0.2kg 더 빠졌어 🎉 오늘은 물 8잔까지 천천히 채워 보자 🤍"
     }
   ]
 }
